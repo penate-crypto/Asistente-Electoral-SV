@@ -10,8 +10,10 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PictureAsPdf
@@ -70,7 +72,7 @@ private val nombresCortos = mapOf(
 private val paginasPdf = mapOf(
     "codigo_electoral_decreto_413" to 105,
     "constitucion_republica_1983" to 62,
-    "instructivo_jrv_tse" to 62,
+    "instructivo_jrv_tse" to 61,
     "ley_de_partidos_politicos" to 41,
     "codigo_penal_delitos_electorales" to 131,
     "ley_acceso_informacion_publica" to 41,
@@ -342,65 +344,89 @@ fun BibliotecaCarrusel(
             }
         }
         // espacio para la burbuja de Urnita
-        Spacer(modifier = Modifier.height(84.dp))
+        Spacer(modifier = Modifier.height(76.dp))
     }
 }
 
 @Composable
 private fun TarjetaCarrusel(doc: PdfDocument, onAbrir: (PdfDocument) -> Unit, onBuscar: (PdfDocument) -> Unit, modifier: Modifier = Modifier) {
-    Card(
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-            contentColor = MaterialTheme.colorScheme.onSurface
-        ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        modifier = modifier.testTag("carrusel_item_${doc.id}")
-    ) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            // Portada de color
+    // La parte de abajo (título, categoría y los 2 botones) SIEMPRE se muestra completa.
+    // La portada de color usa solo el espacio que sobra y se achica en teléfonos pequeños
+    // o con letra grande. Si ni así cabe, la tarjeta se puede deslizar hacia arriba.
+    BoxWithConstraints(modifier = modifier.testTag("carrusel_item_${doc.id}")) {
+        val espacioBajo = maxHeight < 440.dp
+        Card(
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+            modifier = Modifier.fillMaxSize()
+        ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(0.55f)
-                    .background(colorPortada(doc))
-                    .padding(18.dp)
+                modifier = if (espacioBajo) Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                           else Modifier.fillMaxSize()
             ) {
-                textoPaginas(doc)?.let {
+                // Portada de color: ocupa lo que sobra (o 150 dp fijos si la pantalla es baja)
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(if (espacioBajo) Modifier.height(150.dp) else Modifier.weight(1f))
+                        .background(colorPortada(doc))
+                ) {
+                    val compacta = maxHeight < 170.dp
+                    Column(modifier = Modifier.fillMaxSize().padding(if (compacta) 12.dp else 18.dp)) {
+                        textoPaginas(doc)?.let {
+                            Text(
+                                text = "PDF · $it",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color.White.copy(alpha = 0.18f))
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                        Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                            Icon(
+                                Icons.Default.MenuBook,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(if (compacta) 40.dp else 72.dp)
+                            )
+                        }
+                        Text(
+                            text = nombreCorto(doc),
+                            fontSize = if (compacta) 18.sp else 22.sp,
+                            lineHeight = if (compacta) 22.sp else 26.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White,
+                            maxLines = if (compacta) 1 else 2,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+                // Datos y botones: con su alto completo, sin recortarse
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Text(
-                        text = "PDF · $it",
-                        fontSize = 12.sp,
+                        text = doc.title,
+                        fontSize = 16.sp,
+                        lineHeight = 21.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color.White,
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color.White.copy(alpha = 0.18f))
-                            .padding(horizontal = 10.dp, vertical = 4.dp)
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
                     )
+                    EtiquetaCategoria(doc.category)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    BotonesDocumento(doc, onAbrir, onBuscar, vertical = true)
                 }
-                Box(modifier = Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.MenuBook, contentDescription = null, tint = Color.White, modifier = Modifier.size(72.dp))
-                }
-                Text(
-                    text = nombreCorto(doc),
-                    fontSize = 22.sp,
-                    lineHeight = 26.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color.White,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            // Datos y botones
-            Column(
-                modifier = Modifier.fillMaxWidth().weight(0.45f).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Text(doc.title, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                EtiquetaCategoria(doc.category)
-                Spacer(modifier = Modifier.weight(1f))
-                BotonesDocumento(doc, onAbrir, onBuscar, vertical = true)
             }
         }
     }

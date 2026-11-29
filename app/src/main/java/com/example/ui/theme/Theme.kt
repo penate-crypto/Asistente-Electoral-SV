@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import com.example.data.AppFontSize
 import com.example.data.LocalAppFontSize
 import com.example.data.LocalAppFontScale
@@ -77,11 +79,21 @@ fun MyApplicationTheme(
         else -> LightColorScheme
     }
 
-    val typography = createElectoralTypography(appFontSize)
+    // La tipografía base queda fija en «Mediano» (el diseño de la app). El tamaño elegido en Ajustes
+    // se aplica a TODO el texto (también a los Text con fontSize fijo) ajustando la escala de letra:
+    // Pequeño = 87 %, Mediano = 100 %, Grande = 113 %. Se multiplica por la escala del sistema del teléfono.
+    val typography = createElectoralTypography(AppFontSize.MEDIANO)
+    val densidadSistema = LocalDensity.current
+    val escalaApp = appFontSize.scaleFactor / AppFontSize.MEDIANO.scaleFactor
+    val densidadApp = Density(
+        density = densidadSistema.density,
+        fontScale = densidadSistema.fontScale * escalaApp
+    )
 
     CompositionLocalProvider(
         LocalAppFontSize provides appFontSize,
-        LocalAppFontScale provides appFontSize.scaleFactor
+        LocalAppFontScale provides appFontSize.scaleFactor,
+        LocalDensity provides densidadApp
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
