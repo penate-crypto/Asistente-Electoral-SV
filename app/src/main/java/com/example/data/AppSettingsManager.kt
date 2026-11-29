@@ -13,6 +13,9 @@ enum class AppFontSize(val displayName: String, val scaleFactor: Float, val labe
     GRANDE("Grande", 1.30f, "A Grande")
 }
 
+/** Cómo se muestra la pestaña Biblioteca. */
+enum class VistaBiblioteca { LISTA, CARRUSEL }
+
 val LocalAppFontScale = compositionLocalOf { 1.15f }
 val LocalAppFontSize = compositionLocalOf { AppFontSize.MEDIANO }
 
@@ -64,5 +67,20 @@ object AppSettingsManager {
         val newTheme = !current
         setDarkTheme(context, newTheme)
         return newTheme
+    }
+
+    private const val KEY_VISTA_BIBLIOTECA = "vista_biblioteca"
+
+    fun getVistaBiblioteca(context: Context): VistaBiblioteca {
+        val guardada = getPrefs(context).getString(KEY_VISTA_BIBLIOTECA, VistaBiblioteca.LISTA.name)
+        return try {
+            VistaBiblioteca.valueOf(guardada ?: VistaBiblioteca.LISTA.name)
+        } catch (e: Exception) {
+            VistaBiblioteca.LISTA
+        }
+    }
+
+    fun setVistaBiblioteca(context: Context, vista: VistaBiblioteca) {
+        getPrefs(context).edit().putString(KEY_VISTA_BIBLIOTECA, vista.name).apply()
     }
 }

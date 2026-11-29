@@ -25,9 +25,9 @@ class NewKnowledgeBaseSearchTest {
     }
 
     @Test
-    fun loadsAll154SituationsWithFullMetadata() {
+    fun loadsAll167SituationsWithFullMetadata() {
         val all = ElectoralKnowledgeBase.getAll()
-        assertEquals(154, all.size)
+        assertEquals(167, all.size)
 
         val inst001 = ElectoralKnowledgeBase.findById("INST-001")
         assertNotNull(inst001)

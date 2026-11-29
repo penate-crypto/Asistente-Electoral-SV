@@ -85,7 +85,7 @@ fun ConfiguracionScreen(
                     letterSpacing = 1.sp
                 )
                 Text(
-                    text = "Configuración",
+                    text = "Ajustes",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Black,
                     color = MaterialTheme.colorScheme.onBackground
@@ -320,6 +320,8 @@ fun ConfiguracionScreen(
                 }
             }
         }
+
+        TarjetaVistaBiblioteca(viewModel = viewModel)
 
         // Test Card Prominent Section
         Card(

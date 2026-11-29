@@ -30,6 +30,7 @@ enum class ElectoralScreen {
     BIBLIOTECA,
     SIMULADOR,
     PASO_A_PASO,
+    VIDEOTECA,
     CAPACITACION,
     CONFIGURACION
 }
@@ -53,7 +54,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     private val _isDarkTheme = MutableStateFlow(false)
     val isDarkTheme: StateFlow<Boolean> = _isDarkTheme.asStateFlow()
 
-    private val _currentScreen = MutableStateFlow(ElectoralScreen.CHAT)
+    private val _currentScreen = MutableStateFlow(ElectoralScreen.BIBLIOTECA)
     val currentScreen: StateFlow<ElectoralScreen> = _currentScreen.asStateFlow()
 
     private val _queryInput = MutableStateFlow("")
@@ -77,7 +78,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     private val _voiceState = MutableStateFlow(VoiceConversationState.IDLE)
     val voiceState: StateFlow<VoiceConversationState> = _voiceState.asStateFlow()
 
-    private val _voiceStatusMessage = MutableStateFlow("Pulsa el micrófono para hablar")
+    private val _voiceStatusMessage = MutableStateFlow("")
     val voiceStatusMessage: StateFlow<String> = _voiceStatusMessage.asStateFlow()
 
     private val _isVoiceTurn = MutableStateFlow(false)
@@ -110,10 +111,27 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         checkApiKeyStatus()
     }
 
+    private val _vistaBiblioteca = MutableStateFlow(com.example.data.VistaBiblioteca.LISTA)
+    val vistaBiblioteca: StateFlow<com.example.data.VistaBiblioteca> = _vistaBiblioteca.asStateFlow()
+
+    fun updateVistaBiblioteca(context: Context, vista: com.example.data.VistaBiblioteca) {
+        _vistaBiblioteca.value = vista
+        AppSettingsManager.setVistaBiblioteca(context, vista)
+    }
+
+    /** true mientras la Biblioteca muestra el visor PDF o el buscador del libro (para ocultar la burbuja de Urnita). */
+    private val _pdfAbierto = MutableStateFlow(false)
+    val pdfAbierto: StateFlow<Boolean> = _pdfAbierto.asStateFlow()
+
+    fun setPdfAbierto(abierto: Boolean) {
+        _pdfAbierto.value = abierto
+    }
+
     fun initSettings(context: Context) {
         _appFontSize.value = AppSettingsManager.getAppFontSize(context)
         _isDarkTheme.value = AppSettingsManager.isDarkTheme(context)
         _isLoggedIn.value = AuthSessionManager.isUserLoggedIn(context)
+        _vistaBiblioteca.value = AppSettingsManager.getVistaBiblioteca(context)
     }
 
     fun toggleDarkTheme(context: Context) {
@@ -144,8 +162,20 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         AppSettingsManager.setAppFontSize(context, fontSize)
     }
 
+    /** Última pestaña visitada (Biblioteca, Test, Paso a paso o Videoteca). */
+    private var pantallaAnterior: ElectoralScreen = ElectoralScreen.BIBLIOTECA
+
     fun setScreen(screen: ElectoralScreen) {
+        val actual = _currentScreen.value
+        if (screen != actual && actual != ElectoralScreen.CHAT && actual != ElectoralScreen.CONFIGURACION) {
+            pantallaAnterior = actual
+        }
         _currentScreen.value = screen
+    }
+
+    /** Cierra el asistente o Ajustes y vuelve a la pestaña donde estaba la persona. */
+    fun volverAPestana() {
+        _currentScreen.value = pantallaAnterior
     }
 
     fun dismissIntroSplash() {
@@ -164,7 +194,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     fun startDocumentSpecificQuery(docId: String, docTitle: String) {
         _preferredBookId.value = docId
         _preferredBookTitle.value = docTitle
-        _currentScreen.value = ElectoralScreen.CHAT
+        setScreen(ElectoralScreen.CHAT)
     }
 
     fun clearPreferredBook() {
@@ -178,7 +208,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         if (foundDoc != null) {
             _activePdfReaderDoc.value = foundDoc
             _activePdfReaderPage.value = (page - 1).coerceAtLeast(0)
-            _currentScreen.value = ElectoralScreen.BIBLIOTECA
+            setScreen(ElectoralScreen.BIBLIOTECA)
         }
     }
 
@@ -245,7 +275,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
 
     fun onVoiceSpeakingFinished() {
         _voiceState.value = VoiceConversationState.IDLE
-        _voiceStatusMessage.value = "Pulsa el micrófono para hablar"
+        _voiceStatusMessage.value = ""
         _ttsPlaybackState.value = TtsPlaybackState.IDLE
         _isVoiceTurn.value = false
         _currentlySpeakingAnswer.value = null
@@ -271,7 +301,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
             }
             TtsPlaybackState.STOPPED, TtsPlaybackState.IDLE -> {
                 _voiceState.value = VoiceConversationState.IDLE
-                _voiceStatusMessage.value = "Pulsa el micrófono para hablar"
+                _voiceStatusMessage.value = ""
                 _currentlySpeakingAnswer.value = null
             }
         }
@@ -281,6 +311,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         val rawQuery = customQuery ?: _queryInput.value
         val queryToSend = rawQuery.trim().replace("\\s+".toRegex(), " ")
         if (queryToSend.isBlank()) return
+        setScreen(ElectoralScreen.CHAT)
 
         // Clear text field after taking input for manual typing
         if (customQuery == null) {
@@ -293,8 +324,6 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
             _voiceStatusMessage.value = "Procesando…"
         }
 
-        // Always navigate back to Chat Screen on new query
-        _currentScreen.value = ElectoralScreen.CHAT
         _uiState.value = ElectoralUiState.Loading(queryToSend)
 
         val conversationHistory = historyList.value.takeLast(4).map { it.question to it.answer }
@@ -341,7 +370,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         val firstDocSource = situation.respuesta.fuentesDocumentales.firstOrNull()
         val primaryDocId = firstDocSource?.pdfDocId ?: situation.respuesta.primaryPdfDocId
         val primaryPage = firstDocSource?.pagina ?: situation.respuesta.primaryPdfPage
-        _currentScreen.value = ElectoralScreen.CHAT
+        setScreen(ElectoralScreen.CHAT)
         _uiState.value = ElectoralUiState.Success(
             question = situation.titulo,
             answer = formatted,
@@ -353,7 +382,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     }
 
     fun selectHistoryItem(item: QueryHistory) {
-        _currentScreen.value = ElectoralScreen.CHAT
+        setScreen(ElectoralScreen.CHAT)
         val codigo = ElectoralCodeSearch.search(item.question)
         val constitucion = if (codigo == null) ElectoralConstitutionSearch.search(item.question) else null
         val resultadoLey = codigo ?: constitucion

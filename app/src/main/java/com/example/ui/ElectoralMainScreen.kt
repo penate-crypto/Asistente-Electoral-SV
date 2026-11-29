@@ -76,6 +76,13 @@ fun ElectoralMainScreen(
     val currentScreen by viewModel.currentScreen.collectAsState()
     val preferredBookTitle by viewModel.preferredBookTitle.collectAsState()
 
+    androidx.activity.compose.BackHandler(
+        enabled = currentScreen == ElectoralScreen.CHAT || currentScreen == ElectoralScreen.CONFIGURACION
+    ) {
+        if (currentScreen == ElectoralScreen.CHAT) onStopSpeaking()
+        viewModel.volverAPestana()
+    }
+
     // Loading rotation/quotes logic matching design aesthetic
     val loadingQuotes = listOf(
         "Consultando información...",
@@ -169,7 +176,7 @@ fun ElectoralMainScreen(
                 )
                 NavigationDrawerItem(
                     icon = { Icon(Icons.Default.MenuBook, contentDescription = null) },
-                    label = { Text("Biblioteca Electoral (PDF)", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
+                    label = { Text("Biblioteca", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
                     selected = currentScreen == ElectoralScreen.BIBLIOTECA,
                     onClick = {
                         viewModel.setScreen(ElectoralScreen.BIBLIOTECA)
@@ -179,7 +186,7 @@ fun ElectoralMainScreen(
                 )
                 NavigationDrawerItem(
                     icon = { Icon(Icons.Default.Quiz, contentDescription = null) },
-                    label = { Text("Test Electoral", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
+                    label = { Text("Test", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
                     selected = currentScreen == ElectoralScreen.SIMULADOR,
                     onClick = {
                         viewModel.setScreen(ElectoralScreen.SIMULADOR)
@@ -189,7 +196,7 @@ fun ElectoralMainScreen(
                 )
                 NavigationDrawerItem(
                     icon = { Icon(Icons.Default.Route, contentDescription = null) },
-                    label = { Text("Buscar información (Paso a Paso)", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
+                    label = { Text("Paso a paso", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
                     selected = currentScreen == ElectoralScreen.PASO_A_PASO,
                     onClick = {
                         viewModel.setScreen(ElectoralScreen.PASO_A_PASO)
@@ -198,8 +205,19 @@ fun ElectoralMainScreen(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
                 )
                 NavigationDrawerItem(
+                    icon = { Icon(Icons.Default.VideoLibrary, contentDescription = null) },
+                    label = { Text("Videoteca", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
+                    selected = currentScreen == ElectoralScreen.VIDEOTECA,
+                    onClick = {
+                        viewModel.setScreen(ElectoralScreen.VIDEOTECA)
+                        scope.launch { drawerState.close() }
+                    },
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp)
+                )
+                HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp))
+                NavigationDrawerItem(
                     icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                    label = { Text("Configuración", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
+                    label = { Text("Ajustes", fontSize = 13.5.sp, fontWeight = FontWeight.SemiBold) },
                     selected = currentScreen == ElectoralScreen.CONFIGURACION,
                     onClick = {
                         viewModel.setScreen(ElectoralScreen.CONFIGURACION)
@@ -338,121 +356,95 @@ fun ElectoralMainScreen(
     ) {
         Scaffold(
             topBar = {
-                CenterAlignedTopAppBar(
-                    title = {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = "Asistente Electoral",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = "El Salvador - Apoyo electoral",
-                                fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
-                            )
+                when (currentScreen) {
+                    ElectoralScreen.CHAT -> AsistenteTopBar(
+                        onLimpiar = { viewModel.resetState() },
+                        onCerrar = {
+                            onStopSpeaking()
+                            viewModel.volverAPestana()
                         }
-                    },
-                    navigationIcon = {
-                        IconButton(
-                            onClick = { scope.launch { drawerState.open() } },
-                            modifier = Modifier.testTag("menu_button")
-                        ) {
-                            Icon(Icons.Default.Menu, contentDescription = "Abrir menú lateral")
-                        }
-                    },
-                    actions = {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(end = 8.dp)
-                        ) {
-                            // BOTÓN DE TEMA CLARO / OSCURO (SWITCH MANUAL)
-                            IconButton(
-                                onClick = onToggleDarkTheme,
-                                modifier = Modifier.testTag("topbar_theme_toggle_btn")
-                            ) {
-                                Icon(
-                                    imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                                    contentDescription = if (isDarkTheme) "Cambiar a Modo Claro" else "Cambiar a Modo Oscuro",
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            IconButton(onClick = { viewModel.resetState() }) {
-                                Icon(
-                                    Icons.Default.Refresh,
-                                    contentDescription = "Limpiar Consulta",
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(4.dp))
-                            TransparentAssetImage(
-                                assetPath = "imagenes/Isotipo-02.png",
-                                contentDescription = "SV Identidad",
-                                modifier = Modifier
-                                    .size(34.dp)
-                                    .clip(CircleShape)
-                            )
-                        }
-                    },
-                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface
-                    ),
-                    modifier = Modifier.border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
                     )
-                )
-            },
-            bottomBar = {
-                val isKeyboardVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
-                if (!isKeyboardVisible) {
-                    NavigationBar(
-                        containerColor = MaterialTheme.colorScheme.surface,
-                        tonalElevation = 8.dp,
-                        modifier = Modifier
-                            .border(
+                    ElectoralScreen.CONFIGURACION -> AjustesTopBar(onVolver = { viewModel.volverAPestana() })
+                    else -> {
+                        CenterAlignedTopAppBar(
+                            title = {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        text = "Asistente Electoral",
+                                        fontSize = 16.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Text(
+                                        text = "El Salvador - Apoyo electoral",
+                                        fontSize = 10.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                                    )
+                                }
+                            },
+                            navigationIcon = {
+                                IconButton(
+                                    onClick = { scope.launch { drawerState.open() } },
+                                    modifier = Modifier.testTag("menu_button")
+                                ) {
+                                    Icon(Icons.Default.Menu, contentDescription = "Abrir menú lateral")
+                                }
+                            },
+                            actions = {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(end = 8.dp)
+                                ) {
+                                    // BOTÓN DE TEMA CLARO / OSCURO (SWITCH MANUAL)
+                                    IconButton(
+                                        onClick = onToggleDarkTheme,
+                                        modifier = Modifier.testTag("topbar_theme_toggle_btn")
+                                    ) {
+                                        Icon(
+                                            imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
+                                            contentDescription = if (isDarkTheme) "Cambiar a Modo Claro" else "Cambiar a Modo Oscuro",
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                    IconButton(onClick = { viewModel.resetState() }) {
+                                        Icon(
+                                            Icons.Default.Refresh,
+                                            contentDescription = "Limpiar Consulta",
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    TransparentAssetImage(
+                                        assetPath = "imagenes/Isotipo-02.png",
+                                        contentDescription = "SV Identidad",
+                                        modifier = Modifier
+                                            .size(34.dp)
+                                            .clip(CircleShape)
+                                    )
+                                }
+                            },
+                            colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.surface
+                            ),
+                            modifier = Modifier.border(
                                 width = 1.dp,
                                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f)
                             )
-                            .testTag("electoral_navigation_bar")
-                    ) {
-                        NavigationBarItem(
-                            icon = { Icon(Icons.Default.Forum, contentDescription = "Asistente") },
-                            label = { Text("Asistente", fontSize = 10.5.sp, fontWeight = FontWeight.Bold) },
-                            selected = currentScreen == ElectoralScreen.CHAT,
-                            onClick = { viewModel.setScreen(ElectoralScreen.CHAT) },
-                            modifier = Modifier.testTag("nav_item_chat")
-                        )
-                        NavigationBarItem(
-                            icon = { Icon(Icons.Default.MenuBook, contentDescription = "Biblioteca") },
-                            label = { Text("Biblioteca", fontSize = 10.5.sp, fontWeight = FontWeight.Bold) },
-                            selected = currentScreen == ElectoralScreen.BIBLIOTECA,
-                            onClick = { viewModel.setScreen(ElectoralScreen.BIBLIOTECA) },
-                            modifier = Modifier.testTag("nav_item_biblioteca")
-                        )
-                        NavigationBarItem(
-                            icon = { Icon(Icons.Default.Quiz, contentDescription = "Test") },
-                            label = { Text("Test", fontSize = 10.5.sp, fontWeight = FontWeight.Bold) },
-                            selected = currentScreen == ElectoralScreen.SIMULADOR,
-                            onClick = { viewModel.setScreen(ElectoralScreen.SIMULADOR) },
-                            modifier = Modifier.testTag("nav_item_simulador")
-                        )
-                        NavigationBarItem(
-                            icon = { Icon(Icons.Default.Route, contentDescription = "Paso a Paso") },
-                            label = { Text("Paso a Paso", fontSize = 10.5.sp, fontWeight = FontWeight.Bold) },
-                            selected = currentScreen == ElectoralScreen.PASO_A_PASO,
-                            onClick = { viewModel.setScreen(ElectoralScreen.PASO_A_PASO) },
-                            modifier = Modifier.testTag("nav_item_paso_a_paso")
-                        )
-                        NavigationBarItem(
-                            icon = { Icon(Icons.Default.Settings, contentDescription = "Configuración") },
-                            label = { Text("Ajustes", fontSize = 10.5.sp, fontWeight = FontWeight.Bold) },
-                            selected = currentScreen == ElectoralScreen.CONFIGURACION,
-                            onClick = { viewModel.setScreen(ElectoralScreen.CONFIGURACION) },
-                            modifier = Modifier.testTag("nav_item_configuracion")
                         )
                     }
+                }
+            },
+            bottomBar = {
+                val isKeyboardVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
+                if (!isKeyboardVisible && currentScreen != ElectoralScreen.CHAT && currentScreen != ElectoralScreen.CONFIGURACION) {
+                    BarraPestanas(actual = currentScreen, onSeleccionar = { viewModel.setScreen(it) })
+                }
+            },
+            floatingActionButton = {
+                val pdfAbierto by viewModel.pdfAbierto.collectAsState()
+                val tecladoVisible = WindowInsets.ime.asPaddingValues().calculateBottomPadding() > 0.dp
+                if (currentScreen != ElectoralScreen.CHAT && currentScreen != ElectoralScreen.CONFIGURACION && !pdfAbierto && !tecladoVisible) {
+                    UrnitaBurbuja(onClick = { viewModel.setScreen(ElectoralScreen.CHAT) })
                 }
             },
             contentWindowInsets = WindowInsets.statusBars
@@ -1015,6 +1007,9 @@ fun ElectoralMainScreen(
                         ElectoralScreen.PASO_A_PASO -> {
                             PasoAPasoScreen(viewModel = viewModel)
                         }
+                        ElectoralScreen.VIDEOTECA -> {
+                            VideotecaScreen()
+                        }
                         ElectoralScreen.CAPACITACION -> {
                             CapacitacionScreen(viewModel = viewModel)
                         }
@@ -1102,69 +1097,71 @@ fun ElectoralMainScreen(
                             VoiceConversationState.IDLE -> MaterialTheme.colorScheme.onSurfaceVariant
                         }
 
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 6.dp)
-                                .clickable { onVoiceButtonTapped() },
-                            shape = RoundedCornerShape(14.dp),
-                            color = statusBgColor,
-                            border = BorderStroke(
-                                width = 1.dp,
-                                color = if (isVoiceActive) statusTextColor.copy(alpha = 0.35f) else Color.Transparent
-                            )
-                        ) {
-                            Row(
+                        if (voiceState != VoiceConversationState.IDLE) {
+                            Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
+                                    .padding(bottom = 6.dp)
+                                    .clickable { onVoiceButtonTapped() },
+                                shape = RoundedCornerShape(14.dp),
+                                color = statusBgColor,
+                                border = BorderStroke(
+                                    width = 1.dp,
+                                    color = if (isVoiceActive) statusTextColor.copy(alpha = 0.35f) else Color.Transparent
+                                )
                             ) {
                                 Row(
-                                    modifier = Modifier.weight(1f),
-                                    verticalAlignment = Alignment.CenterVertically
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
                                 ) {
-                                    Icon(
-                                        imageVector = when (voiceState) {
-                                            VoiceConversationState.LISTENING -> Icons.Default.Mic
-                                            VoiceConversationState.PROCESSING -> Icons.Default.HourglassTop
-                                            VoiceConversationState.SPEAKING -> Icons.Default.VolumeUp
-                                            VoiceConversationState.ERROR -> Icons.Default.Info
-                                            VoiceConversationState.IDLE -> Icons.Default.MicNone
-                                        },
-                                        contentDescription = null,
-                                        tint = statusTextColor,
-                                        modifier = Modifier.size(17.dp)
-                                    )
-                                    Spacer(modifier = Modifier.width(8.dp))
-                                    Text(
-                                        text = voiceStatusMessage,
-                                        fontSize = 12.sp,
-                                        fontWeight = if (isVoiceActive) FontWeight.Bold else FontWeight.Medium,
-                                        color = statusTextColor
-                                    )
-                                }
+                                    Row(
+                                        modifier = Modifier.weight(1f),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = when (voiceState) {
+                                                VoiceConversationState.LISTENING -> Icons.Default.Mic
+                                                VoiceConversationState.PROCESSING -> Icons.Default.HourglassTop
+                                                VoiceConversationState.SPEAKING -> Icons.Default.VolumeUp
+                                                VoiceConversationState.ERROR -> Icons.Default.Info
+                                                VoiceConversationState.IDLE -> Icons.Default.MicNone
+                                            },
+                                            contentDescription = null,
+                                            tint = statusTextColor,
+                                            modifier = Modifier.size(17.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text(
+                                            text = voiceStatusMessage,
+                                            fontSize = 12.sp,
+                                            fontWeight = if (isVoiceActive) FontWeight.Bold else FontWeight.Medium,
+                                            color = statusTextColor
+                                        )
+                                    }
 
-                                if (voiceState == VoiceConversationState.LISTENING) {
-                                    Text(
-                                        text = "Cancelar",
-                                        fontSize = 11.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.error
-                                    )
-                                } else if (voiceState == VoiceConversationState.SPEAKING) {
-                                    Text(
-                                        text = "Detener",
-                                        fontSize = 11.5.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = MaterialTheme.colorScheme.primary
-                                    )
+                                    if (voiceState == VoiceConversationState.LISTENING) {
+                                        Text(
+                                            text = "Cancelar",
+                                            fontSize = 11.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    } else if (voiceState == VoiceConversationState.SPEAKING) {
+                                        Text(
+                                            text = "Detener",
+                                            fontSize = 11.5.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
                                 }
                             }
                         }
 
-                        // Query Input Card (Single Unified Microphone Button + Text Field + Send Button)
+                        // Query Input Card (Text Field + Microphone Button + Send Button)
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(24.dp),
@@ -1178,11 +1175,38 @@ fun ElectoralMainScreen(
                                     .padding(horizontal = 6.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
+                                // Text field (Written mode - untouched)
+                                TextField(
+                                    value = queryInput,
+                                    onValueChange = { viewModel.onQueryInputChange(it) },
+                                    placeholder = { Text("Escribe tu consulta…", fontSize = 13.sp) },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 38.dp, max = 100.dp)
+                                        .testTag("query_input_field"),
+                                    maxLines = 3,
+                                    colors = TextFieldDefaults.colors(
+                                        focusedContainerColor = Color.Transparent,
+                                        unfocusedContainerColor = Color.Transparent,
+                                        disabledContainerColor = Color.Transparent,
+                                        focusedIndicatorColor = Color.Transparent,
+                                        unfocusedIndicatorColor = Color.Transparent,
+                                        disabledIndicatorColor = Color.Transparent,
+                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
+                                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                                    ),
+                                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp)
+                                )
+
+                                Spacer(modifier = Modifier.width(6.dp))
+
                                 // THE SINGLE VOICE CONVERSATION BUTTON
                                 IconButton(
                                     onClick = onVoiceButtonTapped,
                                     modifier = Modifier
-                                        .size(40.dp)
+                                        .size(44.dp)
                                         .background(
                                             color = when (voiceState) {
                                                 VoiceConversationState.LISTENING -> MaterialTheme.colorScheme.errorContainer
@@ -1211,45 +1235,18 @@ fun ElectoralMainScreen(
                                             VoiceConversationState.IDLE,
                                             VoiceConversationState.ERROR -> MaterialTheme.colorScheme.primary
                                         },
-                                        modifier = Modifier.size(20.dp)
+                                        modifier = Modifier.size(22.dp)
                                     )
                                 }
 
-                                Spacer(modifier = Modifier.width(4.dp))
-
-                                // Text field (Written mode - untouched)
-                                TextField(
-                                    value = queryInput,
-                                    onValueChange = { viewModel.onQueryInputChange(it) },
-                                    placeholder = { Text("Escriba una pregunta o situación electoral...", fontSize = 13.sp) },
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 38.dp, max = 100.dp)
-                                        .testTag("query_input_field"),
-                                    maxLines = 3,
-                                    colors = TextFieldDefaults.colors(
-                                        focusedContainerColor = Color.Transparent,
-                                        unfocusedContainerColor = Color.Transparent,
-                                        disabledContainerColor = Color.Transparent,
-                                        focusedIndicatorColor = Color.Transparent,
-                                        unfocusedIndicatorColor = Color.Transparent,
-                                        disabledIndicatorColor = Color.Transparent,
-                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                                    ),
-                                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp)
-                                )
-
-                                Spacer(modifier = Modifier.width(4.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
 
                                 // Send Button for written queries
                                 IconButton(
                                     onClick = { viewModel.submitQuery() },
                                     enabled = queryInput.isNotEmpty() && uiState !is ElectoralUiState.Loading,
                                     modifier = Modifier
-                                        .size(38.dp)
+                                        .size(44.dp)
                                         .background(
                                             color = if (queryInput.isNotEmpty() && uiState !is ElectoralUiState.Loading) {
                                                 MaterialTheme.colorScheme.primary
@@ -1268,7 +1265,7 @@ fun ElectoralMainScreen(
                                         } else {
                                             MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
                                         },
-                                        modifier = Modifier.size(16.dp)
+                                        modifier = Modifier.size(20.dp)
                                     )
                                 }
                             }

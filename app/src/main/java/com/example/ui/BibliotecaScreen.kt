@@ -41,6 +41,14 @@ fun BibliotecaScreen(
         }
     }
 
+    val vista by viewModel.vistaBiblioteca.collectAsState()
+    LaunchedEffect(viewingDocument, searchingDocument) {
+        viewModel.setPdfAbierto(viewingDocument != null || searchingDocument != null)
+    }
+    DisposableEffect(Unit) {
+        onDispose { viewModel.setPdfAbierto(false) }
+    }
+
     // Discover any additional PDFs in assets
     val discoveredPdfs = remember(context) {
         PdfRendererManager.discoverAssetPdfs(context)
@@ -133,194 +141,20 @@ fun BibliotecaScreen(
         return
     }
 
-    Column(
+    val abrirDocumento: (PdfDocument) -> Unit = { doc ->
+        viewingDocument = doc
+        readerInitialPage = 0
+    }
+    val buscarEnDocumento: (PdfDocument) -> Unit = { doc -> searchingDocument = doc }
+
+    Box(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Simple clean header
-        Surface(
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 1.dp,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp)
-            ) {
-                Text(
-                    text = "BIBLIOTECA",
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    letterSpacing = 1.sp
-                )
-                Text(
-                    text = "Documentos y Leyes Oficiales",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Black,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(
-                    text = "Cada libro cuenta con buscador interno exclusivo, visor PDF y consulta en el asistente",
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
-        // Direct list of available books with 3 clear action buttons
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .padding(horizontal = 16.dp),
-            contentPadding = PaddingValues(top = 16.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            items(allDocuments) { doc ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("doc_item_${doc.id}"),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp)
-                    ) {
-                        // Title of the book
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(42.dp)
-                                    .background(
-                                        color = MaterialTheme.colorScheme.primaryContainer,
-                                        shape = RoundedCornerShape(12.dp)
-                                    ),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.PictureAsPdf,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(24.dp)
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = doc.title,
-                                    fontSize = 15.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = doc.authority,
-                                    fontSize = 11.5.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1
-                                )
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(14.dp))
-
-                        // Primary Action Button: BUSCAR EN LIBRO
-                        Button(
-                            onClick = { searchingDocument = doc },
-                            shape = RoundedCornerShape(10.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(40.dp)
-                                .testTag("btn_search_in_book_${doc.id}")
-                        ) {
-                            Icon(
-                                Icons.Default.Search,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "BUSCADOR DEL LIBRO (Artículos y Temas)",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        // Secondary Action Buttons: [ ABRIR PDF ] and [ CONSULTAR ASISTENTE ]
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            // [ ABRIR PDF ]
-                            OutlinedButton(
-                                onClick = {
-                                    viewingDocument = doc
-                                    readerInitialPage = 0
-                                },
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(40.dp)
-                                    .testTag("btn_open_pdf_${doc.id}")
-                            ) {
-                                Icon(
-                                    Icons.Default.MenuBook,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = "ABRIR PDF",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-
-                            // [ CONSULTAR ASISTENTE ]
-                            Button(
-                                onClick = {
-                                    val priorityPrompt = "¿Qué disposiciones y procedimientos principales establece el documento '${doc.title}'?"
-                                    viewModel.startDocumentSpecificQuery(doc.id, doc.title)
-                                    viewModel.onQueryInputChange(priorityPrompt)
-                                    viewModel.submitQuery(priorityPrompt)
-                                },
-                                shape = RoundedCornerShape(10.dp),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(40.dp)
-                                    .testTag("btn_consult_ai_${doc.id}")
-                            ) {
-                                Icon(
-                                    Icons.Default.QuestionAnswer,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text(
-                                    text = "CONSULTAR ASISTENTE",
-                                    fontSize = 11.5.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
-                            }
-                        }
-                    }
-                }
-            }
+        when (vista) {
+            com.example.data.VistaBiblioteca.LISTA -> BibliotecaLista(allDocuments, abrirDocumento, buscarEnDocumento)
+            com.example.data.VistaBiblioteca.CARRUSEL -> BibliotecaCarrusel(allDocuments, abrirDocumento, buscarEnDocumento)
         }
     }
 }
