@@ -25,9 +25,9 @@ class NewKnowledgeBaseSearchTest {
     }
 
     @Test
-    fun loadsAll167SituationsWithFullMetadata() {
+    fun loadsAll169SituationsWithFullMetadata() {
         val all = ElectoralKnowledgeBase.getAll()
-        assertEquals(167, all.size)
+        assertEquals(169, all.size)
 
         val inst001 = ElectoralKnowledgeBase.findById("INST-001")
         assertNotNull(inst001)
@@ -42,7 +42,7 @@ class NewKnowledgeBaseSearchTest {
 
         val formattedDui005 = ElectoralSearchEngine.formatStructuredResponse(dui005, MatchConfidenceLevel.HIGH)
         assertTrue(formattedDui005.contains("ADVERTENCIA"))
-        assertTrue(formattedDui005.contains("Elecciones 2024"))
+        assertTrue(formattedDui005.contains("Elecciones 2027"))
     }
 
     @Test

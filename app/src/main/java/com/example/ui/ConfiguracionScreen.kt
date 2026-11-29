@@ -506,6 +506,8 @@ fun ConfiguracionScreen(
                     lineHeight = 16.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+                EstadoVozSinConexion()
                 Spacer(modifier = Modifier.height(10.dp))
                 OutlinedButton(
                     onClick = {

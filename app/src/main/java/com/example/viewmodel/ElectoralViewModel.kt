@@ -234,6 +234,16 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         _voiceStatusMessage.value = "Escuchando…"
     }
 
+    /** Texto que el reconocedor va entendiendo mientras la persona habla: se muestra en el campo de la consulta. */
+    fun onVoicePartialText(text: String) {
+        _queryInput.value = text
+        _voiceStatusMessage.value = "Escuchando…"
+    }
+
+    fun setVoiceStatusMessage(message: String) {
+        _voiceStatusMessage.value = message
+    }
+
     fun cancelVoiceListening(message: String = "Escucha cancelada.") {
         _isVoiceTurn.value = false
         _voiceState.value = VoiceConversationState.IDLE

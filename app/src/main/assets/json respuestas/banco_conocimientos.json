@@ -1,16 +1,16 @@
 {
-  "version": "2.2",
+  "version": "2.3",
   "nombre": "Banco de Conocimientos - Asistente Electoral SV",
   "formato": "BANCO_CONOCIMIENTOS_ELECTORAL_SV",
-  "fechaExportacion": "2026-11-29 06:14:46",
-  "totalRegistros": 167,
+  "fechaExportacion": "2026-11-29 08:06:55",
+  "totalRegistros": 169,
   "categorias": {
     "Instalación": 15,
     "Votación": 37,
     "Identificación": 8,
     "Seguridad": 17,
-    "Vigilancia": 16,
-    "Escrutinio": 27,
+    "Vigilancia": 17,
+    "Escrutinio": 28,
     "Roles": 12,
     "Organismos Electorales": 9,
     "Recursos y Nulidades": 7,
@@ -98,7 +98,7 @@
           "Identificarse entre integrantes y vigilantes con credencial y DUI; verificar residencia en el municipio donde se ejercen las funciones.",
           "Verificar que estén presentes al menos 3 personas que cubran presidencia, secretaría y primera vocalía; con ese mínimo la JRV puede instalarse legalmente.",
           "Si falta un propietario, llamar a su suplente; si tampoco está, aplicar la sucesión ordenada de cargos (Presidente, Secretario, Primer Vocal, Segundo Vocal, Tercer Vocal).",
-          "Si aun así no se completan 3 miembros, avisar de inmediato a la JEM (o sus delegados o gestores logísticos) para que nombre a las personas necesarias.",
+          "Si aun así no se completan 3 miembros, avisar de inmediato a la JEM (o a sus delegados) para que nombre a las personas necesarias.",
           "Recibir el paquete electoral de la JEM o sus delegados y firmar el comprobante de recibido.",
           "Abrir el paquete y revisar con la hoja de contenido que el material esté completo: contar una a una las papeletas de cada bloque, verificar numeración correlativa y que correspondan al número de la JRV.",
           "Verificar que los padrones (búsqueda, firma y exhibición) correspondan a la JRV y coincidan entre sí; colocar el padrón de exhibición en lugar visible.",
@@ -113,7 +113,7 @@
         ],
         "quien_interviene": [
           "Junta Electoral Municipal (JEM)",
-          "Delegados y gestores logísticos de la JEM",
+          "Delegados de la JEM",
           "Vigilantes de partidos políticos",
           "Tribunal Supremo Electoral (TSE)"
         ],
@@ -224,9 +224,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "13",
-            "seccion": "Cap. 3: Principales actividades durante el día de la elección",
+            "seccion": "Paso 1: Ingreso al centro de votación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -239,8 +239,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-002",
@@ -360,10 +360,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "13",
-            "seccion": "Cap. 3: Ingreso al centro de votación e instalación de la JRV",
+            "pagina": "6",
+            "seccion": "Generalidades: ¿Cómo se conforma una JRV?",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -375,8 +375,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-003",
@@ -435,7 +435,7 @@
       "respuesta": {
         "situacion_detectada": "La JRV no alcanza el mínimo de 3 miembros para instalarse.",
         "que_hacer": [
-          "Informar inmediatamente a la JEM, a sus delegados o a los gestores logísticos distritales.",
+          "Informar inmediatamente a la JEM o a sus delegados.",
           "La JEM (o la Junta Departamental encargada del centro) nombra a cualquier ciudadano que cumpla los requisitos del Art. 101 CE y no tenga los impedimentos del Art. 119 CE.",
           "La persona nombrada debe ser salvadoreña, mayor de 18 años, saber leer y escribir, sin afiliación partidaria y residir en el municipio.",
           "Hacer constar el nombramiento en el acta; la JEM lo comunica a la Junta Departamental y al TSE."
@@ -538,10 +538,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "14",
-            "seccion": "Cap. 3: Instalación de la JRV",
+            "pagina": "7",
+            "seccion": "Generalidades: ¿Cómo se conforma una JRV?",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -554,8 +554,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-004",
@@ -692,8 +692,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-005",
@@ -745,11 +745,11 @@
       "respuesta": {
         "situacion_detectada": "Inconsistencia en el material electoral recibido antes de iniciar la votación.",
         "que_hacer": [
-          "La presidencia abre el paquete y verifica con la hoja de contenido que los materiales estén completos y en buen estado.",
-          "Contar una a una las papeletas de cada bloque (el instructivo 2024 indica bloques de 700 papeletas por elección).",
+          "El secretario, con apoyo de los demás miembros, verifica con la hoja de contenido que el paquete tenga todo lo enlistado; el secretario firma el acta de recepción del paquete (si aún no está, lo hace el presidente).",
+          "Comprobar que haya 700 papeletas de cada elección: presidente y vicepresidente, diputados a la Asamblea Legislativa y concejos municipales (instructivo 2027).",
           "Verificar que la numeración correlativa sea correcta y que el número impreso corresponda a la JRV.",
           "Verificar que las papeletas reúnan los requisitos del Art. 186 CE (sello del TSE, escudo, número correlativo y número de JRV en el reverso).",
-          "Si hay faltantes o errores, informar de inmediato a la JEM, a sus delegados o gestores logísticos para que lo resuelvan, y hacerlo constar en el acta de instalación.",
+          "Si hay faltantes o errores, informar de inmediato a la JEM o a sus delegados para que lo resuelvan, y hacerlo constar en el acta de instalación.",
           "Revisar que los padrones (búsqueda, firma y exhibición) correspondan a la JRV y coincidan entre sí."
         ],
         "que_no_hacer": [
@@ -759,7 +759,7 @@
         ],
         "quien_interviene": [
           "Junta Electoral Municipal (JEM)",
-          "Gestores logísticos distritales",
+          "Delegados de la JEM",
           "TSE"
         ],
         "fundamento_legal": [
@@ -829,10 +829,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "14",
-            "seccion": "Cap. 3: Actividades - Papeletas de votación",
+            "pagina": "15",
+            "seccion": "Paso 3: Verificación del contenido del paquete electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -844,8 +844,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-006",
@@ -946,8 +946,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-007",
@@ -1050,8 +1050,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-008",
@@ -1079,7 +1079,7 @@
       ],
       "contextos": [
         "instalacion_jrv",
-        "6:30 a.m.",
+        "7:00 a.m.",
         "antes de la apertura al público",
         "proceso_votacion"
       ],
@@ -1107,12 +1107,12 @@
       "respuesta": {
         "situacion_detectada": "Ejercicio del voto de las personas con función electoral antes de abrir la votación a la ciudadanía.",
         "que_hacer": [
-          "Antes de iniciar la votación para la ciudadanía (el instructivo 2024 indica 6:30 a.m.), la presidencia llama a los miembros de la JRV y a sus vigilantes (propietarios y suplentes) para que voten en esa JRV.",
-          "A cada uno se le retiene el DUI, que se le devuelve al cierre de la votación.",
+          "A las 7:00 a.m., antes de anunciar el inicio de la votación para la ciudadanía, la presidencia llama a los miembros de la JRV y a sus vigilantes (propietarios y suplentes) para que voten en esa misma JRV (Art. 195 CE).",
+          "Se les retiene el DUI en la bolsa provista, que se coloca en el depósito de la elección presidencial; el DUI se les devuelve al cierre de la votación.",
           "Los jefes de centro y supervisores de partidos votan en la primera JRV del centro; si el centro tiene más de 20 JRV, los supervisores votan en la segunda JRV.",
           "Se registran en las últimas hojas del padrón de firma (nombre, cargo y firma) y se les marca con tinta indeleble.",
           "Si se presentan después de abierta la votación a la ciudadanía, deben votar en la JRV que les corresponde según el padrón.",
-          "Los miembros de JED, JEM, sus delegados y gestores logísticos votan únicamente en la JRV que les corresponde según el padrón."
+          "Los miembros de JED, JEM y sus delegados votan únicamente en la JRV que les corresponde según el padrón."
         ],
         "que_no_hacer": [
           "NO permitir este voto especial una vez iniciada la votación de la ciudadanía.",
@@ -1122,7 +1122,7 @@
           "Presidente de JRV",
           "JEM"
         ],
-        "advertencia": "La hora de 6:30 a.m. proviene del Instructivo JRV 2024; verifique el instructivo vigente del TSE para la elección en curso.",
+        "advertencia": "El Art. 195 indica que la JRV y sus vigilantes votan a las 7:00 a.m. en su propia JRV, y así lo muestra la tabla del instructivo 2027. Un párrafo del instructivo menciona la primera mesa del centro: eso corresponde a las jefaturas de centro y supervisores. Ante la duda, siga a la JEM.",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -1148,10 +1148,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "16",
-            "seccion": "Cap. 3: Consideraciones especiales antes de iniciar la votación",
+            "pagina": "18",
+            "seccion": "Paso 7: Votación de la JRV y de delegados de instituciones públicas",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -1163,8 +1163,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-009",
@@ -1227,7 +1227,7 @@
           "Deben presentar su carné institucional (PNC, ANSP o Fuerza Armada; el delegado fiscal su acreditación) y su DUI vigente; el DUI se retiene hasta el cierre.",
           "Su nombre y número de DUI se consignan en el padrón de votantes de la última JRV.",
           "Solo pueden hacerlo inmediatamente después de instalada la JRV y antes de que comience la votación de la ciudadanía; después deben votar en la JRV que les corresponde según el padrón.",
-          "Pueden votar para Presidente y PARLACEN independientemente de su domicilio; para diputados solo si su domicilio corresponde al departamento y para concejos municipales solo si corresponde al municipio."
+          "Reciben siempre la papeleta presidencial; la de diputados solo si el domicilio de su DUI está en ese departamento y la de concejo municipal solo si está en ese municipio (instructivo 2027)."
         ],
         "que_no_hacer": [
           "NO permitir que voten sin mostrar el carné institucional junto al DUI.",
@@ -1272,10 +1272,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "16",
-            "seccion": "Cap. 3: Votación de personas delegadas de instituciones públicas",
+            "pagina": "18",
+            "seccion": "Paso 7: Votación de delegados de instituciones públicas",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -1287,8 +1287,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-010",
@@ -1424,9 +1424,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "20",
-            "seccion": "Cap. 4: Actividades durante la votación",
+            "seccion": "Actividades durante la votación: Generalidades del evento electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -1438,8 +1438,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-011",
@@ -1525,10 +1525,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "15",
-            "seccion": "Cap. 3: Ubicación de integrantes de la JRV",
+            "pagina": "17",
+            "seccion": "Paso 6: Ubicación de los integrantes de la JRV",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -1539,8 +1539,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-012",
@@ -1660,8 +1660,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-001",
@@ -1817,10 +1817,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "20",
-            "seccion": "Cap. 4: Funciones específicas durante la votación",
+            "pagina": "21",
+            "seccion": "Actividades durante la votación: Procedimiento para la emisión del voto",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -1835,8 +1835,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-002",
@@ -1980,10 +1980,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "31",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "28",
+            "seccion": "Denegación de voto",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -1995,8 +1995,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-003",
@@ -2081,10 +2081,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "28",
+            "seccion": "Denegación de voto: lo que no es causa de denegación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -2096,8 +2096,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-004",
@@ -2204,10 +2204,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "28",
+            "seccion": "Denegación de voto",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -2219,8 +2219,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-005",
@@ -2239,8 +2239,8 @@
         "DUI"
       ],
       "acciones": [
-        "Denegar voto",
-        "Mantener el orden"
+        "Mantener el orden",
+        "Pedir apoyo a la JEM"
       ],
       "contextos": [
         "proceso_votacion",
@@ -2270,8 +2270,8 @@
       "respuesta": {
         "situacion_detectada": "Persona en evidente estado de ebriedad o drogadicción en la JRV.",
         "que_hacer": [
-          "La JRV puede denegar el voto a la persona que se presente en evidente estado de ebriedad o drogadicción (instructivo TSE).",
-          "Anotar el caso en la sección de ciudadanos que no pudieron votar y hacerlo constar en el acta.",
+          "El instructivo 2027 ya no incluye la ebriedad entre las causas para denegar el voto: la JRV solo puede denegarlo por las causas del Art. 196 (DUI que no coincide o no es original, DUI falso o alterado, marca de tinta indeleble o no aparecer en el padrón).",
+          "Si la persona puede identificarse y votar sin alterar el orden, atenderla con calma y sin discutir.",
           "Si altera el orden, solicitar apoyo a la JEM; la PNC interviene si es requerida por los organismos electorales.",
           "La JEM puede sancionar con multa a quien se presente en estado de ebriedad al lugar de votación."
         ],
@@ -2283,6 +2283,7 @@
           "Junta Electoral Municipal (JEM)",
           "Policía Nacional Civil (PNC)"
         ],
+        "advertencia": "El instructivo 2024 permitía denegar el voto por ebriedad evidente; el instructivo 2027 ya no lo menciona. Si la JEM da otra indicación para esta elección, sígala.",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -2322,10 +2323,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "31",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "27",
+            "seccion": "Denegación de voto",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -2337,8 +2338,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-006",
@@ -2454,8 +2455,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-007",
@@ -2601,9 +2602,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "20",
-            "seccion": "Cap. 4: Actividades durante la votación",
+            "seccion": "Actividades durante la votación: Generalidades del evento electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -2615,8 +2616,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-008",
@@ -2747,8 +2748,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-009",
@@ -2833,9 +2834,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "22",
-            "seccion": "Cap. 4: Funciones de la segunda vocalía",
+            "seccion": "Procedimiento para la emisión del voto: segundo vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -2846,8 +2847,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-010",
@@ -2963,20 +2964,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "27",
-            "seccion": "Cap. 6: Atención a personas con discapacidad y adultas mayores",
+            "pagina": "25",
+            "seccion": "Situaciones especiales: Caso 3, atención a personas con discapacidad",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "26",
-            "seccion": "Cap. 6: Votación asistida",
+            "pagina": "25",
+            "seccion": "Situaciones especiales: Caso 3, votación asistida",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -2989,8 +2990,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-011",
@@ -3110,20 +3111,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "27",
-            "seccion": "Cap. 6: Votación asistida a la persona ciega o con baja visión",
+            "pagina": "26",
+            "seccion": "Situaciones especiales: Caso 6, personas con discapacidad visual",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "28",
-            "seccion": "Cap. 6: Sistema braille",
+            "pagina": "26",
+            "seccion": "Situaciones especiales: Caso 6, sistema braille",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -3135,8 +3136,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-012",
@@ -3221,10 +3222,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "27",
-            "seccion": "Cap. 6: Votación asistida a las personas sordas",
+            "pagina": "26",
+            "seccion": "Situaciones especiales: Caso 5, personas con discapacidad auditiva",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -3235,8 +3236,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-013",
@@ -3322,10 +3323,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "28",
-            "seccion": "Cap. 6: Votación asistida discapacidad intelectual o psicosocial",
+            "pagina": "27",
+            "seccion": "Situaciones especiales: Caso 7, discapacidad intelectual o psicosocial",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -3337,8 +3338,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-014",
@@ -3441,20 +3442,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "28",
-            "seccion": "Cap. 6: Trato preferencial",
+            "pagina": "25",
+            "seccion": "Situaciones especiales: Caso 3, prioridad en la fila",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "22",
-            "seccion": "Cap. 4: Funciones de la tercera vocalía",
+            "pagina": "23",
+            "seccion": "Procedimiento para la emisión del voto: tercer vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -3466,8 +3467,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-015",
@@ -3526,6 +3527,7 @@
         "quien_interviene": [
           "Junta Receptora de Votos"
         ],
+        "advertencia": "El instructivo 2027 ya no trae la sección específica sobre personas LGBTI que tenía el de 2024, pero mantiene la regla: la diferencia entre la apariencia y la fotografía no es causa para negar el voto si no hay duda de la identidad.",
         "fundamento_legal": [
           {
             "ley": "Constitución de la República de El Salvador",
@@ -3570,10 +3572,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "24",
-            "seccion": "Cap. 5: Situaciones especiales de la votación",
+            "pagina": "28",
+            "seccion": "Denegación de voto: lo que no es causa de denegación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -3584,8 +3586,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-016",
@@ -3677,10 +3679,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "21",
-            "seccion": "Cap. 4: Funciones de la primera vocalía",
+            "pagina": "22",
+            "seccion": "Procedimiento para la emisión del voto: primer vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -3691,8 +3693,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-017",
@@ -3793,8 +3795,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-018",
@@ -3894,8 +3896,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-019",
@@ -3946,7 +3948,7 @@
         "situacion_detectada": "Cierre de la votación con personas aún formadas.",
         "que_hacer": [
           "A las 5:00 p.m. la presidencia anuncia el cierre de la votación.",
-          "Solicita a una persona con función electoral acreditada ante la JRV que se coloque de último en la fila, para asegurar que voten únicamente quienes estaban formados al momento del cierre.",
+          "Pide al tercer vocal que se coloque al final de la fila, para que voten solo quienes ya estaban formados al momento del aviso de cierre (instructivo 2027).",
           "Las personas que ya estaban en la fila a las 5:00 p.m. votan normalmente; quienes lleguen después no pueden votar."
         ],
         "que_no_hacer": [
@@ -3996,10 +3998,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "31",
-            "seccion": "Cap. 7: Cierre de la votación",
+            "pagina": "30",
+            "seccion": "Escrutinio preliminar: Cierre de la votación y escrutinio",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -4010,8 +4012,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-020",
@@ -4143,8 +4145,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-021",
@@ -4260,8 +4262,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-022",
@@ -4306,7 +4308,7 @@
       "respuesta": {
         "situacion_detectada": "Depósito de votos estropeado o inutilizado.",
         "que_hacer": [
-          "Solicitar un nuevo depósito a la JEM, sus delegados o gestores logísticos.",
+          "Solicitar un nuevo depósito a la JEM o a sus delegados.",
           "Trasladar los votos ya emitidos al nuevo depósito en presencia de los vigilantes de los partidos y coaliciones.",
           "Hacer constar el hecho en el acta de cierre y escrutinio."
         ],
@@ -4344,9 +4346,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "24",
-            "seccion": "Cap. 5: Reemplazo de depósito de votos estropeado",
+            "seccion": "Situaciones especiales: Caso 2, reemplazo de depósito de votos dañado",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -4357,8 +4359,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-023",
@@ -4405,7 +4407,7 @@
         "que_hacer": [
           "Durante la votación no se abre la urna: dejar que el voto siga su curso.",
           "La tercera vocalía debe orientar a cada votante para que deposite cada papeleta en el depósito correspondiente.",
-          "En el escrutinio, la presidencia revisa el contenido de cada depósito; las papeletas que correspondan a otra elección se trasladan al depósito correcto antes de contarlas.",
+          "Antes del escrutinio, la presidencia, con los vocales y a la vista de los vigilantes, revisa los depósitos de concejos municipales (rosado) y de la Asamblea Legislativa (amarillo) y pasa sin desdoblar al depósito correcto las papeletas de otra elección (gris = presidencial); en cada escrutinio se hace lo mismo con las que aparezcan.",
           "Una papeleta en el depósito equivocado no es causa de nulidad por sí misma."
         ],
         "que_no_hacer": [
@@ -4454,10 +4456,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "36",
-            "seccion": "Cap. 8: Escrutinio - Paso 1",
+            "pagina": "35",
+            "seccion": "Escrutinio preliminar: Paso 6, apertura y ordenamiento de los depósitos",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -4468,8 +4470,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-024",
@@ -4604,8 +4606,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-025",
@@ -4728,8 +4730,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-026",
@@ -4842,8 +4844,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-027",
@@ -5012,8 +5014,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-028",
@@ -5161,8 +5163,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-029",
@@ -5292,8 +5294,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-030",
@@ -5452,8 +5454,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-031",
@@ -5572,8 +5574,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-032",
@@ -5763,10 +5765,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "22",
-            "seccion": "Cap. 4: Funciones específicas durante la votación",
+            "pagina": "24",
+            "seccion": "Procedimiento para la emisión del voto: tercer vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -5778,8 +5780,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-001",
@@ -5906,8 +5908,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-002",
@@ -6004,20 +6006,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "28",
+            "seccion": "Denegación de voto: lo que no es causa de denegación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
-            "ubicacion_pdf": "libros/instructivo-JRV.pdf",
-            "pdf_doc_id": "instructivo_jrv_tse"
-          },
-          {
-            "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
-            "tipo": "Instructivo TSE",
-            "pagina": "24",
-            "seccion": "Cap. 5: Situaciones especiales de la votación",
-            "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -6030,8 +6022,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-003",
@@ -6131,10 +6123,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "27",
+            "seccion": "Denegación de voto",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -6145,8 +6137,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-004",
@@ -6268,10 +6260,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "27",
+            "seccion": "Denegación de voto",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -6283,8 +6275,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-005",
@@ -6329,7 +6321,7 @@
       "respuesta": {
         "situacion_detectada": "DUI tramitado después del cierre del registro electoral.",
         "que_hacer": [
-          "Verificar el número de DUI con el último número válido indicado por el TSE en el instructivo de la elección (para 2024 fue 06942186-5).",
+          "Verificar el número de DUI con el último número admitido para votar, que el RNPN y el TSE harán del conocimiento público para las elecciones del 28 de febrero de 2027.",
           "Si el número es superior, la persona no puede votar: su inscripción no alcanzó el cierre del registro electoral.",
           "Anotarlo en la sección de 'CIUDADANOS Y CIUDADANAS QUE NO PUDIERON VOTAR'."
         ],
@@ -6340,7 +6332,7 @@
           "Junta Receptora de Votos",
           "TSE"
         ],
-        "advertencia": "El número límite (06942186-5) corresponde a las Elecciones 2024. Para cada elección el TSE fija un nuevo número en el instructivo vigente.",
+        "advertencia": "El número límite de las Elecciones 2024 (06942186-5) ya no aplica. Para las Elecciones 2027, use el número que publiquen el RNPN y el TSE.",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -6366,10 +6358,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "19",
+            "seccion": "Paso 7: Importante (último número de DUI)",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -6380,8 +6372,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-006",
@@ -6460,10 +6452,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "30",
-            "seccion": "Cap. 7: Denegación del voto",
+            "pagina": "28",
+            "seccion": "Denegación de voto: lo que no es causa de denegación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -6474,8 +6466,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-007",
@@ -6590,8 +6582,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DUI-008",
@@ -6722,8 +6714,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ARM-001",
@@ -6869,8 +6861,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ARM-002",
@@ -7009,8 +7001,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ARM-010",
@@ -7136,8 +7128,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-001",
@@ -7255,8 +7247,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-002",
@@ -7372,8 +7364,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-003",
@@ -7474,8 +7466,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-004",
@@ -7582,8 +7574,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-005",
@@ -7696,9 +7688,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "24",
-            "seccion": "Cap. 5: Situaciones especiales - Privación de funciones",
+            "seccion": "Situaciones especiales: Caso 1, privación de funciones",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -7710,8 +7702,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-006",
@@ -7854,8 +7846,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-007",
@@ -7983,8 +7975,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-008",
@@ -8034,7 +8026,7 @@
         "situacion_detectada": "Intromisión de terceros en la función de la JRV.",
         "que_hacer": [
           "Recordar que la JRV es un organismo electoral temporal que representa al TSE y es autoridad en su mesa.",
-          "La JRV solo recibe sugerencias de la vigilancia de los partidos y orientaciones únicamente de la JEM, sus delegados o gestores logísticos.",
+          "La JRV solo recibe sugerencias de la vigilancia de los partidos y orientaciones únicamente de la JEM o sus delegados.",
           "Los observadores no pueden intervenir en ninguna etapa ni inducir el voto.",
           "Si la interferencia persiste, informar a la JEM y, si es grave, solicitar apoyo de la PNC.",
           "Hacer constar el incidente en el acta."
@@ -8102,19 +8094,19 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "20",
-            "seccion": "Cap. 4: Actividades durante la votación",
+            "seccion": "Actividades durante la votación: Generalidades del evento electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "11",
-            "seccion": "Cap. 2: Indicación especial para las JRV",
+            "pagina": "12",
+            "seccion": "Generalidades: Fiscal electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -8126,8 +8118,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-009",
@@ -8272,8 +8264,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-010",
@@ -8415,8 +8407,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-011",
@@ -8572,9 +8564,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "11",
-            "seccion": "Cap. 2: Consideración sobre la observación electoral",
+            "seccion": "Generalidades: Observador electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -8586,8 +8578,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-012",
@@ -8692,10 +8684,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "33",
-            "seccion": "Cap. 8: Principales actividades después del cierre",
+            "pagina": "30",
+            "seccion": "Escrutinio preliminar: quiénes pueden presenciar el escrutinio",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -8706,8 +8698,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-013",
@@ -8810,8 +8802,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-001",
@@ -9005,8 +8997,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-002",
@@ -9152,8 +9144,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-003",
@@ -9253,10 +9245,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "16",
-            "seccion": "Cap. 3: Consideraciones especiales antes de iniciar la votación",
+            "pagina": "17",
+            "seccion": "Paso 6: Consideraciones especiales",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -9268,8 +9260,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-004",
@@ -9408,8 +9400,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-005",
@@ -9490,10 +9482,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "16",
-            "seccion": "Cap. 3: Consideraciones especiales antes de iniciar la votación",
+            "pagina": "18",
+            "seccion": "Paso 7: Votación de jefaturas de centro y supervisores",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -9505,8 +9497,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-006",
@@ -9612,8 +9604,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-007",
@@ -9695,10 +9687,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "20",
-            "seccion": "Cap. 4: Funciones de la presidencia",
+            "pagina": "21",
+            "seccion": "Procedimiento para la emisión del voto: presidente",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -9710,8 +9702,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-008",
@@ -9843,8 +9835,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-009",
@@ -9939,10 +9931,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "39",
-            "seccion": "Cap. 8: Generación, impresión y distribución de las copias del ACE",
+            "pagina": "41",
+            "seccion": "Escrutinio preliminar: Paso 4, impresión y distribución de actas",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -9954,8 +9946,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-010",
@@ -10058,8 +10050,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-011",
@@ -10160,8 +10152,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-012",
@@ -10243,10 +10235,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "28",
-            "seccion": "Cap. 6: Votación asistida por la JRV",
+            "pagina": "26",
+            "seccion": "Situaciones especiales: Caso 6, votación asistida por la JRV",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -10258,8 +10250,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-013",
@@ -10376,12 +10368,12 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-014",
-      "titulo": "Vigilante Colabora en el Escrutinio o Acompaña el Traslado del Paquete",
+      "titulo": "Vigilante en el Escrutinio y en el Traslado del Paquete: Qué Puede Hacer",
       "categoria": "Vigilancia",
       "subcategoria": "Funciones del Vigilante",
       "descripcion_situacion": "Participación del vigilante en el escrutinio y en la devolución del paquete electoral.",
@@ -10425,8 +10417,8 @@
         "situacion_detectada": "Colaboración del vigilante después del cierre.",
         "que_hacer": [
           "La JRV es la única autorizada para realizar el escrutinio en presencia de los vigilantes, a quienes debe facilitar su función fiscalizadora.",
-          "La JRV puede solicitar a los vigilantes colaboración, principalmente en la custodia de los votos válidos que les correspondan.",
-          "Los vigilantes pueden acompañar la devolución de la caja del paquete electoral a la JEM.",
+          "Según el instructivo 2027, los vigilantes y las demás personas presentes se limitan a observar el desarrollo del escrutinio: no cuentan ni custodian papeletas.",
+          "La devolución del paquete se hace al delegado de la JEM en el centro de votación, que revisa el contenido y firma el acta de recibo.",
           "También pueden acompañar la conducción de la documentación de la JEM a la JED, facilitándoseles medios para transporte y vigilancia."
         ],
         "que_no_hacer": [
@@ -10436,6 +10428,7 @@
           "Junta Receptora de Votos",
           "JEM"
         ],
+        "advertencia": "El instructivo 2024 permitía pedir a los vigilantes colaboración en la custodia de votos; el de 2027 indica que solo observan el escrutinio.",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -10475,10 +10468,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "33",
-            "seccion": "Cap. 8: Principales actividades después del cierre",
+            "pagina": "30",
+            "seccion": "Escrutinio preliminar: quiénes pueden presenciar el escrutinio",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -10489,8 +10482,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-015",
@@ -10607,8 +10600,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VIG-016",
@@ -10759,8 +10752,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-001",
@@ -10831,12 +10824,12 @@
       "respuesta": {
         "situacion_detectada": "Llegada de las 5:00 p.m., finalización de la votación e inicio del escrutinio preliminar en la JRV.",
         "que_hacer": [
-          "A las 5:00 p.m. la presidencia anuncia el cierre; una persona con función electoral acreditada se coloca de última en la fila para que voten solo quienes ya estaban formados.",
-          "Guardar el material que ya no se usa (crayones, sello 'SE PRESENTÓ A VOTAR', control de asistencia) y retirar de la mesa el frasco de tinta.",
-          "Punto a: la primera vocalía cuenta las papeletas sobrantes y las inutilizadas de cada elección; su número se consigna en el acta.",
-          "Punto b: la segunda vocalía inutiliza (rasga) las papeletas sobrantes, las introduce en su bolsa y guarda las inutilizadas en la suya; todo va a la caja del paquete.",
-          "Punto c: la tercera vocalía cuenta el número de firmas y huellas del padrón de firma.",
-          "La secretaría instala y verifica el equipo del sistema de registro y transmisión (si aplica), ingresa con usuario y contraseña y pone el sistema a cero.",
+          "A las 5:00 p.m. la presidencia anuncia el cierre y pide al tercer vocal que se coloque al final de la fila, para que voten solo quienes ya estaban formados.",
+          "Preparar el área: guardar los materiales que no se usarán en el escrutinio y poner el frasco de tinta en un lugar seguro hasta que el personal logístico de la DOE lo retire.",
+          "El secretario instala el kit de transmisión del Sistema de Escrutinio Preliminar (SEP), recibido desde las 4:00 p.m., hace la «puesta a cero total» frente a todos y registra a los integrantes de la JRV y a los vigilantes.",
+          "Al mismo tiempo, el presidente cuenta las firmas y huellas del padrón de firmas (Art. 202 lit. k), el primer vocal cuenta las papeletas sobrantes e inutilizadas de la elección que se va a escrutar y el segundo vocal inutiliza las sobrantes rasgándolas hasta la mitad (Art. 200 lit. a).",
+          "El presidente, con los vocales y a la vista de los vigilantes, revisa los depósitos de concejos (rosado) y de la Asamblea (amarillo) y pasa sin desdoblar las papeletas presidenciales (gris) a su depósito.",
+          "Se escruta en orden: presidente y vicepresidente, luego Asamblea Legislativa y al final concejos municipales (Art. 201).",
           "Abrir el depósito de votos y separar y contar los votos a favor de cada contendiente, los impugnados, los nulos y las abstenciones, en el orden legal de las elecciones.",
           "Levantar el acta de cierre y escrutinio haciendo constar incidencias e impugnaciones; firmarla y sellarla."
         ],
@@ -10933,20 +10926,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "31",
-            "seccion": "Cap. 7: Cierre de la votación",
+            "pagina": "30",
+            "seccion": "Escrutinio preliminar: Cierre de la votación y escrutinio",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "34",
-            "seccion": "Cap. 8: Consideraciones y pasos previos al escrutinio",
+            "pagina": "33",
+            "seccion": "Escrutinio preliminar: Paso 4, conteo de papeletas sobrantes",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -10960,8 +10953,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-002",
@@ -11020,7 +11013,7 @@
           "Junta Receptora de Votos",
           "TSE"
         ],
-        "advertencia": "Con la reforma constitucional de 2025 las elecciones presidenciales, legislativas y municipales se unifican a partir de 2027; aplique el orden del Art. 201 a las elecciones que se realicen en la jornada.",
+        "advertencia": "En las elecciones del 28 de febrero de 2027 se escrutan 3 elecciones, en este orden: presidente y vicepresidente, Asamblea Legislativa y concejos municipales (instructivo 2027).",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -11065,8 +11058,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-003",
@@ -11204,9 +11197,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "34",
-            "seccion": "Cap. 8: Consideraciones y pasos previos al escrutinio",
+            "seccion": "Escrutinio preliminar: Paso 4, conteo de papeletas sobrantes",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -11218,8 +11211,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-004",
@@ -11343,8 +11336,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-005",
@@ -11447,8 +11440,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-006",
@@ -11552,8 +11545,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-007",
@@ -11673,10 +11666,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "37",
-            "seccion": "Cap. 8: Escrutinio - Paso 3",
+            "pagina": "38",
+            "seccion": "Escrutinio presidencial: Paso 1, clasificación de votos",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -11688,8 +11681,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-008",
@@ -11794,8 +11787,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-009",
@@ -11877,10 +11870,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "47",
-            "seccion": "Cap. 8: Escrutinio - Clasificación de votos",
+            "pagina": "20",
+            "seccion": "Actividades durante la votación: Generalidades del evento electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -11892,8 +11885,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-010",
@@ -12042,10 +12035,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "42",
-            "seccion": "Cap. 8: Escrutinio de diputaciones - Paso 14",
+            "pagina": "44",
+            "seccion": "Escrutinio de diputaciones: Paso 1, clasificación de votos",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -12057,8 +12050,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-011",
@@ -12159,8 +12152,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-012",
@@ -12251,8 +12244,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-013",
@@ -12309,10 +12302,10 @@
       "respuesta": {
         "situacion_detectada": "Inconsistencia numérica en el escrutinio de la JRV.",
         "que_hacer": [
-          "Revisar nuevamente cada bloque: votos válidos por partido, impugnados, nulos, abstenciones, sobrantes e inutilizadas; la suma debe igualar el total de papeletas recibidas (bloque de 700 en 2024).",
+          "Revisar nuevamente cada bloque: votos válidos por partido, impugnados, nulos, abstenciones, sobrantes e inutilizadas; la suma debe igualar el total de papeletas recibidas (700 de cada elección según el instructivo 2027).",
           "Comparar el número de papeletas en urna con el número de firmas y huellas del padrón de firma.",
           "Si persiste la diferencia, consignar en el acta el total de papeletas faltantes indicando el motivo, y registrar el incidente en observaciones.",
-          "Con el sistema informático, si no cuadra con las papeletas exactas el programa no permite avanzar: recontar a la vista de los vigilantes.",
+          "En el SEP se registran papeletas entregadas, firmas y huellas del padrón, sobrantes, inutilizadas, faltantes, nulos, impugnados y abstenciones; todo se proyecta para que la JRV y los vigilantes lo verifiquen antes de imprimir el acta.",
           "Informar a la JEM si la inconsistencia no puede resolverse."
         ],
         "que_no_hacer": [
@@ -12363,10 +12356,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "38",
-            "seccion": "Cap. 8: Escrutinio - Paso 4 Verificación de resultados",
+            "pagina": "39",
+            "seccion": "Escrutinio presidencial: Paso 2, registro de resultados en el SEP",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -12378,8 +12371,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-014",
@@ -12433,7 +12426,7 @@
           "h) Total de papeletas inutilizadas; i) total de papeletas sobrantes; j) papeletas faltantes y su motivo.",
           "k) Número de votantes sellados o marcados en el padrón de firmas.",
           "l) Incidentes ocurridos durante la votación y el conteo; m) demás circunstancias que indique el Código.",
-          "La secretaría es la responsable del llenado del acta; todas las acciones se realizan a la vista de la JRV y vigilantes."
+          "El Sistema de Escrutinio Preliminar (SEP) genera el acta automáticamente con los datos que ingresa el secretario, a la vista de la JRV y de los vigilantes."
         ],
         "que_no_hacer": [
           "NO firmar el acta antes de haber consignado los datos y observaciones.",
@@ -12481,10 +12474,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "7",
-            "seccion": "Cap. 8: Consideraciones y pasos previos al escrutinio",
+            "pagina": "40",
+            "seccion": "Escrutinio presidencial: Paso 3, acta de cierre y escrutinio preliminar",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -12496,8 +12489,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-015",
@@ -12612,10 +12605,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "34",
-            "seccion": "Cap. 8: Consideraciones y pasos previos al escrutinio",
+            "pagina": "41",
+            "seccion": "Escrutinio presidencial: Paso 3, firma del acta original",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -12627,8 +12620,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-016",
@@ -12677,8 +12670,8 @@
         "situacion_detectada": "Distribución de las copias del acta de escrutinio.",
         "que_hacer": [
           "El ORIGINAL es para el TSE (lo entrega la presidencia al encargado recolector designado por el TSE).",
-          "Según el instructivo 2024: copia ROSADA para la JED; copia VERDE para la FGR; copias GRISES para los partidos o contendientes y una gris para la Junta de Vigilancia Electoral; copia AMARILLA para la JEM.",
-          "La secretaría imprime las copias, las firma y sella en el reverso y las entrega a la presidencia para su distribución.",
+          "Según el instructivo 2027: copia ROSADA para la JED; copia VERDE para la FGR; una copia GRIS por cada contendiente y una gris para la Junta de Vigilancia Electoral; copia AMARILLA para la JEM.",
+          "El secretario imprime las copias desde el SEP en papel corriente después de escanear el original, y la presidencia las distribuye. El candidato no partidario puede pedir copia a la JED o a la FGR.",
           "Si las copias de la FGR o la JVE no son retiradas, se entregan a la JEM al devolver el paquete; las copias grises sobrantes se depositan en la caja del paquete."
         ],
         "que_no_hacer": [
@@ -12693,7 +12686,7 @@
           "FGR",
           "Junta de Vigilancia Electoral"
         ],
-        "advertencia": "Los colores corresponden al Instructivo JRV 2024; el TSE puede variarlos para cada elección.",
+        "advertencia": "Los colores corresponden al Instructivo JRV 2027 (elecciones del 28 de febrero de 2027); el TSE puede variarlos en cada elección.",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -12733,10 +12726,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "39",
-            "seccion": "Cap. 8: Generación, impresión y distribución de las copias del ACE",
+            "pagina": "41",
+            "seccion": "Escrutinio preliminar: Paso 4, impresión y distribución de actas",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -12748,8 +12741,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-017",
@@ -12788,6 +12781,8 @@
         "entregar el acta original",
         "recolector",
         "SRT",
+        "SEP",
+        "sistema de escrutinio preliminar",
         "conteo rapido",
         "transmite",
         "se transmite",
@@ -12802,11 +12797,11 @@
       "respuesta": {
         "situacion_detectada": "Entrega del original del acta y transmisión de resultados preliminares.",
         "que_hacer": [
-          "La secretaría digitaliza el acta firmada y sellada en el escáner, verifica que el sistema reconozca el papel de seguridad foliado y la calidad de la imagen, y carga el PDF en el sistema.",
+          "El secretario escanea en el SEP el acta original ya firmada y sellada (el escáner la hala solo), da clic en «guardar» y luego en «siguiente».",
           "La presidencia entrega inmediatamente y sin objeción el original del acta a la persona designada por el TSE; esta firma el comprobante 'Recibo de ACE' (original para el recolector, copia para la presidencia).",
           "El acta se transmite por los medios que el TSE establezca y se traslada físicamente al Centro Nacional de Procesamiento de Resultados Electorales.",
           "La transmisión puede ser presenciada por el jefe de centro de cada partido, un delegado de cada candidato no partidario, la FGR y la Junta de Vigilancia Electoral.",
-          "Al finalizar, presionar FINALIZAR en el sistema y cerrar sesión."
+          "Al terminar de imprimir y entregar las copias, el secretario da clic en «FINALIZAR» para guardar los datos; el envío es automático y, si falla el internet, al terminar todos los escrutinios se habilitan botones para enviarlos."
         ],
         "que_no_hacer": [
           "NO retener el acta original: el incumplimiento, salvo caso fortuito o fuerza mayor, se sanciona.",
@@ -12856,20 +12851,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "39",
-            "seccion": "Cap. 8: Escrutinio - Paso 9",
+            "pagina": "41",
+            "seccion": "Escrutinio presidencial: escaneo del acta original",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "40",
-            "seccion": "Cap. 8: Entrega del acta original",
+            "pagina": "42",
+            "seccion": "Escrutinio preliminar: Paso 6, entrega del acta original",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -12881,8 +12876,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-018",
@@ -12939,10 +12934,10 @@
         "situacion_detectada": "Cierre de actividades de la JRV.",
         "que_hacer": [
           "Ordenar y separar las papeletas según la elección y empacarlas en sus bolsas (válidos, nulos, impugnados, abstenciones, sobrantes, inutilizadas).",
-          "Guardar en la caja de devolución los materiales restantes y sellarla con cinta adhesiva.",
-          "La JRV se dirige al lugar establecido por la JEM para devolver la caja del paquete y las copias del acta que correspondan, firmando el comprobante.",
-          "De la entrega se levanta acta por duplicado firmada por ambas juntas; cada una conserva un ejemplar.",
-          "Los vigilantes pueden acompañar este acto. Con la devolución finaliza el trabajo de la JRV."
+          "Después de entregar la última acta original al recolector, la JRV desinstala el kit de transmisión y guarda sus componentes; el técnico de transmisión lo revisa y firma con el secretario el acta de devolución del equipo; el kit se sella con marchamos y se traslada en custodia de la PNC.",
+          "La JRV revisa que el paquete contenga todo lo de la hoja de materiales y llama al delegado de la JEM, que revisa el contenido y firma el acta de recibo del paquete electoral.",
+          "Las copias del acta de la FGR, de la JVE o grises que no fueron retiradas se entregan a la JEM junto con el paquete.",
+          "Con la devolución del paquete y las copias del acta finaliza el trabajo de la JRV."
         ],
         "que_no_hacer": [
           "NO llevarse material electoral a casa ni dejarlo sin custodia.",
@@ -12991,10 +12986,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "45",
-            "seccion": "Cap. 8: Devolución de la caja del paquete",
+            "pagina": "57",
+            "seccion": "Devolución del paquete electoral (Art. 210 CE)",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -13006,8 +13001,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-019",
@@ -13138,8 +13133,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-020",
@@ -13218,10 +13213,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "34",
-            "seccion": "Cap. 8: Consideraciones y pasos previos al escrutinio",
+            "pagina": "22",
+            "seccion": "Procedimiento para la emisión del voto: JRV con 3 integrantes",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -13232,8 +13227,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-021",
@@ -13281,7 +13276,7 @@
         "que_hacer": [
           "La JRV es la única autorizada para escrutar, en presencia de los vigilantes de los partidos y coaliciones contendientes.",
           "Directores y delegados de la Junta de Vigilancia Electoral pueden permanecer para verificar el escrutinio.",
-          "Delegados de la JEM y gestores logísticos distritales pueden permanecer en representación de la JEM.",
+          "Delegados de la JEM pueden permanecer en representación de la JEM.",
           "Observadores nacionales e internacionales y prensa debidamente acreditados por el TSE pueden presenciarlo.",
           "Los componentes del sistema y los depósitos deben disponerse de modo que todos los presentes vean el proceso."
         ],
@@ -13338,10 +13333,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "33",
-            "seccion": "Cap. 8: Principales actividades después del cierre",
+            "pagina": "30",
+            "seccion": "Escrutinio preliminar: Cierre de la votación y escrutinio",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -13353,8 +13348,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-022",
@@ -13474,8 +13469,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-023",
@@ -13595,8 +13590,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-024",
@@ -13644,7 +13639,7 @@
         "que_hacer": [
           "Registrar las papeletas sobrantes e inutilizadas y el número de firmas y huellas del padrón.",
           "La presidencia extrae cada papeleta, la muestra a la JRV y vigilantes verificando que corresponda a la JRV, y la clasifica: votos válidos por partido; por coalición (dos o más banderas coaligadas); nulos; abstenciones; impugnados.",
-          "La presidencia cuenta a viva voz cada bloque y la secretaría registra las cantidades; la tercera vocalía guarda las papeletas procesadas en la bolsa de 'votos válidos'.",
+          "La presidencia cuenta a viva voz cada bloque y el secretario registra las cantidades en el SEP, a la vista de todos en la proyección.",
           "Contar impugnados, nulos y abstenciones; verificar totales con los vigilantes; capturar observaciones.",
           "Generar e imprimir el acta, verificarla, firmarla y sellarla; digitalizarla, transmitirla, distribuir copias y entregar el original al recolector."
         ],
@@ -13708,10 +13703,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "46",
-            "seccion": "Cap. 8: Escrutinio de la elección de concejos municipales",
+            "pagina": "56",
+            "seccion": "Escrutinio preliminar de concejos municipales",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -13723,8 +13718,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-025",
@@ -13818,10 +13813,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "36",
-            "seccion": "Cap. 8: Escrutinio - Paso 1",
+            "pagina": "39",
+            "seccion": "Escrutinio presidencial: Paso 1, verificación de papeletas",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -13833,8 +13828,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-026",
@@ -14005,9 +14000,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "21",
-            "seccion": "Cap. 4: Funciones específicas durante la votación",
+            "seccion": "Procedimiento para la emisión del voto: secretario",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14020,8 +14015,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-001",
@@ -14079,7 +14074,7 @@
           "Anotar a quienes no pudieron votar en el formulario al final del padrón de búsqueda.",
           "Ofrecer las opciones de votación asistida a personas ciegas o con discapacidad y, si procede, realizar la marca frente a la JRV.",
           "A LAS 5:00 p.m.: anunciar el cierre de la votación y asegurar que solo voten quienes estaban en la fila.",
-          "ESCRUTINIO: extraer y mostrar cada papeleta verificando el número de JRV, clasificarla y contar a viva voz cada bloque.",
+          "ESCRUTINIO: contar las firmas y huellas del padrón de firmas; revisar los depósitos; extraer una a una las papeletas, mostrarlas verificando el número de JRV, clasificarlas y contar a viva voz cada bloque.",
           "Distribuir las copias del acta y entregar el original al encargado recolector del TSE, firmando el recibo.",
           "Dirigir la devolución del paquete electoral a la JEM."
         ],
@@ -14145,20 +14140,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "20",
-            "seccion": "Cap. 4: Funciones de la presidencia",
+            "pagina": "21",
+            "seccion": "Procedimiento para la emisión del voto: presidente",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "35",
-            "seccion": "Cap. 8: Escrutinio - Punto i",
+            "pagina": "38",
+            "seccion": "Escrutinio presidencial: Paso 1, extracción y clasificación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14171,8 +14166,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-002",
@@ -14225,12 +14220,12 @@
       "respuesta": {
         "situacion_detectada": "Consulta sobre las funciones de la secretaría de la JRV.",
         "que_hacer": [
-          "INSTALACIÓN: contar, revisar, firmar y sellar las papeletas, cerciorándose de que reúnen los requisitos de ley; llenar el acta de instalación.",
+          "INSTALACIÓN: firmar el acta de recepción del paquete y verificar con la hoja de contenido que esté completo (700 papeletas de cada elección y 3 padrones); llenar el acta de instalación.",
           "VOTACIÓN: en presencia del votante, firmar y sellar las papeletas (sello 'JRV') y mostrarlas firmadas y selladas a la JRV, vigilantes y votante.",
           "Retirar la esquina desprendible con los últimos tres dígitos del correlativo y depositarla en la bolsa respectiva; entregar papeletas y crayón al votante.",
           "Firmar y sellar los formularios que comprueban la participación de miembros, vigilantes, jefes de centro y supervisores (para su permiso laboral).",
-          "ESCRUTINIO: es responsable del llenado del acta y del sistema de registro y transmisión: instalar el equipo, ingresar con usuario y contraseña, poner a cero, registrar datos de integrantes y vigilantes, sobrantes, firmas y resultados.",
-          "Generar, imprimir, recabar firmas, sellar, digitalizar y transmitir el acta; imprimir, firmar y sellar las copias y entregarlas a la presidencia."
+          "ESCRUTINIO: recibir desde las 4:00 p.m. el kit de transmisión y firmar el «recibido»; instalarlo, entrar al Sistema de Escrutinio Preliminar (SEP) con el usuario y la clave del sobre sellado, hacer la «puesta a cero total» frente a todos y registrar a integrantes y vigilantes.",
+          "Ingresar los datos de cada escrutinio en el SEP a la vista de todos (proyección), anotar observaciones, imprimir el acta original en el papel especial, recabar firmas y sello, escanearla, imprimir las copias y dar clic en «FINALIZAR»; al final, guardar el kit y firmar su devolución con el técnico."
         ],
         "que_no_hacer": [
           "NO entregar papeletas sin firma y sello: se le impone el máximo de la multa del Art. 232 CE.",
@@ -14322,19 +14317,19 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "21",
-            "seccion": "Cap. 4: Funciones de la secretaría",
+            "seccion": "Procedimiento para la emisión del voto: secretario",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "7",
-            "seccion": "Cap. 8: Consideraciones previas al escrutinio",
+            "pagina": "8",
+            "seccion": "Generalidades: Funciones de cada integrante de la JRV",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14347,8 +14342,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-003",
@@ -14448,10 +14443,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "21",
-            "seccion": "Cap. 4: Funciones de la primera vocalía",
+            "pagina": "22",
+            "seccion": "Procedimiento para la emisión del voto: primer vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14463,8 +14458,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-004",
@@ -14566,9 +14561,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "22",
-            "seccion": "Cap. 4: Funciones de la segunda vocalía",
+            "seccion": "Procedimiento para la emisión del voto: segundo vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14580,8 +14575,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-005",
@@ -14637,7 +14632,7 @@
           "Guiar al anaquel y a los depósitos a las personas con discapacidad que lo requieran; introducir las papeletas en los depósitos cuando la discapacidad lo exija.",
           "Velar por las condiciones de votación secreta en el anaquel.",
           "Indicar al votante que, después de marcar y doblar, introduzca las papeletas en los depósitos correctos y devuelva el crayón.",
-          "ESCRUTINIO: contar el número de firmas y huellas del padrón de firma (punto c) y guardar en la bolsa de 'votos válidos' las papeletas procesadas."
+          "ANTES DE VOTAR: armar los depósitos de votos y ubicarlos en su base, al costado izquierdo de la mesa. En una JRV de 3 integrantes, estas funciones las hace el primer vocal."
         ],
         "que_no_hacer": [
           "NO acercarse al anaquel mientras alguien vota, salvo asistencia solicitada.",
@@ -14685,20 +14680,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "22",
-            "seccion": "Cap. 4: Funciones de la tercera vocalía",
+            "pagina": "23",
+            "seccion": "Procedimiento para la emisión del voto: tercer vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "35",
-            "seccion": "Cap. 8: Consideraciones previas al escrutinio",
+            "pagina": "8",
+            "seccion": "Generalidades: Funciones de cada integrante de la JRV",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14710,8 +14705,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-006",
@@ -14838,10 +14833,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "7",
-            "seccion": "Cap. 1: Qué es una Junta Receptora de Votos",
+            "pagina": "6",
+            "seccion": "Generalidades: ¿Qué es una JRV?",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14853,8 +14848,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-007",
@@ -14907,7 +14902,7 @@
           "Supervisar la integración de las JRV al iniciar la votación y tomar las medidas para su legal integración (nombramientos del Art. 109).",
           "Conocer y resolver cualquier situación que interfiera el normal desarrollo de la votación e informar a la JED y al TSE de las quejas contra miembros de JRV.",
           "Recibir actas y documentación y elaborar el acta general municipal preliminar; entregar copias al TSE, JED y partidos a más tardar 18 horas después de la votación.",
-          "Cuenta con equipos distritales de apoyo logístico (gestores logísticos) que colaboran con las JRV."
+          "Nombra delegados, a propuesta de los partidos que la integran, que apoyan a las JRV en el centro de votación; las JRV deben colaborar con ellos en todo momento (instructivo 2027)."
         ],
         "que_no_hacer": [
           "NO puede la JRV desatender las orientaciones de la JEM, que es su autoridad inmediata superior."
@@ -14970,10 +14965,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "9",
-            "seccion": "Cap. 1: Relación con la Junta Electoral Municipal",
+            "pagina": "10",
+            "seccion": "Generalidades: Relación de la JRV con la JEM",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -14985,8 +14980,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-008",
@@ -15088,8 +15083,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-009",
@@ -15251,8 +15246,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-010",
@@ -15302,7 +15297,7 @@
           "Existe un fiscal electoral dependiente de la Fiscalía General de la República.",
           "Actúa de oficio o a petición de parte para la aplicación de sanciones del Código y entabla las acciones penales que correspondan; no puede inhibirse de actuar.",
           "En los centros de votación pueden actuar delegados fiscales acreditados ante la JEM; votan en la última JRV del centro mostrando su acreditación y DUI.",
-          "Recibe la segunda copia del acta de cierre y escrutinio (franja verde según el instructivo 2024) y puede presenciar la transmisión.",
+          "Recibe la segunda copia del acta de cierre y escrutinio (franja verde según el instructivo 2027) y puede presenciar la transmisión.",
           "Debe ser informada cuando la JRV decomise un DUI falso o alterado o detecte votantes con tinta indeleble."
         ],
         "que_no_hacer": [
@@ -15379,10 +15374,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "11",
-            "seccion": "Cap. 2: Consideración sobre las personas delegadas de la FGR",
+            "pagina": "12",
+            "seccion": "Generalidades: Fiscal electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -15394,8 +15389,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-011",
@@ -15442,7 +15437,7 @@
           "Vigila la organización, actualización, depuración y publicación del registro electoral y la emisión de padrones.",
           "Vigila la emisión del DUI y fiscaliza los sistemas del RNPN.",
           "Asiste a las sesiones del TSE cuando es convocada, con derecho únicamente a voz.",
-          "Sus directores y delegados pueden permanecer en el centro de votación para verificar el escrutinio y presenciar la transmisión; reciben copia del acta (franja gris según instructivo 2024)."
+          "Sus directores y delegados pueden permanecer en el centro de votación para verificar el escrutinio y presenciar la transmisión; reciben copia del acta (franja gris según el instructivo 2027)."
         ],
         "que_no_hacer": [
           "NO tiene voto en las decisiones del TSE ni de las JRV."
@@ -15523,8 +15518,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ROL-012",
@@ -15672,8 +15667,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-001",
@@ -15808,9 +15803,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "7",
-            "seccion": "Cap. 1: Requisitos para integrar las JRV",
+            "seccion": "Generalidades: Requisitos para integrar una JRV",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -15822,8 +15817,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-002",
@@ -15929,10 +15924,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "8",
-            "seccion": "Cap. 1: No pueden integrar una JRV",
+            "pagina": "7",
+            "seccion": "Generalidades: Requisitos para integrar una JRV",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -15944,8 +15939,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-003",
@@ -16074,8 +16069,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-004",
@@ -16189,9 +16184,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "9",
-            "seccion": "Cap. 1: Negativa a desempeñar los cargos",
+            "seccion": "Generalidades: ¿Qué pasa si me niego a aceptar el cargo?",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -16203,8 +16198,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-005",
@@ -16294,10 +16289,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "8",
-            "seccion": "Cap. 1: Desempeño de cargo",
+            "pagina": "9",
+            "seccion": "Generalidades: Desempeño del cargo (Art. 113 CE)",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -16308,8 +16303,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-006",
@@ -16400,8 +16395,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-007",
@@ -16555,8 +16550,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-008",
@@ -16672,8 +16667,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "OET-009",
@@ -16801,8 +16796,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-001",
@@ -16902,8 +16897,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-002",
@@ -16985,8 +16980,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-003",
@@ -17096,8 +17091,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-004",
@@ -17226,8 +17221,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-005",
@@ -17362,8 +17357,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-006",
@@ -17463,8 +17458,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REC-007",
@@ -17582,8 +17577,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DEL-001",
@@ -17711,8 +17706,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DEL-002",
@@ -17836,8 +17831,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DEL-003",
@@ -17973,8 +17968,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "DEL-004",
@@ -18109,8 +18104,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "PRO-001",
@@ -18230,8 +18225,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "PRO-002",
@@ -18329,8 +18324,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "PRO-003",
@@ -18443,8 +18438,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "PRO-004",
@@ -18546,8 +18541,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REG-001",
@@ -18688,8 +18683,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REG-002",
@@ -18805,8 +18800,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REG-003",
@@ -18907,8 +18902,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "REG-004",
@@ -19007,10 +19002,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "15",
-            "seccion": "Cap. 3: Padrones electorales",
+            "pagina": "16",
+            "seccion": "Paso 3: Verificación del contenido del paquete (padrones)",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -19022,8 +19017,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-001",
@@ -19172,8 +19167,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-002",
@@ -19322,8 +19317,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-003",
@@ -19453,9 +19448,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "13",
-            "seccion": "Cap. 3: Ingreso al centro de votación e instalación de la JRV",
+            "seccion": "Paso 1: Ingreso al centro de votación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -19467,8 +19462,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-004",
@@ -19625,8 +19620,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-005",
@@ -19743,8 +19738,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-006",
@@ -19842,8 +19837,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ELE-007",
@@ -19951,8 +19946,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-033",
@@ -20092,8 +20087,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-034",
@@ -20106,7 +20101,7 @@
         "Secretario de JRV",
         "Segunda vocalía",
         "JEM",
-        "Gestor logístico"
+        "Delegado de la JEM"
       ],
       "objetos": [
         "Papeleta",
@@ -20159,11 +20154,11 @@
       "respuesta": {
         "situacion_detectada": "Falta de papeletas, tinta u otro material durante la votación.",
         "que_hacer": [
-          "Avisar de inmediato a la JEM, a sus delegados o a los gestores logísticos distritales para que repongan el material; la JEM debe dar cuenta de cualquier insuficiencia de garantías para el buen desarrollo de la elección (Art. 98 lit. f CE).",
+          "Avisar de inmediato a la JEM o a sus delegados para que repongan el material; la JEM debe dar cuenta de cualquier insuficiencia de garantías para el buen desarrollo de la elección (Art. 98 lit. f CE).",
           "Hacer constar en el acta la hora, el material que faltó y la solución dada.",
           "Mientras llega la reposición, mantener el orden de la fila; la votación es continua y termina a las 17:00 (Art. 198).",
           "Al llegar las papeletas de reposición, el secretario las firma y sella igual que las demás antes de entregarlas (Art. 196).",
-          "Recordar que cada JRV recibe papeletas según su padrón (bloques de 700) y que el TSE imprime un 1 % adicional para reposición (Art. 187)."
+          "Recordar que cada JRV recibe 700 papeletas de cada elección (instructivo 2027) y que el TSE imprime un 1 % adicional para reposición (Art. 187)."
         ],
         "que_no_hacer": [
           "NO usar papeletas de otra JRV, fotocopias ni papeletas sin firma y sello del secretario.",
@@ -20173,7 +20168,7 @@
         "quien_interviene": [
           "Junta Receptora de Votos",
           "Junta Electoral Municipal (JEM)",
-          "Gestores logísticos distritales"
+          "Delegados de la JEM"
         ],
         "advertencia": "El Código Electoral no describe un procedimiento específico para cuando se agota el material; la reposición la coordina la JEM. Siga sus indicaciones y las del instructivo vigente.",
         "fundamento_legal": [
@@ -20272,9 +20267,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "14",
-            "seccion": "Cap. 3: Instalación de la JRV y recepción del paquete",
+            "seccion": "Paso 2: Recepción del paquete electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -20287,8 +20282,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-035",
@@ -20447,9 +20442,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "22",
-            "seccion": "Cap. 4: Funciones específicas durante la votación",
+            "seccion": "Procedimiento para la emisión del voto: tercer vocal",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -20462,8 +20457,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-036",
@@ -20614,9 +20609,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "21",
-            "seccion": "Cap. 4: Funciones específicas durante la votación",
+            "seccion": "Procedimiento para la emisión del voto: presidente",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -20629,8 +20624,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "VOT-037",
@@ -20748,10 +20743,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "22",
-            "seccion": "Cap. 4: Funciones de la tercera vocalía (trato preferencial)",
+            "pagina": "23",
+            "seccion": "Procedimiento para la emisión del voto: tercer vocal (trato preferencial)",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -20764,8 +20759,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "ESC-027",
@@ -20775,13 +20770,13 @@
       "descripcion_situacion": "La JRV se equivocó al digitar una cantidad, un nombre o una observación del acta, antes o después de imprimirla.",
       "actores": [
         "Secretario de JRV",
-        "Auxiliar de soporte"
+        "Técnico de transmisión del TSE"
       ],
       "objetos": [
         "Acta de cierre y escrutinio",
         "Acta impresa",
-        "Sistema de registro y transmisión",
-        "Papel foliado"
+        "Sistema de Escrutinio Preliminar (SEP)",
+        "Papel especial"
       ],
       "acciones": [
         "Corregir una equivocación",
@@ -20839,24 +20834,24 @@
       "respuesta": {
         "situacion_detectada": "Dato erróneo en el acta de cierre y escrutinio.",
         "que_hacer": [
-          "Revisar los datos en el sistema ANTES de generar el acta: la JRV verifica que las cantidades estén bien sumadas y el sistema no avanza si el total no cuadra con las papeletas del bloque (Instructivo JRV, escrutinio).",
-          "Después de imprimir y ANTES de firmar, cada integrante y los vigilantes verifican los votos en el acta; si hay un error, avisar en ese momento.",
-          "Para corregir, pedir apoyo al Auxiliar de soporte y seguir el procedimiento del sistema del TSE; consultar a la JEM si el sistema no permite corregir.",
-          "Las incidencias se anotan en el campo de observaciones del acta.",
+          "Antes de imprimir, revisar en la proyección los datos que el secretario ingresa en el Sistema de Escrutinio Preliminar (SEP): la JRV y los vigilantes los ven en pantalla.",
+          "Si el error está en los votos de un partido, el SEP tiene opciones para corregir (por ejemplo «Corregir bandera»); si está en los datos de los integrantes, el secretario usa la «puesta a cero total para JRV» y los ingresa de nuevo (instructivo 2027).",
+          "El acta original impresa la revisan todos antes de firmarla; si hay un error, avisar en ese momento y no firmar. Si el sistema no permite corregir, o el botón dice «guardar» en lugar de «imprimir», pedir asistencia al técnico de transmisión del TSE del centro de votación y, si no se resuelve, a la JEM.",
+          "Las incidencias se anotan en la pantalla de observaciones del acta.",
           "El acta debe ser firmada por todos los miembros de la JRV (Art. 108 lit. b); se levanta en los formularios que proporciona el TSE (Art. 209) y debe hacer constar los datos del Art. 202."
         ],
         "que_no_hacer": [
           "NO tachar, borrar ni escribir a mano sobre el acta impresa para cambiar cifras.",
           "NO firmar un acta con datos que no coinciden con el conteo.",
-          "NO usar hojas de papel foliado de otra JRV."
+          "NO imprimir el acta original en un papel distinto del papel especial de la JRV."
         ],
         "quien_interviene": [
           "Junta Receptora de Votos",
-          "Auxiliar de soporte",
+          "Técnico de transmisión del TSE",
           "Junta Electoral Municipal (JEM)",
           "Vigilantes de partido"
         ],
-        "advertencia": "El Código Electoral no trae reglas para corregir el acta: el procedimiento lo fija el sistema informático y el instructivo del TSE de cada elección. Siga las indicaciones del Auxiliar de soporte y de la JEM.",
+        "advertencia": "El Código Electoral no trae reglas para corregir el acta: el procedimiento lo fija el Sistema de Escrutinio Preliminar (SEP) y el instructivo del TSE de cada elección. Siga las indicaciones del técnico de transmisión del TSE y de la JEM.",
         "fundamento_legal": [
           {
             "ley": "Código Electoral de El Salvador",
@@ -20910,20 +20905,20 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "38",
-            "seccion": "Cap. 6: Escrutinio, verificación de resultados",
+            "pagina": "41",
+            "seccion": "Escrutinio presidencial: Paso 3, firma del acta original",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           },
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "34",
-            "seccion": "Cap. 6: Equipo de apoyo al escrutinio",
+            "pagina": "41",
+            "seccion": "Escrutinio presidencial: Paso 3, impresión del acta original",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -20936,8 +20931,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-013",
@@ -20991,7 +20986,12 @@
         "miembro enfermo",
         "un miembro se enfermo",
         "enfermo un miembro de la jrv",
-        "se puso mal"
+        "se puso mal",
+        "se retiro a mitad de la votacion",
+        "quien lo sustituye",
+        "quien sustituye al presidente",
+        "se retiro el presidente",
+        "se retiro un miembro"
       ],
       "sinonimos": {
         "enfermo": [
@@ -21011,7 +21011,7 @@
           "Atender primero la salud de la persona y, si es necesario, pedir ayuda a la PNC o a los servicios de emergencia.",
           "Si hay suplente presente, este asume el cargo (las JRV se integran con propietarios y sus suplentes, Art. 100).",
           "Si no hay suplente, se sigue la sucesión del instructivo: el puesto inferior sube a ocupar el superior hasta cubrir por lo menos presidencia, secretaría y primera vocalía; la JRV puede funcionar con un mínimo de tres miembros (Art. 100).",
-          "Informar a la JEM, a sus delegados o a los gestores logísticos distritales y hacerlo constar en el acta con la hora.",
+          "Informar a la JEM o a sus delegados y hacerlo constar en el acta con la hora.",
           "La votación no se interrumpe: es continua hasta las 17:00 (Art. 198).",
           "Quien se retiró por causa justificada puede presentar al TSE su justificación por escrito, con pruebas (por ejemplo, constancia médica), dentro de los 3 días hábiles siguientes a la elección (Art. 242)."
         ],
@@ -21078,10 +21078,10 @@
           {
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
-            "pagina": "13",
-            "seccion": "Cap. 3: Instalación de la JRV (sucesión de cargos)",
+            "pagina": "6",
+            "seccion": "Generalidades: ¿Cómo se conforma una JRV?",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -21095,8 +21095,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-014",
@@ -21232,9 +21232,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "20",
-            "seccion": "Cap. 4: Durante la votación",
+            "seccion": "Actividades durante la votación: Generalidades del evento electoral",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -21247,8 +21247,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "INST-015",
@@ -21301,8 +21301,8 @@
       "respuesta": {
         "situacion_detectada": "Integrante nombrado de la JRV que no porta su credencial.",
         "que_hacer": [
-          "Los miembros de la JRV ingresan al centro a las 5:00 a. m. presentando su DUI y su credencial del TSE, y se identifican entre sí en la mesa (Instructivo JRV).",
-          "Si no tiene la credencial, presentarse con su DUI ante la JEM, sus delegados o los gestores logísticos distritales para que verifiquen su nombramiento y den la indicación.",
+          "Los miembros de la JRV ingresan al centro a las 5:00 a. m. presentando al delegado de la JEM su DUI original y su credencial original firmada y sellada por el TSE, y se identifican entre sí en la mesa (instructivo 2027).",
+          "Si no tiene la credencial, presentarse con su DUI ante el delegado de la JEM para que verifique su nombramiento y dé la indicación.",
           "Hacer constar en el acta cómo se verificó su identidad y quién lo autorizó.",
           "Si la JEM no confirma el nombramiento, la JRV se integra con los suplentes o con la sucesión de cargos; si falta el mínimo, la JEM puede nombrar a otro ciudadano (Art. 109)."
         ],
@@ -21355,9 +21355,9 @@
             "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
             "tipo": "Instructivo TSE",
             "pagina": "13",
-            "seccion": "Cap. 3: Ingreso al centro de votación",
+            "seccion": "Paso 1: Ingreso al centro de votación",
             "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
-            "documento_relacionado": "Instructivo JRV - Elecciones 2024",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
             "ubicacion_pdf": "libros/instructivo-JRV.pdf",
             "pdf_doc_id": "instructivo_jrv_tse"
           }
@@ -21370,8 +21370,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     },
     {
       "id": "SEG-014",
@@ -21538,8 +21538,309 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795932885198,
-      "actualizadoEn": 1795932885198
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
+    },
+    {
+      "id": "ESC-028",
+      "titulo": "Falla el Internet, la Energía o el Equipo de Transmisión (SEP) Durante el Escrutinio",
+      "categoria": "Escrutinio",
+      "subcategoria": "Transmisión de Resultados",
+      "descripcion_situacion": "Durante el escrutinio se cae la señal de internet, se va la luz o falla la computadora, el escáner o la impresora del kit de transmisión del Sistema de Escrutinio Preliminar (SEP).",
+      "actores": [
+        "Secretario de JRV",
+        "Presidente de JRV",
+        "Técnico de transmisión del TSE",
+        "JEM"
+      ],
+      "objetos": [
+        "Kit de transmisión",
+        "Sistema de Escrutinio Preliminar (SEP)",
+        "Acta de cierre y escrutinio",
+        "Acta impresa",
+        "Impresora",
+        "UPS"
+      ],
+      "acciones": [
+        "Enviar resultados",
+        "Pedir asistencia técnica",
+        "Continuar el escrutinio"
+      ],
+      "contextos": [
+        "escrutinio_conteo"
+      ],
+      "intenciones": [
+        "procedimiento",
+        "procedimiento_emergencia"
+      ],
+      "palabras_clave": [
+        "se cayo el internet",
+        "no hay internet",
+        "sin internet",
+        "fallo el internet",
+        "no hay senal",
+        "se fue la luz",
+        "se fue la energia",
+        "fallo la computadora",
+        "no funciona la laptop",
+        "no funciona el escaner",
+        "no imprime",
+        "fallo la impresora",
+        "fallo el sistema",
+        "el sep no funciona",
+        "no se transmiten los resultados",
+        "no se envian los datos",
+        "fallo el kit de transmision",
+        "se apago la computadora",
+        "no imprime el acta",
+        "la impresora no imprime",
+        "impresora no funciona",
+        "no sale el acta impresa"
+      ],
+      "sinonimos": {
+        "internet": [
+          "senal",
+          "conexion",
+          "modem"
+        ],
+        "falla": [
+          "fallo",
+          "se cayo",
+          "no funciona",
+          "se apago"
+        ]
+      },
+      "respuesta": {
+        "situacion_detectada": "Falla de conexión, energía o equipo del SEP durante el escrutinio.",
+        "que_hacer": [
+          "El escrutinio se hace voto por voto a la vista de todos y no se detiene: la JRV sigue clasificando y contando las papeletas (Art. 108 lit. b).",
+          "El envío de los datos en el SEP es automático; si la señal de internet falla, al terminar todos los escrutinios el sistema habilita botones para enviarlos (instructivo 2027).",
+          "Si se va la luz, el kit trae una caja de poder (UPS) que mantiene el equipo encendido por un tiempo; avisar de inmediato.",
+          "Si falla la computadora, el escáner, la impresora o el sistema, pedir asistencia al técnico de transmisión del TSE del centro de votación y, si no se resuelve, informar a la JEM o a sus delegados.",
+          "Anotar la falla en la pantalla de observaciones del acta, con la hora.",
+          "El acta original firmada y sellada se entrega al encargado recolector del TSE aunque la transmisión se retrase."
+        ],
+        "que_no_hacer": [
+          "NO detener ni repetir el conteo por la falla, salvo indicación de la JEM.",
+          "NO llevarse el equipo ni las actas fuera del centro de votación para buscar señal.",
+          "NO entregar el usuario, la clave ni el código de sincronización del sobre sellado a personas ajenas a la JRV."
+        ],
+        "quien_interviene": [
+          "Junta Receptora de Votos",
+          "Técnico de transmisión del TSE",
+          "Junta Electoral Municipal (JEM)"
+        ],
+        "advertencia": "El Código Electoral no regula las fallas del equipo de transmisión: el procedimiento lo fija el TSE para cada elección. Siga las indicaciones del técnico de transmisión y de la JEM.",
+        "fundamento_legal": [
+          {
+            "ley": "Código Electoral de El Salvador",
+            "articulos": [
+              {
+                "numero": "108",
+                "fuente": "La JRV realiza el escrutinio preliminar voto por voto y consigna el resultado en el acta (literal b)."
+              },
+              {
+                "numero": "200",
+                "fuente": "El TSE puede poner a disposición de las JRV sistemas tecnológicos para el escrutinio y la transmisión."
+              },
+              {
+                "numero": "209",
+                "fuente": "El original del acta de cierre y escrutinio es para el TSE."
+              }
+            ]
+          }
+        ],
+        "fuentes": [
+          {
+            "nombre": "Código Electoral de El Salvador",
+            "tipo": "Ley",
+            "pagina": "36",
+            "seccion": "Art. 108",
+            "descripcion": "La JRV realiza el escrutinio preliminar voto por voto y consigna el resultado en el acta (literal b).",
+            "documento_relacionado": "Código Electoral de El Salvador, Art. 108",
+            "ubicacion_pdf": "libros/Codigo-Electoral.pdf",
+            "pdf_doc_id": "codigo_electoral_decreto_413"
+          },
+          {
+            "nombre": "Código Electoral de El Salvador",
+            "tipo": "Ley",
+            "pagina": "68",
+            "seccion": "Art. 200",
+            "descripcion": "El TSE puede poner a disposición de las JRV sistemas tecnológicos para el escrutinio y la transmisión.",
+            "documento_relacionado": "Código Electoral de El Salvador, Art. 200",
+            "ubicacion_pdf": "libros/Codigo-Electoral.pdf",
+            "pdf_doc_id": "codigo_electoral_decreto_413"
+          },
+          {
+            "nombre": "Código Electoral de El Salvador",
+            "tipo": "Ley",
+            "pagina": "72",
+            "seccion": "Art. 209",
+            "descripcion": "El original del acta de cierre y escrutinio es para el TSE.",
+            "documento_relacionado": "Código Electoral de El Salvador, Art. 209",
+            "ubicacion_pdf": "libros/Codigo-Electoral.pdf",
+            "pdf_doc_id": "codigo_electoral_decreto_413"
+          },
+          {
+            "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
+            "tipo": "Instructivo TSE",
+            "pagina": "33",
+            "seccion": "Escrutinio preliminar: Sistema de Escrutinio Preliminar (SEP)",
+            "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
+            "ubicacion_pdf": "libros/instructivo-JRV.pdf",
+            "pdf_doc_id": "instructivo_jrv_tse"
+          },
+          {
+            "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
+            "tipo": "Instructivo TSE",
+            "pagina": "29",
+            "seccion": "Recepción del kit de transmisión a partir de las 4:00 p.m.",
+            "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
+            "ubicacion_pdf": "libros/instructivo-JRV.pdf",
+            "pdf_doc_id": "instructivo_jrv_tse"
+          }
+        ]
+      },
+      "situaciones_relacionadas": [
+        "ESC-017",
+        "ESC-027",
+        "ESC-001"
+      ],
+      "nivel_prioridad": "alta",
+      "estado": "vigente",
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
+    },
+    {
+      "id": "VIG-017",
+      "titulo": "Observador de una Candidatura No Partidaria en el Centro de Votación",
+      "categoria": "Vigilancia",
+      "subcategoria": "Candidaturas No Partidarias",
+      "descripcion_situacion": "Llega al centro de votación una persona acreditada como observadora de un candidato no partidario (independiente) y pregunta qué puede hacer ante la JRV.",
+      "actores": [
+        "Observador de candidatura no partidaria",
+        "Presidente de JRV",
+        "Delegado de la JEM"
+      ],
+      "objetos": [
+        "Credencial",
+        "Acta de cierre y escrutinio",
+        "Copia del acta"
+      ],
+      "acciones": [
+        "Observar la votación",
+        "Observar el escrutinio",
+        "Solicitar copia del acta"
+      ],
+      "contextos": [
+        "acreditacion_vigilancia",
+        "escrutinio_conteo"
+      ],
+      "intenciones": [
+        "competencia_quien_puede",
+        "derechos",
+        "consulta_permiso_prohibicion"
+      ],
+      "palabras_clave": [
+        "observador del candidato independiente",
+        "observador de candidato no partidario",
+        "observador independiente",
+        "candidato no partidario",
+        "candidatura no partidaria",
+        "representante del independiente",
+        "candidato independiente en la mesa",
+        "observador de candidatura",
+        "independiente quiere copia del acta",
+        "copia del acta para el independiente",
+        "observador del candidato independiente",
+        "llego el observador",
+        "el independiente quiere copia del acta",
+        "copia del acta del independiente",
+        "observador del independiente"
+      ],
+      "sinonimos": {
+        "no partidario": [
+          "independiente",
+          "sin partido"
+        ],
+        "observador": [
+          "representante",
+          "fiscal del independiente"
+        ]
+      },
+      "respuesta": {
+        "situacion_detectada": "Presencia del observador de una candidatura no partidaria.",
+        "que_hacer": [
+          "Cada candidato no partidario puede acreditar un observador propietario y un suplente por centro de votación de su circunscripción; deben aparecer en alguno de los padrones de esa circunscripción (Art. 13 DPCNP).",
+          "Ingresa al centro según las indicaciones de la JEM y sus delegados, y presenta su acreditación.",
+          "Puede presenciar el escrutinio, como los vigilantes y los observadores, pero solo para observar.",
+          "La copia del acta de cierre y escrutinio para el candidato no partidario la reclama su representante acreditado en la Junta Electoral Departamental o en la Fiscalía General de la República (Art. 13 DPCNP)."
+        ],
+        "que_no_hacer": [
+          "NO permitir que dé órdenes a la JRV, maneje papeletas o intervenga en sus decisiones.",
+          "NO admitir a una persona sin acreditación como observadora."
+        ],
+        "quien_interviene": [
+          "Junta Receptora de Votos",
+          "Junta Electoral Municipal (JEM)",
+          "Junta Electoral Departamental (JED)",
+          "Fiscalía General de la República (FGR)"
+        ],
+        "fundamento_legal": [
+          {
+            "ley": "Disposiciones Especiales para Candidaturas No Partidarias",
+            "articulos": [
+              {
+                "numero": "13",
+                "fuente": "Los candidatos no partidarios pueden acreditar un observador propietario y un suplente por centro de votación y pedir copia del acta de cierre y escrutinio a la JED o a la FGR."
+              }
+            ]
+          }
+        ],
+        "fuentes": [
+          {
+            "nombre": "Disposiciones Especiales para Candidaturas No Partidarias",
+            "tipo": "Disposiciones Especiales",
+            "pagina": "6",
+            "seccion": "Art. 13",
+            "descripcion": "Los candidatos no partidarios pueden acreditar un observador propietario y un suplente por centro de votación y pedir copia del acta de cierre y escrutinio a la JED o a la FGR.",
+            "documento_relacionado": "Disposiciones Especiales para Candidaturas No Partidarias, Art. 13",
+            "ubicacion_pdf": "libros/Disposciones-Especiales-Candidaturas-no-partidarias.pdf",
+            "pdf_doc_id": "disposiciones_candidaturas_no_partidarias"
+          },
+          {
+            "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
+            "tipo": "Instructivo TSE",
+            "pagina": "18",
+            "seccion": "Paso 6: Consideraciones especiales",
+            "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
+            "ubicacion_pdf": "libros/instructivo-JRV.pdf",
+            "pdf_doc_id": "instructivo_jrv_tse"
+          },
+          {
+            "nombre": "Instructivo para Integrantes de Juntas Receptoras de Votos (TSE)",
+            "tipo": "Instructivo TSE",
+            "pagina": "42",
+            "seccion": "Escrutinio preliminar: Paso 4, impresión y distribución de actas",
+            "descripcion": "Procedimiento operativo oficial del TSE para integrantes de JRV.",
+            "documento_relacionado": "Instructivo JRV - Elecciones 2027",
+            "ubicacion_pdf": "libros/instructivo-JRV.pdf",
+            "pdf_doc_id": "instructivo_jrv_tse"
+          }
+        ]
+      },
+      "situaciones_relacionadas": [
+        "ELE-005",
+        "VIG-001",
+        "ESC-021"
+      ],
+      "nivel_prioridad": "alta",
+      "estado": "vigente",
+      "creadoEn": 1795939614899,
+      "actualizadoEn": 1795939614899
     }
   ]
 }

@@ -1180,6 +1180,18 @@ fun ElectoralMainScreen(
                                     value = queryInput,
                                     onValueChange = { viewModel.onQueryInputChange(it) },
                                     placeholder = { Text("Escribe tu consulta…", fontSize = 13.sp) },
+                                    // Teclado normal de texto: permite el dictado por voz de Gboard (micrófono del teclado)
+                                    // y la tecla «Enviar» del teclado envía la consulta.
+                                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                                        capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences,
+                                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
+                                        imeAction = androidx.compose.ui.text.input.ImeAction.Send
+                                    ),
+                                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(
+                                        onSend = {
+                                            if (queryInput.isNotBlank() && uiState !is ElectoralUiState.Loading) viewModel.submitQuery()
+                                        }
+                                    ),
                                     modifier = Modifier
                                         .weight(1f)
                                         .heightIn(min = 38.dp, max = 100.dp)

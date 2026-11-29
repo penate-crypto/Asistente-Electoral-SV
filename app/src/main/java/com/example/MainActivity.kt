@@ -3,6 +3,7 @@ package com.example
 import android.Manifest
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,6 +12,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognitionListener
+import android.speech.RecognitionService
 import android.speech.RecognitionSupport
 import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
@@ -248,11 +250,18 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // ------------------------------------------------------------------ Dictado por voz
-    // Idea: probar, en orden, las formas de reconocer la voz que el teléfono pueda tener, hasta que una funcione:
-    //  1) Reconocedor EN EL TELÉFONO (Android 13+) con el español que tenga INSTALADO (se consulta cuál es).
-    //  2) Reconocedor normal del sistema con es-SV, es-419, es-US y el idioma del teléfono (prefiriendo sin conexión).
-    //  3) Último recurso: el cuadro de dictado del propio teléfono (muestra su propia pantalla de escucha).
+    // ------------------------------------------------------------------ Dictado por voz (versión 2)
+    // Orden de intentos: si uno falla, se pasa al siguiente sin molestar a la persona.
+    //  1) Servicio de voz de GOOGLE (el mismo motor del dictado por voz de Gboard), si está instalado.
+    //  2) Reconocedor EN EL TELÉFONO (Android 13+) con el español que tenga instalado.
+    //  3) Reconocedor por defecto del teléfono (puede ser de Samsung, Xiaomi, etc.).
+    //  4) Último recurso: el cuadro de dictado del sistema.
+    // Siempre se prefiere reconocer SIN conexión (EXTRA_PREFER_OFFLINE). Mientras la persona habla, lo reconocido se
+    // escribe en el campo de la consulta (resultados parciales). Si el motor falla al final pero ya había texto, se usa ese texto.
+    private var textoParcial = ""
+    private var huboVoz = false
+    private var pedirRepetir = false
+
     private fun startVoiceListeningFlow(speechIntentLauncher: ActivityResultLauncher<Intent>) {
         voiceIntentLauncher = speechIntentLauncher
         voiceRunId++
@@ -289,14 +298,27 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Servicio de reconocimiento de voz de Google instalado en el teléfono (el que usa Gboard), o null si no hay. */
+    private fun googleRecognitionService(): ComponentName? = try {
+        val servicios = packageManager.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0)
+        val google = servicios.firstOrNull { it.serviceInfo.packageName == "com.google.android.googlequicksearchbox" }
+            ?: servicios.firstOrNull { it.serviceInfo.packageName.startsWith("com.google.android") }
+        google?.let { ComponentName(it.serviceInfo.packageName, it.serviceInfo.name) }
+    } catch (e: Exception) {
+        null
+    }
+
     private fun beginVoiceAttempts(run: Int, installedSpanish: List<String>) {
         if (run != voiceRunId) return
-        val preferencia = listOf("es-SV", "es-419", "es-US", "es-MX", "es-ES", "es")
+        val preferencia = listOf("es-US", "es-419", "es-MX", "es-SV", "es-ES", "es")
         val attempts = ArrayList<VoiceAttempt>()
+        googleRecognitionService()?.let { servicio ->
+            listOf("es-US", "es-419", "").forEach { attempts.add(VoiceAttempt(MotorVoz.GOOGLE, it, servicio)) }
+        }
         installedSpanish
             .sortedBy { tag -> preferencia.indexOfFirst { it.equals(tag, ignoreCase = true) }.let { if (it < 0) 99 else it } }
-            .forEach { attempts.add(VoiceAttempt(onDevice = true, language = it)) }
-        listOf("es-SV", "es-419", "es-US", "").forEach { attempts.add(VoiceAttempt(onDevice = false, language = it)) }
+            .forEach { attempts.add(VoiceAttempt(MotorVoz.EN_TELEFONO, it)) }
+        listOf("es-SV", "es-419", "es-US", "").forEach { attempts.add(VoiceAttempt(MotorVoz.SISTEMA, it)) }
         voiceAttempts = attempts
         voiceAttemptIndex = -1
         nextVoiceAttempt(run, lastError = -1)
@@ -310,14 +332,17 @@ class MainActivity : ComponentActivity() {
             return
         }
         val attempt = voiceAttempts[voiceAttemptIndex]
+        textoParcial = ""
+        huboVoz = false
         try {
             speechRecognizer?.destroy()
             speechRecognizer = null
-            val recognizer: SpeechRecognizer? = when {
-                attempt.onDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU ->
-                    SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
-                SpeechRecognizer.isRecognitionAvailable(this) -> SpeechRecognizer.createSpeechRecognizer(this)
-                else -> null
+            val recognizer: SpeechRecognizer? = when (attempt.motor) {
+                MotorVoz.GOOGLE -> attempt.servicio?.let { SpeechRecognizer.createSpeechRecognizer(this, it) }
+                MotorVoz.EN_TELEFONO ->
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) SpeechRecognizer.createOnDeviceSpeechRecognizer(this) else null
+                MotorVoz.SISTEMA ->
+                    if (SpeechRecognizer.isRecognitionAvailable(this)) SpeechRecognizer.createSpeechRecognizer(this) else null
             }
             if (recognizer == null) {
                 nextVoiceAttempt(run, ERROR_RECOGNIZER_UNAVAILABLE)
@@ -331,30 +356,59 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /** Entrega el texto reconocido TAL CUAL lo dijo la persona y lo envía como consulta. */
+    private fun entregarTexto(texto: String) {
+        viewModel.onQueryInputChange("")
+        viewModel.onVoiceQueryReceived(texto.trim())
+    }
+
     private fun buildVoiceListener(run: Int) = object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {
-            mainHandler.post { if (run == voiceRunId) viewModel.startVoiceListening() }
+            mainHandler.post {
+                if (run != voiceRunId) return@post
+                viewModel.startVoiceListening()
+                if (pedirRepetir) {
+                    viewModel.setVoiceStatusMessage("No te entendí bien. Repite tu consulta, por favor…")
+                    pedirRepetir = false
+                }
+            }
         }
 
-        override fun onBeginningOfSpeech() {}
+        override fun onBeginningOfSpeech() {
+            mainHandler.post { if (run == voiceRunId) huboVoz = true }
+        }
+
         override fun onRmsChanged(rmsdB: Float) {}
         override fun onBufferReceived(buffer: ByteArray?) {}
         override fun onEndOfSpeech() {}
-        override fun onPartialResults(partialResults: Bundle?) {}
         override fun onEvent(eventType: Int, params: Bundle?) {}
+
+        override fun onPartialResults(partialResults: Bundle?) {
+            val parcial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+            mainHandler.post {
+                if (run != voiceRunId || parcial.isNullOrBlank()) return@post
+                textoParcial = parcial
+                huboVoz = true
+                viewModel.onVoicePartialText(parcial) // se ve en el campo mientras la persona habla
+            }
+        }
 
         override fun onError(error: Int) {
             mainHandler.post {
                 if (run != voiceRunId) return@post
-                when (error) {
-                    SpeechRecognizer.ERROR_NO_MATCH,
-                    SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
-                        viewModel.onVoiceError("No pude entender la consulta. Intenta nuevamente.")
-                    SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
+                when {
+                    // El motor falló al final, pero ya había reconocido lo que la persona dijo: se usa ese texto.
+                    textoParcial.isNotBlank() -> entregarTexto(textoParcial)
+                    error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
                         viewModel.onVoiceError("Falta el permiso del micrófono. Actívalo en los ajustes del teléfono.")
-                    else ->
-                        // Red, servidor, idioma no disponible, cliente, audio, ocupado...: se prueba la siguiente forma.
+                    // No se escuchó ninguna voz: no tiene sentido probar otro motor.
+                    !huboVoz && (error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT || error == SpeechRecognizer.ERROR_NO_MATCH) ->
+                        viewModel.onVoiceError("No escuché nada. Toca el micrófono y habla cerca del teléfono.")
+                    // Hubo voz pero este motor no la reconoció, o el motor no está disponible: se prueba el siguiente.
+                    else -> {
+                        if (huboVoz) pedirRepetir = true
                         nextVoiceAttempt(run, error)
+                    }
                 }
             }
         }
@@ -363,8 +417,8 @@ class MainActivity : ComponentActivity() {
             val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
             mainHandler.post {
                 if (run != voiceRunId) return@post
-                if (!text.isNullOrBlank()) viewModel.onVoiceQueryReceived(text)
-                else viewModel.onVoiceError("No pude entender la consulta. Intenta nuevamente.")
+                val final = if (!text.isNullOrBlank()) text else textoParcial
+                if (final.isNotBlank()) entregarTexto(final) else nextVoiceAttempt(run, SpeechRecognizer.ERROR_NO_MATCH)
             }
         }
     }
@@ -373,12 +427,18 @@ class MainActivity : ComponentActivity() {
     private fun buildSpeechIntent(languageTag: String): Intent =
         Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            if (languageTag.isNotEmpty()) putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+            if (languageTag.isNotEmpty()) {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
+            }
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
             putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "¿Cuál es su consulta electoral?")
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            // Da tiempo a terminar la frase antes de cortar (algunos teléfonos ignoran estos valores).
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "¿Cuál es su consulta electoral?")
         }
 
     /** Último recurso: el cuadro de dictado del propio teléfono. Si tampoco existe, se avisa con el código del error. */
@@ -418,11 +478,14 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Una forma de reconocer voz: en el teléfono (Android 13+) o con el reconocedor normal, y el idioma ("" = el del teléfono). */
-private data class VoiceAttempt(val onDevice: Boolean, val language: String)
+/** Motor de reconocimiento de voz que se intenta. */
+private enum class MotorVoz { GOOGLE, EN_TELEFONO, SISTEMA }
 
-// Códigos propios (los de SpeechRecognizer van de 1 a 13).
+/** Una forma de reconocer voz: motor, idioma ("" = el del teléfono) y, para Google, el servicio exacto. */
+private data class VoiceAttempt(val motor: MotorVoz, val language: String, val servicio: ComponentName? = null)
+
+// Códigos propios (los de SpeechRecognizer van de 1 a 15).
 private const val ERROR_RECOGNIZER_UNAVAILABLE = 100
 
 private fun voiceHelpMessage(code: Int): String =
-    "No se pudo reconocer la voz (código $code). Descarga el español sin conexión (Ajustes › Voz sin conexión) o escribe tu pregunta."
+    "No se pudo reconocer la voz (código $code). Revisa Ajustes › Voz sin conexión (descarga el español) o escribe tu pregunta."
