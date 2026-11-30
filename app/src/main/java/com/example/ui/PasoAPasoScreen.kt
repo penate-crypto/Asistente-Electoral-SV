@@ -272,6 +272,7 @@ fun PasoAPasoScreen(
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = MaterialTheme.colorScheme.surface
         ) {
+            OcultarBotonesEnVentana()
             HojaCargos(
                 actual = cargo,
                 onElegir = {

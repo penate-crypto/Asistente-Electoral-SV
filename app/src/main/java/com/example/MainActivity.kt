@@ -66,6 +66,8 @@ class MainActivity : ComponentActivity() {
         RegistroDeErrores.instalar(this)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Pantalla completa: se ocultan los botones de navegación del teléfono (◁ ○ □).
+        com.example.ui.ocultarBotonesDeNavegacion(window)
 
         // El ViewModel SIEMPRE se crea (antes, si algo fallaba aquí, la app se cerraba más adelante).
         val database = AppDatabase.getDatabase(this)
@@ -526,6 +528,12 @@ class MainActivity : ComponentActivity() {
             speechRecognizer?.stopListening()
             speechRecognizer?.cancel()
         } catch (_: Exception) {}
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Al volver a la app (o al cerrar el teclado o una ventana) los botones se ocultan otra vez.
+        if (hasFocus) com.example.ui.ocultarBotonesDeNavegacion(window)
     }
 
     override fun onDestroy() {

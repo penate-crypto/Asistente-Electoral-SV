@@ -286,8 +286,15 @@ private fun TarjetaPractica(icono: ImageVector, titulo: String, texto: String, e
 private fun PantallaCompleta(onAtras: () -> Unit, etiqueta: String, contenido: @Composable () -> Unit) {
     Dialog(
         onDismissRequest = onAtras,
-        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnClickOutside = false,
+            // false: la ventana recibe el tamaño real de las barras del teléfono, así systemBarsPadding()
+            // deja el botón «Siguiente» siempre por encima de los botones de navegación.
+            decorFitsSystemWindows = false
+        )
     ) {
+        OcultarBotonesEnVentana()
         Surface(
             modifier = Modifier.fillMaxSize().testTag(etiqueta),
             color = MaterialTheme.colorScheme.background,
@@ -302,12 +309,14 @@ private fun PantallaCompleta(onAtras: () -> Unit, etiqueta: String, contenido: @
 @Composable
 private fun VisorFuente(fuente: FuenteAbierta, viewModel: ElectoralViewModel, onCerrar: () -> Unit) {
     PantallaCompleta(onAtras = onCerrar, etiqueta = "test_visor_fuente") {
-        PdfReaderScreen(
-            document = fuente.doc,
-            initialPageIndex = fuente.indicePagina,
-            onClose = onCerrar,
-            viewModel = viewModel
-        )
+        Box(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
+            PdfReaderScreen(
+                document = fuente.doc,
+                initialPageIndex = fuente.indicePagina,
+                onClose = onCerrar,
+                viewModel = viewModel
+            )
+        }
     }
 }
 
@@ -859,6 +868,7 @@ private fun CasosYSolucionesVentana(viewModel: ElectoralViewModel, onCerrar: () 
         containerColor = MaterialTheme.colorScheme.surface,
         modifier = Modifier.testTag("casos_ventana")
     ) {
+        OcultarBotonesEnVentana()
         if (abierto < 0) {
             val nb = normalizarTexto(busqueda.trim())
             val lista = casos.withIndex().filter { (_, c) ->
