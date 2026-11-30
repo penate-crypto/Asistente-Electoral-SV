@@ -1,8 +1,8 @@
 {
-  "version": "2.3",
+  "version": "2.4",
   "nombre": "Banco de Conocimientos - Asistente Electoral SV",
   "formato": "BANCO_CONOCIMIENTOS_ELECTORAL_SV",
-  "fechaExportacion": "2026-11-29 08:06:55",
+  "fechaExportacion": "2026-11-29 17:04:34",
   "totalRegistros": 169,
   "categorias": {
     "Instalación": 15,
@@ -239,8 +239,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-002",
@@ -375,8 +375,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-003",
@@ -423,7 +423,12 @@
         "no tiene quorum",
         "sin quorum",
         "quorum",
-        "no hay suficientes miembros"
+        "no hay suficientes miembros",
+        "solo llegamos dos",
+        "solo somos dos",
+        "no se puede instalar",
+        "faltan miembros para instalar",
+        "mesa incompleta"
       ],
       "sinonimos": {
         "jrv incompleta": [
@@ -554,8 +559,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-004",
@@ -599,7 +604,12 @@
         "se sento",
         "sin ser miembro",
         "no es miembro",
-        "se metio a la mesa"
+        "se metio a la mesa",
+        "se sento en la mesa",
+        "sin credencial en la mesa",
+        "quiere ser vocal",
+        "se hace pasar por miembro",
+        "persona ajena en la mesa"
       ],
       "sinonimos": {
         "usurpacion": [
@@ -692,8 +702,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-005",
@@ -844,8 +854,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-006",
@@ -946,8 +956,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-007",
@@ -981,7 +991,12 @@
         "deposito vacio",
         "armar urnas",
         "anaquel",
-        "urna transparente"
+        "urna transparente",
+        "caja vacia",
+        "ensenar la caja",
+        "mostrar la urna vacia",
+        "urnas vacias",
+        "caja esta vacia"
       ],
       "sinonimos": {
         "urna": [
@@ -1050,8 +1065,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-008",
@@ -1163,8 +1178,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-009",
@@ -1287,8 +1302,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-010",
@@ -1438,8 +1453,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-011",
@@ -1476,7 +1491,13 @@
         "como se sientan",
         "donde se sienta",
         "acomodo de la mesa",
-        "cartel de identificacion"
+        "cartel de identificacion",
+        "orden se ubican",
+        "como nos sentamos",
+        "ubicacion en la mesa",
+        "orden de los miembros",
+        "donde se sienta cada uno",
+        "como se ubican"
       ],
       "sinonimos": {
         "ubicacion": [
@@ -1539,8 +1560,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-012",
@@ -1577,7 +1598,12 @@
         "llegada tardia",
         "miembro tarde",
         "ya estaba instalada",
-        "recuperar su puesto"
+        "recuperar su puesto",
+        "ya instalada",
+        "llego a las 8",
+        "llego despues",
+        "vocal llego tarde",
+        "secretario llego tarde"
       ],
       "sinonimos": {
         "llego tarde": [
@@ -1660,8 +1686,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-001",
@@ -1835,8 +1861,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-002",
@@ -1995,8 +2021,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-003",
@@ -2096,8 +2122,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-004",
@@ -2219,8 +2245,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-005",
@@ -2338,8 +2364,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-006",
@@ -2455,8 +2481,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-007",
@@ -2494,7 +2520,13 @@
         "grabar",
         "video",
         "fotografiar el voto",
-        "selfie"
+        "selfie",
+        "tomando fotos",
+        "fotos al voto",
+        "foto al voto",
+        "fotografiando el voto",
+        "le tomo foto",
+        "foto a la papeleta"
       ],
       "sinonimos": {
         "celular": [
@@ -2616,8 +2648,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-008",
@@ -2748,8 +2780,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-009",
@@ -2784,7 +2816,8 @@
         "amputado",
         "marca de tinta",
         "donde se marca",
-        "sin brazos"
+        "sin brazos",
+        "no tiene brazos"
       ],
       "sinonimos": {
         "sin manos": [
@@ -2847,8 +2880,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-010",
@@ -2990,8 +3023,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-011",
@@ -3035,7 +3068,8 @@
         "no puede ver",
         "no ve",
         "que no ve",
-        "vista"
+        "vista",
+        "invidente"
       ],
       "sinonimos": {
         "ciego": [
@@ -3136,8 +3170,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-012",
@@ -3236,8 +3270,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-013",
@@ -3275,7 +3309,11 @@
         "persona con discapacidad mental",
         "intelectual",
         "psicosocial",
-        "con discapacidad intelectual"
+        "con discapacidad intelectual",
+        "problema mental",
+        "enfermedad mental",
+        "discapacidad mental",
+        "autista"
       ],
       "sinonimos": {
         "discapacidad intelectual": [
@@ -3338,8 +3376,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-014",
@@ -3467,8 +3505,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-015",
@@ -3505,7 +3543,10 @@
         "expresion de genero",
         "no se parece por su genero",
         "persona trans",
-        "persona trans no se parece"
+        "persona trans no se parece",
+        "trans no se parece",
+        "persona trans no se parece a su foto",
+        "trans foto"
       ],
       "sinonimos": {
         "trans": [
@@ -3586,8 +3627,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-016",
@@ -3618,7 +3659,12 @@
         "huella",
         "no puede firmar",
         "analfabeta",
-        "padron de firma"
+        "padron de firma",
+        "no puede escribir",
+        "no sabe escribir",
+        "como firma el padron",
+        "huella en vez de firma",
+        "no sabe leer"
       ],
       "sinonimos": {
         "huella": [
@@ -3693,8 +3739,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-017",
@@ -3727,7 +3773,12 @@
         "no quiere tinta",
         "se niega a la tinta",
         "no quiere que lo marquen",
-        "marca obligatoria"
+        "marca obligatoria",
+        "no se quiere dejar marcar",
+        "dejar marcar el dedo",
+        "no quiere que le marquen",
+        "marcar el dedo",
+        "no quiere la tinta"
       ],
       "sinonimos": {
         "tinta": [
@@ -3795,8 +3846,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-018",
@@ -3830,7 +3881,11 @@
         "se tarda",
         "retrasa la votacion",
         "demora",
-        "no sale del anaquel"
+        "no sale del anaquel",
+        "lleva rato",
+        "metido en",
+        "atril",
+        "mucho tiempo en el anaquel"
       ],
       "sinonimos": {
         "tarda mucho": [
@@ -3896,8 +3951,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-019",
@@ -3936,7 +3991,13 @@
         "gente formada",
         "formada",
         "formados",
-        "hay gente"
+        "hay gente",
+        "todavia hay gente",
+        "gente en la fila",
+        "hay fila",
+        "ya son las 5",
+        "gente haciendo fila",
+        "fila al cierre"
       ],
       "sinonimos": {
         "fila": [
@@ -4012,8 +4073,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-020",
@@ -4145,8 +4206,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-021",
@@ -4262,8 +4323,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-022",
@@ -4296,7 +4357,12 @@
         "se rompio la urna",
         "deposito danado",
         "cambiar urna",
-        "urna estropeada"
+        "urna estropeada",
+        "caja de votos se dano",
+        "se dano la urna",
+        "urna danada",
+        "caja de votos",
+        "se rompio la caja"
       ],
       "sinonimos": {
         "urna rota": [
@@ -4359,8 +4425,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-023",
@@ -4394,7 +4460,11 @@
         "otra urna",
         "deposito equivocado",
         "papeleta en otra caja",
-        "se equivoco de urna"
+        "se equivoco de urna",
+        "caja que no era",
+        "urna que no era",
+        "deposito en otra urna",
+        "caja equivocada"
       ],
       "sinonimos": {
         "urna equivocada": [
@@ -4470,8 +4540,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-024",
@@ -4510,7 +4580,9 @@
         "voto para presidente",
         "marcar la foto",
         "foto del candidato",
-        "candidato a presidente"
+        "candidato a presidente",
+        "para presidente",
+        "marca la foto o la bandera"
       ],
       "sinonimos": {
         "marcar": [
@@ -4606,8 +4678,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-025",
@@ -4641,7 +4713,11 @@
         "marcar candidatos",
         "papeleta de diputados",
         "preferencias",
-        "cuantas marcas"
+        "cuantas marcas",
+        "varios diputados",
+        "diputados de distinto partido",
+        "votar por diputados",
+        "voto para diputados"
       ],
       "sinonimos": {
         "voto cruzado": [
@@ -4730,8 +4806,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-026",
@@ -4844,8 +4920,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-027",
@@ -5014,8 +5090,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-028",
@@ -5163,8 +5239,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-029",
@@ -5203,7 +5279,12 @@
         "se hace pasar",
         "votar por otro",
         "dui ajeno",
-        "fraude"
+        "fraude",
+        "documento de su hermano",
+        "dui de su hermano",
+        "documento de otra persona",
+        "dui de otro",
+        "documento ajeno"
       ],
       "sinonimos": {
         "suplantacion": [
@@ -5294,8 +5375,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-030",
@@ -5315,7 +5396,7 @@
         "Sistema de votación electrónica"
       ],
       "acciones": [
-        "Votar por internet",
+        "Votación electrónica por internet",
         "Votar en el extranjero"
       ],
       "contextos": [
@@ -5454,8 +5535,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-031",
@@ -5574,8 +5655,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-032",
@@ -5627,7 +5708,10 @@
         "ensena su papeleta",
         "ensena su papeleta marcada",
         "mostro por quien voto",
-        "muestra la papeleta"
+        "muestra la papeleta",
+        "mostro el voto",
+        "enseno el voto",
+        "mostro el voto a todos"
       ],
       "sinonimos": {
         "mostrar": [
@@ -5780,8 +5864,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-001",
@@ -5908,8 +5992,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-002",
@@ -6022,8 +6106,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-003",
@@ -6137,8 +6221,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-004",
@@ -6275,8 +6359,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-005",
@@ -6372,8 +6456,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-006",
@@ -6466,8 +6550,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-007",
@@ -6582,8 +6666,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DUI-008",
@@ -6714,8 +6798,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ARM-001",
@@ -6861,8 +6945,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ARM-002",
@@ -6909,7 +6993,8 @@
         "intimidan",
         "amenazando",
         "amenazan",
-        "gente en la fila"
+        "gente en la fila",
+        "estan intimidando"
       ],
       "sinonimos": {
         "amenaza": [
@@ -7001,8 +7086,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ARM-010",
@@ -7036,7 +7121,12 @@
         "armas en el centro",
         "policia armado",
         "militar armado",
-        "arma permitida"
+        "arma permitida",
+        "quien puede andar armado",
+        "pueden entrar con arma",
+        "policias armados",
+        "pueden andar armados",
+        "entrar armado"
       ],
       "sinonimos": {
         "portar": [
@@ -7128,8 +7218,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-001",
@@ -7247,8 +7337,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-002",
@@ -7364,8 +7454,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-003",
@@ -7466,8 +7556,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-004",
@@ -7574,8 +7664,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-005",
@@ -7619,7 +7709,13 @@
         "no deja trabajar",
         "estorba",
         "fiscal del partido",
-        "no nos deja"
+        "no nos deja",
+        "interrumpiendo",
+        "interrumpe",
+        "grita",
+        "esta gritando",
+        "molestando",
+        "vigilante problematico"
       ],
       "sinonimos": {
         "interrumpe": [
@@ -7702,8 +7798,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-006",
@@ -7846,8 +7942,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-007",
@@ -7975,8 +8071,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-008",
@@ -8013,7 +8109,12 @@
         "persona ajena",
         "se meten en la mesa",
         "quien manda en la mesa",
-        "autoridad de la jrv"
+        "autoridad de la jrv",
+        "alguien ajeno",
+        "se mete",
+        "da ordenes",
+        "quiere mandar a la mesa",
+        "se mete en el trabajo"
       ],
       "sinonimos": {
         "interfieren": [
@@ -8118,8 +8219,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-009",
@@ -8158,7 +8259,12 @@
         "desorden",
         "zafarrancho",
         "tumulto",
-        "quieren quemar las urnas"
+        "quieren quemar las urnas",
+        "pleito",
+        "peleando",
+        "bochinche",
+        "se estan peleando",
+        "golpes"
       ],
       "sinonimos": {
         "disturbio": [
@@ -8264,8 +8370,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-010",
@@ -8307,7 +8413,13 @@
         "haciendo campana",
         "campana politica",
         "policia haciendo",
-        "haciendo propaganda"
+        "haciendo propaganda",
+        "pastor",
+        "diciendo por quien votar",
+        "cura",
+        "sacerdote",
+        "iglesia",
+        "policia haciendo campana"
       ],
       "sinonimos": {
         "propaganda": [
@@ -8407,8 +8519,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-011",
@@ -8578,8 +8690,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-012",
@@ -8616,7 +8728,11 @@
         "medios de comunicacion",
         "camarografo",
         "reportero",
-        "pueden grabar el escrutinio"
+        "pueden grabar el escrutinio",
+        "camara de television",
+        "television",
+        "canal de television",
+        "entrevista"
       ],
       "sinonimos": {
         "prensa": [
@@ -8698,8 +8814,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-013",
@@ -8802,8 +8918,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-001",
@@ -8997,8 +9113,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-002",
@@ -9144,8 +9260,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-003",
@@ -9260,8 +9376,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-004",
@@ -9400,8 +9516,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-005",
@@ -9436,7 +9552,9 @@
         "donde vota el jefe de centro",
         "primera jrv",
         "segunda jrv",
-        "voto del supervisor"
+        "voto del supervisor",
+        "en que mesa vota",
+        "mesa vota el supervisor"
       ],
       "sinonimos": {
         "jefe de centro": [
@@ -9497,8 +9615,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-006",
@@ -9536,7 +9654,9 @@
         "vigilante no acreditado",
         "no tiene credencial",
         "vigilante no tiene credencial",
-        "sin credencial"
+        "sin credencial",
+        "no trae credencial",
+        "credencial vencida"
       ],
       "sinonimos": {
         "credencial": [
@@ -9604,8 +9724,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-007",
@@ -9702,8 +9822,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-008",
@@ -9835,8 +9955,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-009",
@@ -9946,8 +10066,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-010",
@@ -10050,8 +10170,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-011",
@@ -10152,8 +10272,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-012",
@@ -10250,8 +10370,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-013",
@@ -10287,7 +10407,12 @@
         "decision de la jrv",
         "quien decide",
         "vigilante opina",
-        "derecho a voz"
+        "derecho a voz",
+        "decisiones de la mesa",
+        "votar en las decisiones",
+        "voz pero no voto",
+        "voto en la jrv",
+        "puede votar en la mesa"
       ],
       "sinonimos": {
         "deliberar": [
@@ -10368,8 +10493,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-014",
@@ -10482,8 +10607,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-015",
@@ -10600,8 +10725,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-016",
@@ -10752,8 +10877,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-001",
@@ -10807,7 +10932,10 @@
         "sobrantes",
         "inutilizar",
         "conteo",
-        "abrir urnas"
+        "abrir urnas",
+        "como empieza el escrutinio",
+        "empieza el escrutinio",
+        "inicio del escrutinio"
       ],
       "sinonimos": {
         "escrutinio": [
@@ -10953,8 +11081,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-002",
@@ -11058,8 +11186,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-003",
@@ -11211,8 +11339,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-004",
@@ -11336,8 +11464,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-005",
@@ -11440,8 +11568,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-006",
@@ -11479,7 +11607,10 @@
         "en blanco",
         "no marco nada",
         "blanco",
-        "papeleta en blanco"
+        "papeleta en blanco",
+        "sin marcar",
+        "papeleta sin marca",
+        "no marcaron nada"
       ],
       "sinonimos": {
         "abstencion": [
@@ -11545,8 +11676,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-007",
@@ -11587,7 +11718,10 @@
         "intencion no clara",
         "no se entiende el voto",
         "dudoso",
-        "no se sabe"
+        "no se sabe",
+        "no se entiende",
+        "no se entiende por quien",
+        "no se sabe por quien voto"
       ],
       "sinonimos": {
         "impugnar": [
@@ -11681,8 +11815,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-008",
@@ -11787,8 +11921,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-009",
@@ -11885,8 +12019,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-010",
@@ -12050,8 +12184,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-011",
@@ -12084,7 +12218,10 @@
         "voto por rostro",
         "preferencias",
         "marca en la foto y bandera",
-        "voto preferente"
+        "voto preferente",
+        "preferente",
+        "preferencia",
+        "marca preferente"
       ],
       "sinonimos": {
         "preferencias": [
@@ -12152,8 +12289,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-012",
@@ -12190,7 +12327,10 @@
         "groserias",
         "malas palabras",
         "insultos",
-        "escribio"
+        "escribio",
+        "rota en el conteo",
+        "papeleta rota en el escrutinio",
+        "papeleta mutilada"
       ],
       "sinonimos": {
         "mutilada": [
@@ -12244,8 +12384,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-013",
@@ -12288,7 +12428,10 @@
         "papeletas faltantes",
         "no cuadran",
         "cuadran",
-        "no cuadra el conteo"
+        "no cuadra el conteo",
+        "faltan papeletas en el conteo",
+        "nos faltan papeletas",
+        "faltan papeletas en el escrutinio"
       ],
       "sinonimos": {
         "no cuadra": [
@@ -12371,8 +12514,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-014",
@@ -12489,8 +12632,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-015",
@@ -12620,8 +12763,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-016",
@@ -12741,8 +12884,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-017",
@@ -12876,8 +13019,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-018",
@@ -13001,8 +13144,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-019",
@@ -13045,7 +13188,14 @@
         "solo firmaron",
         "firmaron",
         "salieron",
-        "pero solo"
+        "pero solo",
+        "mas papeletas que firmas",
+        "mas votos que firmas",
+        "sobran votos",
+        "mas papeleta que firma",
+        "que firmas en el padron",
+        "que firma en el padron",
+        "mas boletas que firmas"
       ],
       "sinonimos": {
         "mas votos": [
@@ -13133,8 +13283,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-020",
@@ -13167,7 +13317,13 @@
         "solo tres miembros",
         "jrv de tres",
         "faltan vocales en el escrutinio",
-        "quien hace lo del segundo vocal"
+        "quien hace lo del segundo vocal",
+        "solo somos 3",
+        "somos tres",
+        "tres miembros",
+        "3 miembros en el escrutinio",
+        "quedo con tres",
+        "solo tres en el conteo"
       ],
       "sinonimos": {
         "tres miembros": [
@@ -13227,8 +13383,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-021",
@@ -13348,8 +13504,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-022",
@@ -13469,8 +13625,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-023",
@@ -13590,8 +13746,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-024",
@@ -13626,7 +13782,12 @@
         "escrutinio municipal en la jrv",
         "conteo de alcaldes",
         "papeleta de concejo",
-        "escrutinio concejo municipal"
+        "escrutinio concejo municipal",
+        "papeleta de alcalde",
+        "contar la papeleta de alcalde",
+        "como se cuenta",
+        "conteo de alcalde",
+        "voto de alcalde en el escrutinio"
       ],
       "sinonimos": {
         "concejo municipal": [
@@ -13718,8 +13879,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-025",
@@ -13828,8 +13989,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-026",
@@ -14015,8 +14176,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-001",
@@ -14057,7 +14218,8 @@
         "rol del presidente",
         "presidenta",
         "que hace la presidenta",
-        "presidenta de la mesa"
+        "presidenta de la mesa",
+        "presidente de la mesa"
       ],
       "sinonimos": {
         "presidente": [
@@ -14166,8 +14328,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-002",
@@ -14342,8 +14504,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-003",
@@ -14379,7 +14541,11 @@
         "funciones del primer vocal",
         "que hace el primer vocal",
         "primera vocalia",
-        "primer vocal"
+        "primer vocal",
+        "vocal 1",
+        "vocal uno",
+        "funciones del vocal 1",
+        "que hace el vocal 1"
       ],
       "sinonimos": {
         "primer vocal": [
@@ -14458,8 +14624,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-004",
@@ -14496,7 +14662,11 @@
         "que hace el segundo vocal",
         "segunda vocalia",
         "segundo vocal",
-        "quien pone la tinta"
+        "quien pone la tinta",
+        "vocal 2",
+        "vocal dos",
+        "funciones del vocal 2",
+        "que hace el vocal 2"
       ],
       "sinonimos": {
         "segundo vocal": [
@@ -14575,8 +14745,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-005",
@@ -14705,8 +14875,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-006",
@@ -14848,8 +15018,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-007",
@@ -14980,8 +15150,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-008",
@@ -15083,8 +15253,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-009",
@@ -15246,8 +15416,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-010",
@@ -15283,7 +15453,10 @@
         "fiscalia",
         "fgr",
         "delegado fiscal",
-        "que hace la fiscalia"
+        "que hace la fiscalia",
+        "que hace el fiscal electoral",
+        "vigilante electoral",
+        "que hace el vigilante electoral"
       ],
       "sinonimos": {
         "fgr": [
@@ -15389,8 +15562,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-011",
@@ -15518,8 +15691,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ROL-012",
@@ -15667,8 +15840,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-001",
@@ -15817,8 +15990,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-002",
@@ -15864,7 +16037,11 @@
         "dos hermanos",
         "policia ser miembro",
         "puede un policia",
-        "ser miembro"
+        "ser miembro",
+        "mi hermano en la misma mesa",
+        "familiar en la mesa",
+        "misma mesa",
+        "esposo en la mesa"
       ],
       "sinonimos": {
         "parientes": [
@@ -15939,8 +16116,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-003",
@@ -15986,7 +16163,11 @@
         "excusarme",
         "mas de 60",
         "excusa",
-        "no puedo asistir"
+        "no puedo asistir",
+        "es obligatorio",
+        "obligatorio ser miembro",
+        "me puedo negar",
+        "puedo negarme"
       ],
       "sinonimos": {
         "renunciar": [
@@ -16069,8 +16250,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-004",
@@ -16198,8 +16379,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-005",
@@ -16303,8 +16484,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-006",
@@ -16395,8 +16576,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-007",
@@ -16437,7 +16618,12 @@
         "60 dias antes",
         "nombran",
         "se nombran",
-        "como se integra la jrv"
+        "como se integra la jrv",
+        "quien escoge",
+        "quien elige a los miembros",
+        "como escogen",
+        "quien nombra a los de la mesa",
+        "quien escoge a los de la mesa"
       ],
       "sinonimos": {
         "nombrar": [
@@ -16550,8 +16736,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-008",
@@ -16667,8 +16853,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "OET-009",
@@ -16796,8 +16982,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-001",
@@ -16839,7 +17025,11 @@
         "reclamar",
         "decision",
         "decision de la junta",
-        "como puedo reclamar"
+        "como puedo reclamar",
+        "reclamo una decision",
+        "reclamar una resolucion",
+        "como reclamo",
+        "decision del tribunal"
       ],
       "sinonimos": {
         "recurso": [
@@ -16897,8 +17087,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-002",
@@ -16928,7 +17118,10 @@
         "revocatoria",
         "recurso de revocatoria",
         "revocar resolucion",
-        "plazo revocatoria"
+        "plazo revocatoria",
+        "revoquen",
+        "revocar",
+        "que revoquen"
       ],
       "sinonimos": {
         "revocatoria": [
@@ -16980,8 +17173,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-003",
@@ -17091,8 +17284,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-004",
@@ -17125,7 +17318,9 @@
         "organismo superior",
         "apelacion denegada",
         "apelar una resolucion",
-        "como apelar"
+        "como apelar",
+        "apelo",
+        "como apelo"
       ],
       "sinonimos": {
         "apelacion": [
@@ -17221,8 +17416,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-005",
@@ -17357,8 +17552,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-006",
@@ -17458,8 +17653,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REC-007",
@@ -17495,7 +17690,10 @@
         "procedimiento sancionatorio",
         "como denunciar una infraccion",
         "multa electoral",
-        "audiencia"
+        "audiencia",
+        "como sanciona",
+        "sanciona el tribunal",
+        "sancion del tse"
       ],
       "sinonimos": {
         "denuncia": [
@@ -17577,8 +17775,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DEL-001",
@@ -17706,8 +17904,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DEL-002",
@@ -17743,7 +17941,12 @@
         "alterar el acta",
         "manipular votos",
         "funcionario electoral delito",
-        "inhabilitacion"
+        "inhabilitacion",
+        "delitos de los miembros",
+        "altero los votos",
+        "alterar votos",
+        "miembro altero",
+        "delito de la jrv"
       ],
       "sinonimos": {
         "alterar": [
@@ -17831,8 +18034,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DEL-003",
@@ -17968,8 +18171,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "DEL-004",
@@ -18010,7 +18213,12 @@
         "obliga",
         "me obliga a votar",
         "jefe me obliga",
-        "obligan a votar"
+        "obligan a votar",
+        "me presiona",
+        "presiona para votar",
+        "jefe me presiona",
+        "presion para votar",
+        "me obligan"
       ],
       "sinonimos": {
         "coaccion": [
@@ -18104,8 +18312,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "PRO-001",
@@ -18139,7 +18347,10 @@
         "propaganda anticipada",
         "cuatro meses",
         "dos meses",
-        "un mes"
+        "un mes",
+        "cuando empieza la propaganda",
+        "inicio de la propaganda",
+        "cuando empieza la campana"
       ],
       "sinonimos": {
         "campana": [
@@ -18225,8 +18436,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "PRO-002",
@@ -18324,8 +18535,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "PRO-003",
@@ -18438,8 +18649,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "PRO-004",
@@ -18541,8 +18752,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REG-001",
@@ -18683,8 +18894,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REG-002",
@@ -18720,7 +18931,12 @@
         "reinclusion",
         "consultar donde voto",
         "aparezco",
-        "no aparezco"
+        "no aparezco",
+        "sale mal",
+        "nombre mal escrito",
+        "error en mi nombre",
+        "mi nombre sale mal",
+        "datos mal en el padron"
       ],
       "sinonimos": {
         "reclamo": [
@@ -18800,8 +19016,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REG-003",
@@ -18835,7 +19051,11 @@
         "cambio de residencia",
         "cambiar donde voto",
         "actualizar direccion",
-        "nuevo dui por cambio de direccion"
+        "nuevo dui por cambio de direccion",
+        "me cambie de casa",
+        "cambie de casa",
+        "mudanza",
+        "nueva direccion"
       ],
       "sinonimos": {
         "me mude": [
@@ -18902,8 +19122,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "REG-004",
@@ -19017,8 +19237,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-001",
@@ -19167,8 +19387,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-002",
@@ -19317,8 +19537,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-003",
@@ -19462,8 +19682,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-004",
@@ -19495,7 +19715,9 @@
         "caracteristicas del voto",
         "principios del voto",
         "el voto es obligatorio",
-        "derecho y deber"
+        "derecho y deber",
+        "voto es secreto",
+        "voto directo"
       ],
       "sinonimos": {
         "voto": [
@@ -19620,8 +19842,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-005",
@@ -19738,8 +19960,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-006",
@@ -19837,8 +20059,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ELE-007",
@@ -19946,8 +20168,8 @@
       ],
       "nivel_prioridad": "normal",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-033",
@@ -20087,8 +20309,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-034",
@@ -20282,8 +20504,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-035",
@@ -20332,7 +20554,11 @@
         "votante se va sin votar",
         "se retira con la papeleta",
         "sacar la papeleta del centro",
-        "robar la papeleta"
+        "robar la papeleta",
+        "se llevo",
+        "metio el voto",
+        "no metio el voto",
+        "se fue con el voto"
       ],
       "sinonimos": {
         "papeleta": [
@@ -20457,8 +20683,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-036",
@@ -20624,8 +20850,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VOT-037",
@@ -20759,8 +20985,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-027",
@@ -20815,7 +21041,9 @@
         "equivoco al digitar",
         "digito mal",
         "se digito mal el acta",
-        "dato equivocado en el acta"
+        "dato equivocado en el acta",
+        "corregimos el acta",
+        "como corregimos"
       ],
       "sinonimos": {
         "error": [
@@ -20931,8 +21159,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-013",
@@ -20991,7 +21219,9 @@
         "quien lo sustituye",
         "quien sustituye al presidente",
         "se retiro el presidente",
-        "se retiro un miembro"
+        "se retiro un miembro",
+        "se sintio mal",
+        "sintio mal"
       ],
       "sinonimos": {
         "enfermo": [
@@ -21095,8 +21325,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-014",
@@ -21146,7 +21376,11 @@
         "a que hora come la jrv",
         "hora de comer",
         "cuando comemos",
-        "come la jrv"
+        "come la jrv",
+        "a que hora comemos",
+        "comemos",
+        "comer",
+        "almorzar"
       ],
       "sinonimos": {
         "almorzar": [
@@ -21247,8 +21481,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "INST-015",
@@ -21370,8 +21604,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "SEG-014",
@@ -21538,8 +21772,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "ESC-028",
@@ -21595,7 +21829,15 @@
         "no imprime el acta",
         "la impresora no imprime",
         "impresora no funciona",
-        "no sale el acta impresa"
+        "no sale el acta impresa",
+        "no hay luz",
+        "apagon",
+        "corte de luz",
+        "no se muestra",
+        "no se ve el proyector",
+        "se fue la luz en el escrutinio",
+        "sin luz",
+        "se apago todo"
       ],
       "sinonimos": {
         "internet": [
@@ -21710,8 +21952,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     },
     {
       "id": "VIG-017",
@@ -21758,7 +22000,10 @@
         "llego el observador",
         "el independiente quiere copia del acta",
         "copia del acta del independiente",
-        "observador del independiente"
+        "observador del independiente",
+        "observador de un candidato no partidario",
+        "que hace el observador",
+        "observador del candidato"
       ],
       "sinonimos": {
         "no partidario": [
@@ -21839,8 +22084,8 @@
       ],
       "nivel_prioridad": "alta",
       "estado": "vigente",
-      "creadoEn": 1795939614899,
-      "actualizadoEn": 1795939614899
+      "creadoEn": 1795971873462,
+      "actualizadoEn": 1795971873462
     }
   ]
 }

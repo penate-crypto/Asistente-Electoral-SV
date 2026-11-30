@@ -74,9 +74,6 @@ fun BookInternalSearchScreen(
             "ley_de_partidos_politicos" -> listOf(
                 "Vigilantes", "Fiscalización", "Propaganda", "Derechos partidarios"
             )
-            "ley_genero_electoral" -> listOf(
-                "Violencia política", "Paridad", "Inclusión", "LEIV"
-            )
             else -> listOf("Artículos", "Votación", "Escrutinio", "JRV", "Sanciones")
         }
     }

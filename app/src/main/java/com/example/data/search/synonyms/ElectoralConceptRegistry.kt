@@ -52,6 +52,12 @@ object ElectoralConceptRegistry {
         return r
     }
 
+    /** Grupos con palabras de uso cotidiano: no bastan por sí solos para decir que una pregunta es electoral. */
+    private val GRUPOS_COTIDIANOS = setOf("celular", "extranjero", "apagon")
+
+    /** true si la pregunta usa alguna palabra o frase de los grupos de sinónimos electorales (sin contar los cotidianos). */
+    fun mencionaAlgunConcepto(cleanQuery: String): Boolean = (queryConcepts(cleanQuery) - GRUPOS_COTIDIANOS).isNotEmpty()
+
     /** Conceptos que menciona la ficha en título, palabras clave y sinónimos (no en la descripción). */
     fun situationConcepts(s: ElectoralSituation): Set<String> =
         situationCache.getOrPut(s.id) {

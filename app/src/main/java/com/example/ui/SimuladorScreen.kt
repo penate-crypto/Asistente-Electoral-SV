@@ -427,7 +427,7 @@ fun SimuladorScreen(
                 competentAuthority = "Presidente de la JRV, Policía Nacional Civil (PNC) y Fiscal Electoral.",
                 criticalErrorsToAvoid = listOf(
                     "No tomar partido ni responder con violencia verbal o física.",
-                    "No tolerar agresiones o acoso contra mujeres miembros de mesa (LEIV)."
+                    "No tolerar agresiones ni acoso contra los miembros de la mesa."
                 )
             )
         )

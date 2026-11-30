@@ -1,1425 +1,1107 @@
 package com.example.ui
 
-import androidx.compose.animation.*
-import androidx.compose.foundation.*
+import android.content.Context
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.*
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.example.data.ElectoralLibraryData
+import com.example.data.ElectoralSimulationRepository
+import com.example.data.ExamBankData
+import com.example.data.ExamQuestion
+import com.example.data.PdfDocument
+import com.example.data.QuestionType
+import com.example.data.search.knowledge.ElectoralKnowledgeBase
+import com.example.data.search.model.ElectoralSituation
 import com.example.ui.components.BallotVisualizerView
 import com.example.viewmodel.ElectoralViewModel
 
-enum class SimulacionTab {
-    CASOS_Y_SOLUCIONES,
-    EXAMEN_ELECTORAL
-}
+// =====================================================================================
+// PESTAÑA TEST
+// • Botón grande y aparte «Examen Electoral»: se abre en pantalla limpia (sin menú, sin pestañas
+//   y sin la burbuja de Urnita), una pregunta a la vez, solo con la X y «Siguiente».
+// • «Modo estudio»: las 125 preguntas del banco con su respuesta, en pantalla completa.
+// • «Casos y soluciones»: ventana emergente con 30 situaciones frecuentes del banco de conocimiento.
+// Todo funciona sin internet.
+// =====================================================================================
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Las 30 situaciones más comunes de la mesa (ids del banco de conocimiento JSON), en este orden. */
+val CASOS_FRECUENTES_IDS = listOf(
+    "INST-002", "INST-005", "INST-007", "INST-012", "INST-014",
+    "DUI-001", "DUI-002", "DUI-003", "DUI-007",
+    "VOT-002", "VOT-004", "VOT-005", "VOT-006", "VOT-007", "VOT-008", "VOT-010", "VOT-014", "VOT-016", "VOT-019", "VOT-033", "VOT-036",
+    "SEG-001", "ARM-001", "SEG-009",
+    "VIG-007", "VIG-009",
+    "ESC-005", "ESC-007", "ESC-013", "ESC-027"
+)
+
+/** Temas del Modo estudio: los cinco grupos de 20 preguntas y «Generales» para el resto. */
+private val TEMAS_ESTUDIO = listOf(
+    "Generales" to null,
+    "Miembros de la JRV" to "Miembros de la JRV",
+    "Código Electoral" to "Código Electoral",
+    "Procesos electorales" to "Procesos Electorales",
+    "Situaciones en el centro" to "Situaciones en Centro de Voto",
+    "Ley seca y reglamentos" to "Ley Seca y Reglamentos"
+)
+private val CATEGORIAS_DE_GRUPO = TEMAS_ESTUDIO.mapNotNull { it.second }.toSet()
+
+private fun temaDe(q: ExamQuestion): String =
+    TEMAS_ESTUDIO.firstOrNull { it.second == q.category }?.first ?: "Generales"
+
+private const val PREFS_TEST = "test_electoral"
+
+private fun normalizarTexto(s: String): String =
+    java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "")
+
+/** Documento de la Biblioteca para una pregunta (por su sourceDocumentId). */
+private fun documentoDe(q: ExamQuestion): PdfDocument =
+    ElectoralLibraryData.documents.firstOrNull { it.id == q.sourceDocumentId } ?: ElectoralLibraryData.documents.first()
+
+private data class FuenteAbierta(val doc: PdfDocument, val indicePagina: Int)
+
+@Composable
+private fun colorOk(): Color = if (esTemaOscuro()) Color(0xFF9EF0C4) else Color(0xFF14532D)
+@Composable
+private fun fondoOk(): Color = if (esTemaOscuro()) Color(0xFF0F3B2E) else Color(0xFFE3F6EA)
+@Composable
+private fun bordeOk(): Color = if (esTemaOscuro()) Color(0xFF2E7D5B) else Color(0xFF43A047)
+@Composable
+private fun colorMal(): Color = if (esTemaOscuro()) Color(0xFFFFC9D2) else Color(0xFF7A1325)
+@Composable
+private fun fondoMal(): Color = if (esTemaOscuro()) Color(0xFF3D1620) else Color(0xFFFDE7EA)
+
 @Composable
 fun SimulacionScreen(
     viewModel: ElectoralViewModel,
     modifier: Modifier = Modifier
 ) {
-    var selectedTab by remember { mutableStateOf(SimulacionTab.CASOS_Y_SOLUCIONES) }
-
-    // State for viewing a specific case in detail
-    var viewingCase by remember { mutableStateOf<CaseSolution?>(null) }
-    var viewingPdfDoc by remember { mutableStateOf<Pair<PdfDocument, Int>?>(null) }
-
-    // State for the 25-Question Exam
-    var currentExamQuestions by remember { mutableStateOf(ElectoralSimulationRepository.getRandom25ExamQuestions()) }
-    var currentQuestionIndex by remember { mutableStateOf(0) }
-    var selectedOptionIndex by remember { mutableStateOf<Int?>(null) }
-    var hasAnsweredCurrentQuestion by remember { mutableStateOf(false) }
-    var userAnswers by remember { mutableStateOf<MutableMap<Int, Int>>(mutableMapOf()) } // questionIndex -> selectedOptionIndex
-    var isExamFinished by remember { mutableStateOf(false) }
-
-    val onOpenSource: (ExamQuestion) -> Unit = { question ->
-        val docId = question.sourceDocumentId ?: when {
-            question.sourceDocument.contains("Código Electoral", ignoreCase = true) -> "codigo_electoral_decreto_413"
-            question.sourceDocument.contains("Instructivo", ignoreCase = true) -> "instructivo_jrv_tse"
-            question.sourceDocument.contains("Constitución", ignoreCase = true) -> "constitucion_republica_1983"
-            question.sourceDocument.contains("Partidos", ignoreCase = true) -> "ley_de_partidos_politicos"
-            question.sourceDocument.contains("Acceso", ignoreCase = true) -> "ley_acceso_informacion_publica"
-            question.sourceDocument.contains("Extranjero", ignoreCase = true) || question.sourceDocument.contains("Exterior", ignoreCase = true) -> "ley_sufragio_extranjero"
-            question.sourceDocument.contains("LEIV", ignoreCase = true) || question.sourceDocument.contains("Género", ignoreCase = true) || question.sourceDocument.contains("Mujer", ignoreCase = true) -> "ley_genero_electoral"
-            question.sourceDocument.contains("Observación", ignoreCase = true) -> "reglamento_observacion_electoral"
-            question.sourceDocument.contains("No Partidaria", ignoreCase = true) || question.sourceDocument.contains("No-partidaria", ignoreCase = true) -> "disposiciones_candidaturas_no_partidarias"
-            else -> "codigo_electoral_decreto_413"
-        }
-
-        val targetDoc = ElectoralLibraryData.documents.firstOrNull { it.id == docId }
-            ?: ElectoralLibraryData.documents.first()
-        val pageIndex = ((question.sourcePage ?: 1) - 1).coerceAtLeast(0)
-        viewingPdfDoc = Pair(targetDoc, pageIndex)
-    }
-
-    if (viewingPdfDoc != null) {
-        PdfReaderScreen(
-            document = viewingPdfDoc!!.first,
-            initialPageIndex = viewingPdfDoc!!.second,
-            onClose = { viewingPdfDoc = null },
-            viewModel = viewModel,
-            modifier = modifier
-        )
-        return
+    val context = LocalContext.current
+    var verExamen by rememberSaveable { mutableStateOf(false) }
+    var verEstudio by rememberSaveable { mutableStateOf(false) }
+    var verCasos by rememberSaveable { mutableStateOf(false) }
+    var ultimoResultado by remember {
+        mutableStateOf(context.getSharedPreferences(PREFS_TEST, Context.MODE_PRIVATE).getInt("ultimo_aciertos", -1))
     }
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .verticalScroll(rememberScrollState())
+            .padding(start = 16.dp, end = 16.dp, top = 18.dp, bottom = 96.dp)
+            .testTag("test_screen"),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        // Module Top Header
-        Surface(
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 3.dp,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text("Test", fontSize = 24.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onBackground)
+            Text(
+                "Ponga a prueba lo que sabe antes de la elección.",
+                fontSize = 14.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        TarjetaExamen(onComenzar = { verExamen = true })
+
+        if (ultimoResultado >= 0) {
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Column {
-                    Text(
-                        text = "MÓDULO DE TEST",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        letterSpacing = 1.sp
-                    )
-                    Text(
-                        text = "Test y Examen Electoral",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Black,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                // Section Tabs: [Casos y soluciones] & [Examen Electoral]
-                TabRow(
-                    selectedTabIndex = selectedTab.ordinal,
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                    contentColor = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                ) {
-                    Tab(
-                        selected = selectedTab == SimulacionTab.CASOS_Y_SOLUCIONES,
-                        onClick = { selectedTab = SimulacionTab.CASOS_Y_SOLUCIONES },
-                        text = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.MenuBook, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("Casos y soluciones", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                            }
-                        },
-                        modifier = Modifier.testTag("tab_casos_soluciones")
-                    )
-                    Tab(
-                        selected = selectedTab == SimulacionTab.EXAMEN_ELECTORAL,
-                        onClick = { selectedTab = SimulacionTab.EXAMEN_ELECTORAL },
-                        text = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.Quiz, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("Examen Electoral", fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                            }
-                        },
-                        modifier = Modifier.testTag("tab_examen_electoral")
-                    )
-                }
-            }
-        }
-
-        // Section Content
-        Crossfade(
-            targetState = selectedTab,
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-        ) { tab ->
-            when (tab) {
-                SimulacionTab.CASOS_Y_SOLUCIONES -> {
-                    if (viewingCase != null) {
-                        // Detailed View of a Case
-                        CaseDetailScreen(
-                            caseSolution = viewingCase!!,
-                            onClose = { viewingCase = null },
-                            viewModel = viewModel
-                        )
-                    } else {
-                        // List of Simulation Cases
-                        CasosListView(
-                            cases = ElectoralSimulationRepository.casesAndSolutions,
-                            onSelectCase = { viewingCase = it },
-                            viewModel = viewModel
-                        )
-                    }
-                }
-
-                SimulacionTab.EXAMEN_ELECTORAL -> {
-                    if (isExamFinished) {
-                        // Exam Summary Screen with approval status, review of wrong answers, retake
-                        val correctCount = userAnswers.count { (index, optionIndex) ->
-                            currentExamQuestions[index].correctOptionIndex == optionIndex
-                        }
-                        val incorrectCount = currentExamQuestions.size - correctCount
-                        val scorePercentage = (correctCount.toFloat() / currentExamQuestions.size.toFloat()) * 100f
-                        val isApproved = scorePercentage >= 70f // 18 out of 25
-
-                        ExamResultsSummaryView(
-                            questions = currentExamQuestions,
-                            userAnswers = userAnswers,
-                            correctCount = correctCount,
-                            incorrectCount = incorrectCount,
-                            scorePercentage = scorePercentage,
-                            isApproved = isApproved,
-                            onRetakeWithNewQuestions = {
-                                currentExamQuestions = ElectoralSimulationRepository.getRandom25ExamQuestions()
-                                currentQuestionIndex = 0
-                                selectedOptionIndex = null
-                                hasAnsweredCurrentQuestion = false
-                                userAnswers = mutableMapOf()
-                                isExamFinished = false
-                            },
-                            onOpenSource = onOpenSource,
-                            viewModel = viewModel
-                        )
-                    } else {
-                        // Active 25-Question Exam View
-                        ActiveExamQuestionView(
-                            questions = currentExamQuestions,
-                            currentIndex = currentQuestionIndex,
-                            selectedOption = selectedOptionIndex,
-                            hasAnswered = hasAnsweredCurrentQuestion,
-                            onOptionSelected = { optionIndex ->
-                                if (!hasAnsweredCurrentQuestion) {
-                                    selectedOptionIndex = optionIndex
-                                    hasAnsweredCurrentQuestion = true
-                                    userAnswers[currentQuestionIndex] = optionIndex
-                                }
-                            },
-                            onNextQuestion = {
-                                if (currentQuestionIndex < currentExamQuestions.size - 1) {
-                                    currentQuestionIndex++
-                                    selectedOptionIndex = userAnswers[currentQuestionIndex]
-                                    hasAnsweredCurrentQuestion = userAnswers.containsKey(currentQuestionIndex)
-                                } else {
-                                    isExamFinished = true
-                                }
-                            },
-                            onPreviousQuestion = {
-                                if (currentQuestionIndex > 0) {
-                                    currentQuestionIndex--
-                                    selectedOptionIndex = userAnswers[currentQuestionIndex]
-                                    hasAnsweredCurrentQuestion = userAnswers.containsKey(currentQuestionIndex)
-                                }
-                            },
-                            onResetExam = {
-                                currentExamQuestions = ElectoralSimulationRepository.getRandom25ExamQuestions()
-                                currentQuestionIndex = 0
-                                selectedOptionIndex = null
-                                hasAnsweredCurrentQuestion = false
-                                userAnswers = mutableMapOf()
-                                isExamFinished = false
-                            },
-                            onOpenSource = onOpenSource,
-                            viewModel = viewModel
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-// =========================================================================
-// APARTADO A: LISTADO DE CASOS Y SOLUCIONES
-// =========================================================================
-
-@Composable
-private fun CasosListView(
-    cases: List<CaseSolution>,
-    onSelectCase: (CaseSolution) -> Unit,
-    viewModel: ElectoralViewModel
-) {
-    var searchQuery by remember { mutableStateOf("") }
-    var selectedFilterStage by remember { mutableStateOf("Todos") }
-
-    val stages = listOf("Todos", "Instalación", "Votación", "Escrutinio", "Seguridad")
-
-    val filteredCases = cases.filter { case ->
-        val matchesStage = selectedFilterStage == "Todos" || case.stage.contains(selectedFilterStage, ignoreCase = true)
-        val matchesSearch = searchQuery.isBlank() ||
-                case.title.contains(searchQuery, ignoreCase = true) ||
-                case.situationDescription.contains(searchQuery, ignoreCase = true) ||
-                case.correctSolution.contains(searchQuery, ignoreCase = true)
-        matchesStage && matchesSearch
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-    ) {
-        // Search & Filter
-        OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
-            placeholder = { Text("Buscar caso por palabra clave (JRV, PNC, DUI...)", fontSize = 12.5.sp) },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(18.dp)) },
-            trailingIcon = {
-                if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { searchQuery = "" }) {
-                        Icon(Icons.Default.Close, contentDescription = null)
-                    }
-                }
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("cases_search_input")
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // Stage Filter Chips
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            stages.forEach { stage ->
-                FilterChip(
-                    selected = stage == selectedFilterStage,
-                    onClick = { selectedFilterStage = stage },
-                    label = { Text(stage, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) }
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        // Cases List
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            contentPadding = PaddingValues(bottom = 24.dp)
-        ) {
-            items(filteredCases) { caseItem ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { onSelectCase(caseItem) }
-                        .testTag("case_item_${caseItem.id}"),
-                    shape = RoundedCornerShape(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.primaryContainer,
-                                shape = RoundedCornerShape(4.dp)
-                            ) {
-                                Text(
-                                    text = caseItem.stage,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                )
-                            }
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowForward,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text(
-                            text = caseItem.title,
-                            fontSize = 14.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        Text(
-                            text = caseItem.situationDescription,
-                            fontSize = 12.sp,
-                            lineHeight = 16.sp,
-                            maxLines = 2,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "Entidades: ${caseItem.entitiesInvolved.joinToString(", ") { it.entityName.substringBefore(" (") }}",
-                                fontSize = 10.5.sp,
-                                color = MaterialTheme.colorScheme.primary,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                modifier = Modifier.weight(1f)
-                            )
-
-                            Button(
-                                onClick = { onSelectCase(caseItem) },
-                                shape = RoundedCornerShape(8.dp),
-                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                            ) {
-                                Text("Ver Caso y Solución", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-// =========================================================================
-// DETALLE DEL CASO (TODOS LOS PUNTOS REQUERIDOS)
-// =========================================================================
-
-@Composable
-private fun CaseDetailScreen(
-    caseSolution: CaseSolution,
-    onClose: () -> Unit,
-    viewModel: ElectoralViewModel
-) {
-    var isSolutionRevealed by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
-            .testTag("case_detail_screen"),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        // Back / Close bar
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            TextButton(
-                onClick = onClose,
-                colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.primary)
-            ) {
-                Icon(Icons.Default.ArrowBack, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
-                Text("Volver al listado de casos", fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            }
-
-            Surface(
-                color = MaterialTheme.colorScheme.primaryContainer,
-                shape = RoundedCornerShape(6.dp)
-            ) {
-                Text(
-                    text = caseSolution.stage,
-                    fontSize = 10.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                )
-            }
-        }
-
-        // Title
-        Text(
-            text = caseSolution.title,
-            fontSize = 19.sp,
-            fontWeight = FontWeight.Black,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-
-        // 1. Situación Planteada
-        DetailSectionCard(
-            title = "1. Situación Planteada",
-            icon = Icons.Default.Help,
-            iconTint = Color(0xFF1976D2),
-            containerColor = MaterialTheme.colorScheme.surface
-        ) {
-            Text(
-                text = caseSolution.situationDescription,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-
-        // 2. Contexto de lo que está ocurriendo
-        DetailSectionCard(
-            title = "2. Contexto de la Situación",
-            icon = Icons.Default.AccessTime,
-            iconTint = Color(0xFF0288D1),
-            containerColor = MaterialTheme.colorScheme.surface
-        ) {
-            Text(
-                text = caseSolution.contextDescription,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-
-        // 3 y 4. Personas, Funcionarios o Entidades Involucradas y sus Funciones Específicas
-        DetailSectionCard(
-            title = "3 y 4. Entidades Involucradas y Funciones Específicas",
-            icon = Icons.Default.Groups,
-            iconTint = Color(0xFF388E3C),
-            containerColor = MaterialTheme.colorScheme.surface
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                caseSolution.entitiesInvolved.forEach { entity ->
-                    Surface(
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
-                        shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(10.dp)) {
-                            Text(
-                                text = "• ${entity.entityName}",
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = "Función: ${entity.specificRole}",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // 5. Qué debe hacerse
-        DetailSectionCard(
-            title = "5. Qué Debe Hacerse",
-            icon = Icons.Default.CheckCircle,
-            iconTint = Color(0xFF2E7D32),
-            containerColor = MaterialTheme.colorScheme.surface
-        ) {
-            Text(
-                text = caseSolution.whatShouldBeDone,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
-                color = MaterialTheme.colorScheme.onSurface,
-                fontWeight = FontWeight.Medium
-            )
-        }
-
-        // 6. Procedimiento Correcto Paso a Paso
-        DetailSectionCard(
-            title = "6. Procedimiento Correcto Paso a Paso",
-            icon = Icons.Default.FormatListNumbered,
-            iconTint = Color(0xFF00796B),
-            containerColor = MaterialTheme.colorScheme.surface
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                caseSolution.stepByStepProcedure.forEach { step ->
-                    Text(
-                        text = step,
-                        fontSize = 12.5.sp,
-                        lineHeight = 17.sp,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
-        }
-
-        // 7. Qué acciones NO deben realizarse (Errores a evitar)
-        DetailSectionCard(
-            title = "7. Qué Acciones NO Deben Realizarse (Prohibiciones)",
-            icon = Icons.Default.Cancel,
-            iconTint = Color(0xFFD32F2F),
-            containerColor = Color(0xFFFFEBEE),
-            titleColor = OnLightBad
-        ) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                caseSolution.actionsNotToDo.forEach { prohibited ->
-                    Row(verticalAlignment = Alignment.Top) {
-                        Text("❌ ", fontSize = 12.sp)
-                        Text(
-                            text = prohibited,
-                            fontSize = 12.5.sp,
-                            lineHeight = 17.sp,
-                            color = Color(0xFFB71C1C),
-                            fontWeight = FontWeight.SemiBold
-                        )
-                    }
-                }
-            }
-        }
-
-        // 8 y 9. Solución Correcta y Explicación Jurídica (con botón de revelación interactiva)
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)),
-            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(14.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Gavel, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "8 y 9. Solución Oficial y Fundamento Legal",
-                            fontSize = 13.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-
-                    TextButton(
-                        onClick = { isSolutionRevealed = !isSolutionRevealed }
-                    ) {
-                        Text(if (isSolutionRevealed) "Ocultar" else "Ver Solución", fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-
-                AnimatedVisibility(visible = isSolutionRevealed) {
-                    Column(modifier = Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
-
-                        Text(
-                            text = "Solución Correcta:",
-                            fontSize = 12.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = caseSolution.correctSolution,
-                            fontSize = 13.sp,
-                            lineHeight = 18.sp,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        Spacer(modifier = Modifier.height(4.dp))
-
-                        Text(
-                            text = "¿Por qué esa solución es la correcta?:",
-                            fontSize = 12.5.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                        Text(
-                            text = caseSolution.whySolutionIsCorrect,
-                            fontSize = 12.5.sp,
-                            lineHeight = 17.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Surface(
-                            color = MaterialTheme.colorScheme.surface,
-                            shape = RoundedCornerShape(8.dp),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(modifier = Modifier.padding(10.dp)) {
-                                Text(
-                                    text = "Base Legal & Normativa:",
-                                    fontSize = 11.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = caseSolution.legalNormativeRef,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = "Fuente en Biblioteca: ${caseSolution.libraryDocumentRef}",
-                                    fontSize = 11.sp,
-                                    color = MaterialTheme.colorScheme.secondary
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Consult with AI Action
-        Button(
-            onClick = {
-                val prompt = "Analizar el caso electoral '${caseSolution.title}'. Procedimiento legal correcto para JRV, JEM, DOE y PNC según el Código Electoral de El Salvador:"
-                onClose()
-                viewModel.onQueryInputChange(prompt)
-                viewModel.submitQuery(prompt)
-            },
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp)
-        ) {
-            Icon(Icons.Default.QuestionAnswer, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Consultar este caso en el asistente", fontSize = 13.sp, fontWeight = FontWeight.Bold)
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-    }
-}
-
-@Composable
-private fun DetailSectionCard(
-    title: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    iconTint: Color,
-    containerColor: Color,
-    titleColor: Color = MaterialTheme.colorScheme.onSurface,
-    content: @Composable () -> Unit
-) {
-    Card(
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(18.dp))
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = title,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = titleColor
-                )
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            content()
-        }
-    }
-}
-
-// =========================================================================
-// APARTADO B: EXAMEN ELECTORAL (25 PREGUNTAS CON REPRESENTACIÓN DE PAPELETAS)
-// =========================================================================
-
-@Composable
-private fun ActiveExamQuestionView(
-    questions: List<ExamQuestion>,
-    currentIndex: Int,
-    selectedOption: Int?,
-    hasAnswered: Boolean,
-    onOptionSelected: (Int) -> Unit,
-    onNextQuestion: () -> Unit,
-    onPreviousQuestion: () -> Unit,
-    onResetExam: () -> Unit,
-    onOpenSource: (ExamQuestion) -> Unit,
-    viewModel: ElectoralViewModel
-) {
-    val currentQuestion = questions[currentIndex]
-    val totalCount = questions.size
-
-    var showConfirmResetDialog by remember { mutableStateOf(false) }
-
-    if (showConfirmResetDialog) {
-        AlertDialog(
-            onDismissRequest = { showConfirmResetDialog = false },
-            icon = { Icon(Icons.Default.Refresh, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-            title = { Text("¿Reiniciar Examen?", fontWeight = FontWeight.Bold) },
-            text = {
-                Text(
-                    "Se generará un nuevo conjunto de 25 preguntas aleatorias del catálogo oficial de 125 y volverás a la pregunta 1 con las respuestas en blanco.",
-                    fontSize = 13.5.sp,
-                    lineHeight = 18.sp
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        showConfirmResetDialog = false
-                        onResetExam()
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                ) {
-                    Text("Reiniciar con 25 Nuevas", fontWeight = FontWeight.Bold)
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showConfirmResetDialog = false }) {
-                    Text("Cancelar")
-                }
-            }
-        )
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
-            .testTag("active_exam_question_view"),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        // Progress header: Pregunta X de 25 & Restart Button
-        Surface(
-            color = MaterialTheme.colorScheme.surface,
-            shape = RoundedCornerShape(12.dp),
-            tonalElevation = 2.dp,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            text = "Pregunta ${currentIndex + 1} de $totalCount",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Surface(
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            shape = RoundedCornerShape(6.dp)
-                        ) {
-                            Text(
-                                text = currentQuestion.category,
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
-                    }
-
-                    // Botón de Reinicio de Test en Examen Electoral
-                    OutlinedButton(
-                        onClick = { showConfirmResetDialog = true },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = MaterialTheme.colorScheme.error
-                        ),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
-                        modifier = Modifier
-                            .height(30.dp)
-                            .testTag("btn_reiniciar_examen_electoral")
-                    ) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text("Reiniciar", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                LinearProgressIndicator(
-                    progress = { (currentIndex + 1).toFloat() / totalCount.toFloat() },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(CircleShape),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
-                )
-            }
-        }
-
-        // Visual Ballot representation (if question type is BALLOT_VALIDITY)
-        if (currentQuestion.type == QuestionType.BALLOT_VALIDITY && currentQuestion.ballotMarkType != null) {
-            BallotVisualizerView(
-                markType = currentQuestion.ballotMarkType,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            // Explanatory text below ballot describing what is observed WITHOUT revealing answer
-            currentQuestion.ballotVisualDescription?.let { desc ->
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                    shape = RoundedCornerShape(10.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(10.dp),
-                        verticalAlignment = Alignment.Top
-                    ) {
-                        Icon(
-                            Icons.Default.Visibility,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Column {
-                            Text(
-                                text = "Descripción de lo que se observa en la papeleta:",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Text(
-                                text = desc,
-                                fontSize = 12.sp,
-                                lineHeight = 16.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // Question Prompt Card
-        Card(
-            shape = RoundedCornerShape(14.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(14.dp)) {
-                currentQuestion.situationContext?.let { contextText ->
-                    Text(
-                        text = "Contexto: $contextText",
-                        fontSize = 11.5.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.secondary,
-                        modifier = Modifier.padding(bottom = 6.dp)
-                    )
-                }
-
-                Text(
-                    text = currentQuestion.questionText,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    lineHeight = 20.sp,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-        }
-
-        // Options List (VOTO VÁLIDO / VOTO NULO or multiple choice)
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            currentQuestion.options.forEachIndexed { optIndex, optionText ->
-                val isSelected = selectedOption == optIndex
-                val isCorrectOption = optIndex == currentQuestion.correctOptionIndex
-
-                val borderColor = when {
-                    hasAnswered && isCorrectOption -> Color(0xFF2E7D32) // Green
-                    hasAnswered && isSelected && !isCorrectOption -> Color(0xFFC62828) // Red
-                    isSelected -> MaterialTheme.colorScheme.primary
-                    else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-                }
-
-                val containerColor = when {
-                    hasAnswered && isCorrectOption -> Color(0xFFE8F5E9)
-                    hasAnswered && isSelected && !isCorrectOption -> Color(0xFFFFEBEE)
-                    isSelected -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
-                    else -> MaterialTheme.colorScheme.surface
-                }
-
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(enabled = !hasAnswered) {
-                            onOptionSelected(optIndex)
-                        }
-                        .testTag("exam_option_$optIndex"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = containerColor),
-                    border = BorderStroke(if (isSelected || (hasAnswered && isCorrectOption)) 2.dp else 1.dp, borderColor)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .background(
-                                    color = when {
-                                        hasAnswered && isCorrectOption -> Color(0xFF2E7D32)
-                                        hasAnswered && isSelected && !isCorrectOption -> Color(0xFFC62828)
-                                        isSelected -> MaterialTheme.colorScheme.primary
-                                        else -> MaterialTheme.colorScheme.surfaceVariant
-                                    },
-                                    shape = CircleShape
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = ('A' + optIndex).toString(),
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (isSelected || (hasAnswered && isCorrectOption)) Color.White else MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        Text(
-                            text = optionText,
-                            fontSize = 13.5.sp,
-                            fontWeight = if (isSelected || (hasAnswered && isCorrectOption)) FontWeight.Bold else FontWeight.Normal,
-                            // Fondos verde/rojo claro fijos: texto oscuro también en tema oscuro
-                            color = when {
-                                hasAnswered && isCorrectOption -> OnLightOk
-                                hasAnswered && isSelected && !isCorrectOption -> OnLightBad
-                                else -> MaterialTheme.colorScheme.onSurface
-                            },
-                            modifier = Modifier.weight(1f)
-                        )
-
-                        if (hasAnswered) {
-                            if (isCorrectOption) {
-                                Icon(Icons.Default.CheckCircle, contentDescription = "Correcto", tint = Color(0xFF2E7D32), modifier = Modifier.size(20.dp))
-                            } else if (isSelected) {
-                                Icon(Icons.Default.Cancel, contentDescription = "Incorrecto", tint = Color(0xFFC62828), modifier = Modifier.size(20.dp))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Answer Feedback Card (Shown immediately after responding)
-        AnimatedVisibility(
-            visible = hasAnswered,
-            enter = expandVertically() + fadeIn(),
-            exit = shrinkVertically() + fadeOut()
-        ) {
-            val wasCorrect = selectedOption == currentQuestion.correctOptionIndex
-            Card(
-                shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (wasCorrect) Color(0xFFE8F5E9) else Color(0xFFFFEBEE)
-                ),
-                border = BorderStroke(1.dp, if (wasCorrect) Color(0xFFA5D6A7) else Color(0xFFFFCDD2)),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = if (wasCorrect) Icons.Default.CheckCircle else Icons.Default.Info,
-                            contentDescription = null,
-                            tint = if (wasCorrect) Color(0xFF2E7D32) else Color(0xFFC62828),
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = if (wasCorrect) "¡Resultado Correcto!" else "Resultado Incorrecto",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Black,
-                            color = if (wasCorrect) Color(0xFF1B5E20) else Color(0xFFB71C1C)
-                        )
-                    }
-
-                    Text(
-                        text = "Explicación:",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = OnLightPanel
-                    )
-
-                    Text(
-                        text = currentQuestion.explanation,
-                        fontSize = 12.5.sp,
-                        lineHeight = 17.sp,
-                        color = OnLightPanel
-                    )
-
-                    Spacer(modifier = Modifier.height(2.dp))
-
-                    Surface(
-                        color = Color.White.copy(alpha = 0.7f),
-                        shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "Fundamento Legal / Electoral:",
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF0D47A1)
-                                    )
-                                    Text(
-                                        text = currentQuestion.sourceArticle ?: currentQuestion.normativeReference,
-                                        fontSize = 12.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF1E293B)
-                                    )
-                                    Text(
-                                        text = "Fuente: ${currentQuestion.sourceDocument}${if (currentQuestion.sourcePage != null) " • Pág. ${currentQuestion.sourcePage}" else ""}",
-                                        fontSize = 11.sp,
-                                        color = Color(0xFF546E7A)
-                                    )
-                                }
-
-                                Spacer(modifier = Modifier.width(8.dp))
-
-                                Button(
-                                    onClick = { onOpenSource(currentQuestion) },
-                                    shape = RoundedCornerShape(8.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary
-                                    ),
-                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
-                                ) {
-                                    Icon(Icons.Default.MenuBook, contentDescription = null, modifier = Modifier.size(15.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text("VER FUENTE", fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        // Navigation Action Buttons (Anterior / Siguiente / Finalizar)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            OutlinedButton(
-                onClick = onPreviousQuestion,
-                enabled = currentIndex > 0,
-                shape = RoundedCornerShape(10.dp)
-            ) {
-                Text("Anterior", fontSize = 12.sp)
-            }
-
-            Button(
-                onClick = onNextQuestion,
-                enabled = hasAnswered,
-                shape = RoundedCornerShape(10.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                modifier = Modifier.testTag("exam_next_button")
-            ) {
-                Text(
-                    text = if (currentIndex < totalCount - 1) "Siguiente Pregunta" else "Ver Resultados del Examen",
-                    fontSize = 12.5.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-    }
-}
-
-// =========================================================================
-// RESUMEN FINAL DEL EXAMEN ELECTORAL (APROBADO/NO APROBADO Y REVISIÓN)
-// =========================================================================
-
-@Composable
-private fun ExamResultsSummaryView(
-    questions: List<ExamQuestion>,
-    userAnswers: Map<Int, Int>,
-    correctCount: Int,
-    incorrectCount: Int,
-    scorePercentage: Float,
-    isApproved: Boolean,
-    onRetakeWithNewQuestions: () -> Unit,
-    onOpenSource: (ExamQuestion) -> Unit,
-    viewModel: ElectoralViewModel
-) {
-    var filterOnlyIncorrect by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp)
-            .testTag("exam_results_summary_view"),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        // Summary Score Card
-        Card(
-            shape = RoundedCornerShape(18.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = if (isApproved) Color(0xFFE8F5E9) else Color(0xFFFFF3E0)
-            ),
-            border = BorderStroke(2.dp, if (isApproved) Color(0xFF4CAF50) else Color(0xFFFF9800)),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Box(
-                    modifier = Modifier
-                        .size(72.dp)
-                        .background(if (isApproved) Color(0xFF2E7D32) else Color(0xFFE65100), CircleShape),
+                    modifier = Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = if (isApproved) Icons.Default.EmojiEvents else Icons.Default.Refresh,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(40.dp)
-                    )
+                    Icon(Icons.Default.ShowChart, contentDescription = null, tint = colorAcento(), modifier = Modifier.size(20.dp))
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    text = if (isApproved) "¡EXAMEN APROBADO!" else "EXAMEN NO APROBADO",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Black,
-                    color = if (isApproved) Color(0xFF1B5E20) else Color(0xFFBF360C)
-                )
-
-                Text(
-                    text = if (isApproved)
-                        "Ha superado satisfactoriamente la evaluación de conocimientos electorales."
-                    else
-                        "Se requiere un mínimo de 70% (18 aciertos de 25) para aprobar.",
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                    color = OnLightPanelSoft
-                )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                // Score metrics Row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(text = "$correctCount/25", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Color(0xFF2E7D32))
-                        Text(text = "Aciertos", fontSize = 11.sp, color = OnLightPanelSoft)
-                    }
-
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(text = "$incorrectCount/25", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Color(0xFFC62828))
-                        Text(text = "Fallos", fontSize = 11.sp, color = OnLightPanelSoft)
-                    }
-
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(text = "${String.format("%.1f", scorePercentage)}%", fontSize = 18.sp, fontWeight = FontWeight.Black, color = Color(0xFF0D47A1))
-                        Text(text = "Calificación", fontSize = 11.sp, color = OnLightPanelSoft)
-                    }
+                Column {
+                    Text("Su último examen", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        "$ultimoResultado de 25 correctas · ${ultimoResultado * 4} %",
+                        fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
             }
         }
 
-        // Action: "Realizar otro examen con preguntas diferentes"
-        Button(
-            onClick = onRetakeWithNewQuestions,
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("retake_exam_button")
-        ) {
-            Icon(Icons.Default.Autorenew, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(modifier = Modifier.width(8.dp))
-            Text("Realizar otro examen con preguntas diferentes", fontSize = 13.sp, fontWeight = FontWeight.Bold)
-        }
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        // Review Section Header & Filter
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "REVISIÓN DETALLADA DE PREGUNTAS",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary,
-                letterSpacing = 0.5.sp
+        Text(
+            "Otras formas de practicar",
+            fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+            TarjetaPractica(
+                icono = Icons.AutoMirrored.Filled.MenuBook,
+                titulo = "Modo estudio",
+                texto = "Las ${ExamBankData.all125Questions.size} preguntas con su respuesta.",
+                etiqueta = "test_boton_estudio",
+                onClick = { verEstudio = true },
+                modifier = Modifier.weight(1f).fillMaxHeight()
             )
-
-            FilterChip(
-                selected = filterOnlyIncorrect,
-                onClick = { filterOnlyIncorrect = !filterOnlyIncorrect },
-                label = { Text("Solo errores (${incorrectCount})", fontSize = 11.sp) }
+            TarjetaPractica(
+                icono = Icons.Default.Lightbulb,
+                titulo = "Casos y soluciones",
+                texto = "Las ${CASOS_FRECUENTES_IDS.size} situaciones más comunes.",
+                etiqueta = "test_boton_casos",
+                onClick = { verCasos = true },
+                modifier = Modifier.weight(1f).fillMaxHeight()
             )
         }
+    }
 
-        // List of question reviews
-        questions.forEachIndexed { index, question ->
-            val userOption = userAnswers[index]
-            val isCorrect = userOption == question.correctOptionIndex
+    if (verExamen) {
+        ExamenPantallaLimpia(
+            viewModel = viewModel,
+            onCerrar = { verExamen = false },
+            onTerminado = { aciertos ->
+                ultimoResultado = aciertos
+                context.getSharedPreferences(PREFS_TEST, Context.MODE_PRIVATE).edit().putInt("ultimo_aciertos", aciertos).apply()
+            }
+        )
+    }
+    if (verEstudio) {
+        ModoEstudioPantalla(viewModel = viewModel, onCerrar = { verEstudio = false })
+    }
+    if (verCasos) {
+        CasosYSolucionesVentana(viewModel = viewModel, onCerrar = { verCasos = false })
+    }
+}
 
-            if (!filterOnlyIncorrect || !isCorrect) {
-                Card(
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                    border = BorderStroke(1.dp, if (isCorrect) Color(0xFF81C784) else Color(0xFFE57373)),
-                    modifier = Modifier.fillMaxWidth()
+@Composable
+private fun TarjetaExamen(onComenzar: () -> Unit) {
+    val oscuro = esTemaOscuro()
+    val fondo = if (oscuro) Color(0xFF16324A) else Color(0xFF0B2D39)
+    Surface(
+        onClick = onComenzar,
+        shape = RoundedCornerShape(22.dp),
+        color = fondo,
+        contentColor = Color.White,
+        modifier = Modifier.fillMaxWidth().testTag("test_boton_examen")
+    ) {
+        Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Box(
+                    modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp))
+                        .background(if (oscuro) Color(0xFF0B1320) else Color.White.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Icon(Icons.Default.Assignment, contentDescription = null, tint = if (oscuro) Color(0xFF00D4E6) else Color.White, modifier = Modifier.size(30.dp))
+                }
+                Column {
+                    Text("EXAMEN ELECTORAL", fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = Color(0xFF8FEAF3))
+                    Text("25 preguntas", fontSize = 21.sp, lineHeight = 25.sp, fontWeight = FontWeight.Black)
+                }
+            }
+            Text("Se abre en pantalla completa: una pregunta a la vez y su nota al final.", fontSize = 14.5.sp, lineHeight = 21.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Una a la vez", "Nota al final", "Con su fuente").forEach {
+                    Text(
+                        it,
+                        fontSize = 12.5.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.14f))
+                            .padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(26.dp)).background(MaterialTheme.colorScheme.primary),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("Comenzar examen", fontSize = 16.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onPrimary)
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TarjetaPractica(icono: ImageVector, titulo: String, texto: String, etiqueta: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = modifier.heightIn(min = 132.dp).testTag(etiqueta)
+    ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icono, contentDescription = null, tint = colorAcento(), modifier = Modifier.size(22.dp))
+            }
+            Text(titulo, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            Text(texto, fontSize = 12.5.sp, lineHeight = 17.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** Ventana a pantalla completa (tapa el menú, las pestañas y la burbuja de Urnita). */
+@Composable
+private fun PantallaCompleta(onAtras: () -> Unit, etiqueta: String, contenido: @Composable () -> Unit) {
+    Dialog(
+        onDismissRequest = onAtras,
+        properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxSize().testTag(etiqueta),
+            color = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground
+        ) {
+            contenido()
+        }
+    }
+}
+
+/** El PDF de la fuente, encima de la pantalla actual; al cerrarlo se vuelve a donde estaba la persona. */
+@Composable
+private fun VisorFuente(fuente: FuenteAbierta, viewModel: ElectoralViewModel, onCerrar: () -> Unit) {
+    PantallaCompleta(onAtras = onCerrar, etiqueta = "test_visor_fuente") {
+        PdfReaderScreen(
+            document = fuente.doc,
+            initialPageIndex = fuente.indicePagina,
+            onClose = onCerrar,
+            viewModel = viewModel
+        )
+    }
+}
+
+// ------------------------------------------------------------------------------------
+// EXAMEN ELECTORAL (pantalla limpia)
+// ------------------------------------------------------------------------------------
+
+@Composable
+private fun ExamenPantallaLimpia(viewModel: ElectoralViewModel, onCerrar: () -> Unit, onTerminado: (Int) -> Unit) {
+    var preguntas by remember { mutableStateOf(ElectoralSimulationRepository.getRandom25ExamQuestions()) }
+    var indice by rememberSaveable { mutableIntStateOf(0) }
+    val respuestas = remember { mutableStateMapOf<Int, Int>() }
+    var terminado by rememberSaveable { mutableStateOf(false) }
+    var pedirSalir by remember { mutableStateOf(false) }
+    var verErrores by remember { mutableStateOf(false) }
+    var fuente by remember { mutableStateOf<FuenteAbierta?>(null) }
+
+    PantallaCompleta(
+        onAtras = { if (terminado) onCerrar() else pedirSalir = true },
+        etiqueta = "examen_pantalla_limpia"
+    ) {
+        if (!terminado) {
+            val q = preguntas[indice]
+            val elegida = respuestas[indice]
+            val ultima = indice == preguntas.lastIndex
+            Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
+                CabeceraExamen(
+                    titulo = "Examen Electoral",
+                    subtitulo = "Pregunta ${indice + 1} de ${preguntas.size}",
+                    avance = (indice + 1f) / preguntas.size,
+                    descripcionX = "Salir del examen",
+                    onX = { pedirSalir = true }
+                )
+                Column(
+                    modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text(
+                        q.category,
+                        fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                            .padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                    Text(q.questionText, fontSize = 21.sp, lineHeight = 29.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onBackground)
+                    if (q.type == QuestionType.BALLOT_VALIDITY && q.ballotMarkType != null) {
+                        BallotVisualizerView(markType = q.ballotMarkType, modifier = Modifier.fillMaxWidth())
+                    }
+                    q.situationContext?.let { ctx ->
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.surface)
+                                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)).padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            Text(
-                                text = "Pregunta #${index + 1} • ${question.category}",
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.secondary
+                            Icon(Icons.Default.Info, contentDescription = null, tint = colorAcento(), modifier = Modifier.size(18.dp))
+                            Text(ctx, fontSize = 13.5.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        q.options.forEachIndexed { j, texto ->
+                            OpcionRespuesta(
+                                letra = "ABCD".getOrElse(j) { 'E' + j - 4 }.toString(),
+                                texto = texto,
+                                elegida = elegida == j,
+                                onElegir = { respuestas[indice] = j },
+                                etiqueta = "examen_opcion_$j"
                             )
-                            Surface(
-                                color = if (isCorrect) Color(0xFFE8F5E9) else Color(0xFFFFEBEE),
-                                shape = RoundedCornerShape(4.dp)
-                            ) {
-                                Text(
-                                    text = if (isCorrect) "ACIERTO" else "INCORRECTO",
-                                    fontSize = 9.5.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isCorrect) Color(0xFF2E7D32) else Color(0xFFC62828),
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        }
+                    }
+                }
+                Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 4.dp) {
+                    Button(
+                        onClick = {
+                            if (elegida == null) return@Button
+                            if (ultima) {
+                                terminado = true
+                                onTerminado(preguntas.indices.count { respuestas[it] == preguntas[it].correctOptionIndex })
+                            } else {
+                                indice += 1
+                            }
+                        },
+                        enabled = elegida != null,
+                        shape = RoundedCornerShape(28.dp),
+                        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp).height(56.dp)
+                            .testTag("examen_siguiente")
+                    ) {
+                        Text(if (ultima) "Terminar examen" else "Siguiente", fontSize = 17.sp, fontWeight = FontWeight.Black)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null)
+                    }
+                }
+            }
+        } else if (!verErrores) {
+            ResultadoExamen(
+                aciertos = preguntas.indices.count { respuestas[it] == preguntas[it].correctOptionIndex },
+                total = preguntas.size,
+                onCerrar = onCerrar,
+                onRepasar = { verErrores = true },
+                onOtraVez = {
+                    preguntas = ElectoralSimulationRepository.getRandom25ExamQuestions()
+                    respuestas.clear()
+                    indice = 0
+                    terminado = false
+                }
+            )
+        } else {
+            val errores = preguntas.indices.filter { respuestas[it] != preguntas[it].correctOptionIndex }
+            Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
+                CabeceraSimple(
+                    titulo = "Mis errores",
+                    subtitulo = if (errores.size == 1) "1 pregunta" else "${errores.size} preguntas",
+                    iconoVolver = true,
+                    onX = { verErrores = false }
+                )
+                LazyColumn(
+                    contentPadding = PaddingValues(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    if (errores.isEmpty()) {
+                        item { Text("¡No tuvo errores!", fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+                    }
+                    items(errores) { i ->
+                        TarjetaPreguntaConRespuesta(
+                            numero = "Pregunta ${i + 1}",
+                            q = preguntas[i],
+                            mostrarRespuesta = true,
+                            respuestaPersona = respuestas[i],
+                            onAlternar = null,
+                            onFuente = { fuente = FuenteAbierta(documentoDe(preguntas[i]), ((preguntas[i].sourcePage ?: 1) - 1).coerceAtLeast(0)) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (pedirSalir) {
+        AlertDialog(
+            onDismissRequest = { pedirSalir = false },
+            icon = { Icon(Icons.Default.WarningAmber, contentDescription = null) },
+            title = { Text("¿Salir del examen?", fontWeight = FontWeight.Black) },
+            text = { Text("Si sale ahora, se pierden las respuestas de este intento y vuelve a la pantalla principal.") },
+            confirmButton = {
+                Button(onClick = { pedirSalir = false }, modifier = Modifier.testTag("examen_seguir")) { Text("Seguir respondiendo") }
+            },
+            dismissButton = {
+                TextButton(onClick = { pedirSalir = false; onCerrar() }, modifier = Modifier.testTag("examen_salir")) { Text("Salir") }
+            }
+        )
+    }
+    fuente?.let { f -> VisorFuente(f, viewModel) { fuente = null } }
+}
+
+@Composable
+private fun CabeceraExamen(titulo: String, subtitulo: String, avance: Float, descripcionX: String, onX: () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
+        Column(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onX, modifier = Modifier.testTag("examen_x")) {
+                    Icon(Icons.Default.Close, contentDescription = descripcionX, modifier = Modifier.size(26.dp))
+                }
+                Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(titulo, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                    Text(subtitulo, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.testTag("examen_contador"))
+                }
+                Spacer(modifier = Modifier.width(48.dp))
+            }
+            LinearProgressIndicator(
+                progress = { avance },
+                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                strokeCap = StrokeCap.Round,
+                drawStopIndicator = {}
+            )
+        }
+    }
+}
+
+@Composable
+private fun CabeceraSimple(titulo: String, subtitulo: String?, iconoVolver: Boolean, onX: () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
+        Row(modifier = Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onX, modifier = Modifier.testTag("pantalla_x")) {
+                Icon(
+                    if (iconoVolver) Icons.AutoMirrored.Filled.ArrowBack else Icons.Default.Close,
+                    contentDescription = if (iconoVolver) "Volver" else "Cerrar",
+                    modifier = Modifier.size(26.dp)
+                )
+            }
+            Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(titulo, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                subtitulo?.let { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+            Spacer(modifier = Modifier.width(48.dp))
+        }
+    }
+}
+
+@Composable
+private fun OpcionRespuesta(letra: String, texto: String, elegida: Boolean, onElegir: () -> Unit, etiqueta: String) {
+    val primary = MaterialTheme.colorScheme.primary
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (elegida) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.surface)
+            .border(if (elegida) 2.5.dp else 1.5.dp, if (elegida) primary else MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+            .selectable(selected = elegida, role = Role.RadioButton, onClick = onElegir)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .testTag(etiqueta),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(if (elegida) primary else Color.Transparent)
+                .border(if (elegida) 0.dp else 2.dp, MaterialTheme.colorScheme.outline, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(letra, fontSize = 15.sp, fontWeight = FontWeight.Black, color = if (elegida) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface)
+        }
+        Text(
+            texto,
+            fontSize = 15.5.sp, lineHeight = 21.sp,
+            fontWeight = if (elegida) FontWeight.Bold else FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun ResultadoExamen(aciertos: Int, total: Int, onCerrar: () -> Unit, onRepasar: () -> Unit, onOtraVez: () -> Unit) {
+    val porcentaje = if (total > 0) aciertos * 100 / total else 0
+    val aprobado = porcentaje >= 70
+    val errores = total - aciertos
+    val primary = MaterialTheme.colorScheme.primary
+    val pista = MaterialTheme.colorScheme.surfaceVariant
+    Column(modifier = Modifier.fillMaxSize().systemBarsPadding().testTag("examen_resultado")) {
+        CabeceraSimple(titulo = "Resultado del examen", subtitulo = null, iconoVolver = false, onX = onCerrar)
+        Column(
+            modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            UrnitaMascota(ancho = 112.dp)
+            Text(
+                if (aprobado) "¡Buen trabajo!" else "¡Siga practicando!",
+                fontSize = 26.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onBackground
+            )
+            Box(modifier = Modifier.size(168.dp), contentAlignment = Alignment.Center) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val grosor = 16.dp.toPx()
+                    val lado = size.minDimension - grosor
+                    val esquina = Offset(grosor / 2, grosor / 2)
+                    drawArc(pista, 0f, 360f, false, esquina, Size(lado, lado), style = Stroke(grosor))
+                    drawArc(primary, -90f, 360f * porcentaje / 100f, false, esquina, Size(lado, lado), style = Stroke(grosor, cap = StrokeCap.Round))
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("$porcentaje %", fontSize = 40.sp, lineHeight = 44.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onBackground)
+                    Text("$aciertos de $total", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                CuadroResultado("$aciertos", "Correctas", fondoOk(), colorOk(), Modifier.weight(1f))
+                CuadroResultado("$errores", "Incorrectas", fondoMal(), colorMal(), Modifier.weight(1f))
+            }
+            if (errores > 0) {
+                Button(
+                    onClick = onRepasar,
+                    shape = RoundedCornerShape(27.dp),
+                    modifier = Modifier.fillMaxWidth().height(54.dp).testTag("examen_repasar_errores")
+                ) {
+                    Text(if (errores == 1) "Repasar mi error" else "Repasar mis $errores errores", fontSize = 16.sp, fontWeight = FontWeight.Black)
+                }
+            }
+            OutlinedButton(
+                onClick = onOtraVez,
+                shape = RoundedCornerShape(27.dp),
+                border = BorderStroke(1.5.dp, colorAcento()),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = colorAcento()),
+                modifier = Modifier.fillMaxWidth().height(54.dp).testTag("examen_otra_vez")
+            ) {
+                Text("Hacer otro examen", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CuadroResultado(numero: String, texto: String, fondo: Color, color: Color, modifier: Modifier) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(16.dp)).background(fondo).padding(14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(numero, fontSize = 26.sp, fontWeight = FontWeight.Black, color = color)
+        Text(texto, fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = color)
+    }
+}
+
+// ------------------------------------------------------------------------------------
+// MODO ESTUDIO (las 125 preguntas con su respuesta)
+// ------------------------------------------------------------------------------------
+
+@Composable
+private fun ModoEstudioPantalla(viewModel: ElectoralViewModel, onCerrar: () -> Unit) {
+    val todas = remember { ExamBankData.all125Questions }
+    var busqueda by rememberSaveable { mutableStateOf("") }
+    var tema by rememberSaveable { mutableStateOf<String?>(null) }
+    var verTodas by rememberSaveable { mutableStateOf(false) }
+    val abiertas = remember { mutableStateMapOf<Int, Boolean>() }
+    var fuente by remember { mutableStateOf<FuenteAbierta?>(null) }
+    val nb = normalizarTexto(busqueda.trim())
+    val lista = remember(nb, tema) {
+        todas.withIndex().filter { (_, q) ->
+            (tema == null || temaDe(q) == tema) &&
+                (nb.isEmpty() || normalizarTexto(q.questionText + " " + q.options.joinToString(" ") + " " + q.explanation + " " + q.normativeReference).contains(nb))
+        }
+    }
+
+    PantallaCompleta(onAtras = onCerrar, etiqueta = "modo_estudio") {
+        Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
+            Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 1.dp) {
+                Column(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = onCerrar, modifier = Modifier.testTag("estudio_x")) {
+                            Icon(Icons.Default.Close, contentDescription = "Cerrar el modo estudio", modifier = Modifier.size(26.dp))
+                        }
+                        Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("Modo estudio", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text("${todas.size} preguntas con su respuesta", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        Spacer(modifier = Modifier.width(48.dp))
+                    }
+                    OutlinedTextField(
+                        value = busqueda,
+                        onValueChange = { busqueda = it },
+                        placeholder = { Text("Buscar: DUI, escrutinio, vigilante…") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        trailingIcon = {
+                            if (busqueda.isNotEmpty()) IconButton(onClick = { busqueda = "" }) { Icon(Icons.Default.Clear, contentDescription = "Borrar búsqueda") }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(24.dp),
+                        modifier = Modifier.fillMaxWidth().testTag("estudio_buscar")
+                    )
+                    Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ChipTema("Todas", todas.size, tema == null) { tema = null }
+                        TEMAS_ESTUDIO.forEach { (nombre, _) ->
+                            ChipTema(nombre, todas.count { temaDe(it) == nombre }, tema == nombre) { tema = nombre }
+                        }
+                    }
+                }
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    if (lista.size == 1) "1 pregunta" else "${lista.size} preguntas",
+                    fontSize = 13.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f)
+                )
+                Text("Ver todas las respuestas", fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.width(8.dp))
+                Switch(checked = verTodas, onCheckedChange = { verTodas = it }, modifier = Modifier.testTag("estudio_ver_todas"))
+            }
+            LazyColumn(
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxSize().testTag("estudio_lista")
+            ) {
+                if (lista.isEmpty()) {
+                    item {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("No hay preguntas con esa palabra", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text("Pruebe con otra palabra o elija «Todas».", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+                items(lista, key = { it.index }) { (i, q) ->
+                    TarjetaPreguntaConRespuesta(
+                        numero = "Pregunta ${i + 1}",
+                        q = q,
+                        mostrarRespuesta = verTodas || abiertas[i] == true,
+                        respuestaPersona = null,
+                        onAlternar = { abiertas[i] = !(abiertas[i] ?: false) },
+                        onFuente = { fuente = FuenteAbierta(documentoDe(q), ((q.sourcePage ?: 1) - 1).coerceAtLeast(0)) }
+                    )
+                }
+            }
+        }
+    }
+    fuente?.let { f -> VisorFuente(f, viewModel) { fuente = null } }
+}
+
+@Composable
+private fun ChipTema(nombre: String, cantidad: Int, activo: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = activo,
+        onClick = onClick,
+        label = { Text("$nombre  $cantidad", fontWeight = if (activo) FontWeight.Bold else FontWeight.Medium) },
+        modifier = Modifier.heightIn(min = 40.dp)
+    )
+}
+
+@Composable
+private fun TarjetaPreguntaConRespuesta(
+    numero: String,
+    q: ExamQuestion,
+    mostrarRespuesta: Boolean,
+    respuestaPersona: Int?,
+    onAlternar: (() -> Unit)?,
+    onFuente: () -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    numero,
+                    fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 9.dp, vertical = 4.dp)
+                )
+                Text(q.category, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = colorAcento())
+            }
+            Text(q.questionText, fontSize = 16.5.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            q.options.forEachIndexed { j, texto ->
+                val correcta = mostrarRespuesta && j == q.correctOptionIndex
+                val suya = respuestaPersona == j && j != q.correctOptionIndex
+                val apagada = mostrarRespuesta && !correcta && !suya
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (correcta) fondoOk() else if (suya) fondoMal() else Color.Transparent)
+                        .border(
+                            if (correcta || suya) 1.5.dp else 1.dp,
+                            if (correcta) bordeOk() else if (suya) colorMal() else MaterialTheme.colorScheme.outlineVariant,
+                            RoundedCornerShape(12.dp)
+                        )
+                        .padding(horizontal = 10.dp, vertical = 9.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.size(24.dp).clip(CircleShape)
+                            .background(if (correcta) bordeOk() else Color.Transparent)
+                            .border(if (correcta) 0.dp else 1.5.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "ABCD".getOrElse(j) { 'E' + j - 4 }.toString(),
+                            fontSize = 12.5.sp, fontWeight = FontWeight.Black,
+                            color = if (correcta) Color.White else if (apagada) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Text(
+                        texto + if (suya) "  (su respuesta)" else "",
+                        fontSize = 14.sp, lineHeight = 20.sp,
+                        fontWeight = if (correcta) FontWeight.Bold else FontWeight.Normal,
+                        color = if (correcta) colorOk() else if (suya) colorMal() else if (apagada) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+            if (mostrarRespuesta) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.background).padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(Icons.Default.Lightbulb, contentDescription = null, tint = colorAcento(), modifier = Modifier.size(20.dp))
+                    Text(q.explanation, fontSize = 13.5.sp, lineHeight = 19.sp, color = MaterialTheme.colorScheme.onSurface)
+                }
+                AssistChip(
+                    onClick = onFuente,
+                    label = { Text("Ver fuente: ${q.normativeReference} · pág. ${q.sourcePage ?: 1}", fontSize = 13.sp, fontWeight = FontWeight.Bold) },
+                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                    colors = AssistChipDefaults.assistChipColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                        labelColor = colorAcento(),
+                        leadingIconContentColor = colorAcento()
+                    ),
+                    border = null,
+                    modifier = Modifier.heightIn(min = 40.dp)
+                )
+            }
+            onAlternar?.let { alternar ->
+                OutlinedButton(
+                    onClick = alternar,
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.5.dp, colorAcento()),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = if (mostrarRespuesta) Color.Transparent else MaterialTheme.colorScheme.surfaceVariant,
+                        contentColor = colorAcento()
+                    ),
+                    modifier = Modifier.fillMaxWidth().height(44.dp)
+                ) {
+                    Text(if (mostrarRespuesta) "Ocultar respuesta" else "Ver respuesta", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------
+// CASOS Y SOLUCIONES (ventana emergente, 30 situaciones del banco de conocimiento)
+// ------------------------------------------------------------------------------------
+
+private data class EstiloGrupo(val nombre: String, val color: Color, val icono: ImageVector)
+
+private fun grupoDe(s: ElectoralSituation): EstiloGrupo = when {
+    s.id.startsWith("INST") -> EstiloGrupo("Instalación", Color(0xFF00707A), Icons.Default.Home)
+    s.id.startsWith("DUI") -> EstiloGrupo("DUI", Color(0xFF0D47A1), Icons.Default.Badge)
+    s.id.startsWith("VOT") -> EstiloGrupo("Votación", Color(0xFF6A1B9A), Icons.Default.HowToVote)
+    s.id.startsWith("SEG") || s.id.startsWith("ARM") -> EstiloGrupo("Seguridad", Color(0xFF991B1B), Icons.Default.Shield)
+    s.id.startsWith("VIG") -> EstiloGrupo("Vigilantes", Color(0xFF8A4B00), Icons.Default.Visibility)
+    else -> EstiloGrupo("Escrutinio", Color(0xFF2E6B30), Icons.Default.Checklist)
+}
+
+private val NOMBRES_GRUPO = listOf("Instalación", "DUI", "Votación", "Seguridad", "Vigilantes", "Escrutinio")
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun CasosYSolucionesVentana(viewModel: ElectoralViewModel, onCerrar: () -> Unit) {
+    val context = LocalContext.current
+    val prefs = remember { context.getSharedPreferences(PREFS_TEST, Context.MODE_PRIVATE) }
+    val casos = remember { CASOS_FRECUENTES_IDS.mapNotNull { ElectoralKnowledgeBase.findById(it) } }
+    var vistos by remember { mutableStateOf(prefs.getStringSet("casos_repasados", emptySet())?.toSet() ?: emptySet()) }
+    var abierto by rememberSaveable { mutableIntStateOf(-1) }
+    var grupo by rememberSaveable { mutableStateOf<String?>(null) }
+    var busqueda by rememberSaveable { mutableStateOf("") }
+    var fuente by remember { mutableStateOf<FuenteAbierta?>(null) }
+
+    fun abrir(i: Int) {
+        abierto = i
+        vistos = vistos + casos[i].id
+        prefs.edit().putStringSet("casos_repasados", vistos).apply()
+    }
+
+    ModalBottomSheet(
+        onDismissRequest = onCerrar,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.testTag("casos_ventana")
+    ) {
+        if (abierto < 0) {
+            val nb = normalizarTexto(busqueda.trim())
+            val lista = casos.withIndex().filter { (_, c) ->
+                (grupo == null || grupoDe(c).nombre == grupo) &&
+                    (nb.isEmpty() || normalizarTexto(c.id + " " + c.titulo + " " + c.descripcionSituacion + " " + c.respuesta.procedimiento.joinToString(" ")).contains(nb))
+            }
+            val repasados = casos.count { it.id in vistos }
+            Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.92f)) {
+                Column(modifier = Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(
+                            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
+                        ) { Icon(Icons.Default.Lightbulb, contentDescription = null, tint = colorAcento(), modifier = Modifier.size(26.dp)) }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text("Casos y soluciones", fontSize = 21.sp, fontWeight = FontWeight.Black)
+                            Text(
+                                "Las ${casos.size} situaciones más comunes en la mesa, para repasar.",
+                                fontSize = 13.5.sp, lineHeight = 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        IconButton(onClick = onCerrar, modifier = Modifier.testTag("casos_x")) { Icon(Icons.Default.Close, contentDescription = "Cerrar") }
+                    }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Repasados", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("$repasados de ${casos.size}", fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("casos_repasados"))
+                        }
+                        LinearProgressIndicator(
+                            progress = { if (casos.isEmpty()) 0f else repasados.toFloat() / casos.size },
+                            modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                            trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                            strokeCap = StrokeCap.Round,
+                            drawStopIndicator = {}
+                        )
+                    }
+                    OutlinedTextField(
+                        value = busqueda,
+                        onValueChange = { busqueda = it },
+                        placeholder = { Text("Buscar: DUI, tinta, arma, acta…") },
+                        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                        singleLine = true,
+                        shape = RoundedCornerShape(23.dp),
+                        modifier = Modifier.fillMaxWidth().testTag("casos_buscar")
+                    )
+                    Row(modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ChipTema("Todos", casos.size, grupo == null) { grupo = null }
+                        NOMBRES_GRUPO.forEach { g -> ChipTema(g, casos.count { grupoDe(it).nombre == g }, grupo == g) { grupo = g } }
+                    }
+                }
+                HorizontalDivider(modifier = Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                LazyColumn(
+                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 24.dp),
+                    modifier = Modifier.fillMaxSize().testTag("casos_lista")
+                ) {
+                    if (lista.isEmpty()) {
+                        item { Text("No hay casos con esa palabra.", modifier = Modifier.fillMaxWidth().padding(32.dp), textAlign = TextAlign.Center) }
+                    }
+                    items(lista, key = { it.value.id }) { (i, c) ->
+                        val estilo = grupoDe(c)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 72.dp)
+                                .clip(RoundedCornerShape(16.dp))
+                                .clickable { abrir(i) }
+                                .padding(10.dp)
+                                .testTag("caso_${c.id}"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(estilo.color),
+                                contentAlignment = Alignment.Center
+                            ) { Icon(estilo.icono, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp)) }
+                            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                Text("${c.id} · ${estilo.nombre}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = colorAcento())
+                                Text(c.titulo, fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold)
+                            }
+                            if (c.id in vistos) {
+                                Box(Modifier.size(26.dp).clip(CircleShape).background(fondoOk()), contentAlignment = Alignment.Center) {
+                                    Icon(Icons.Default.Check, contentDescription = "Repasado", tint = colorOk(), modifier = Modifier.size(16.dp))
+                                }
+                            } else {
+                                Icon(Icons.Default.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            val c = casos[abierto]
+            val estilo = grupoDe(c)
+            val r = c.respuesta
+            val oscuro = esTemaOscuro()
+            Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.92f).testTag("caso_detalle")) {
+                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { abierto = -1 }, modifier = Modifier.testTag("caso_volver")) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
+                        Spacer(Modifier.width(4.dp))
+                        Text("Casos", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = colorAcento())
+                    }
+                    Text(
+                        "Caso ${abierto + 1} de ${casos.size}",
+                        fontSize = 13.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center, modifier = Modifier.weight(1f)
+                    )
+                    IconButton(onClick = onCerrar) { Icon(Icons.Default.Close, contentDescription = "Cerrar") }
+                }
+                Column(
+                    modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(estilo.color), contentAlignment = Alignment.Center) {
+                            Icon(estilo.icono, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+                        }
+                        Text("${c.id} · ${estilo.nombre}", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colorAcento())
+                    }
+                    Text(c.titulo, fontSize = 21.sp, lineHeight = 27.sp, fontWeight = FontWeight.Black)
+                    if (c.descripcionSituacion.isNotBlank()) {
+                        Text(c.descripcionSituacion, fontSize = 14.5.sp, lineHeight = 21.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    SeccionCaso(
+                        titulo = "Qué hacer", icono = Icons.Default.Check,
+                        fondo = if (oscuro) Color(0xFF0F2E26) else Color(0xFFEAF7EF),
+                        colorTitulo = if (oscuro) Color(0xFF9EF0C4) else Color(0xFF14532D),
+                        textos = r.procedimiento, numerada = true,
+                        colorNumero = if (oscuro) Color(0xFF2E7D5B) else Color(0xFF1B7A43)
+                    )
+                    if (r.noHacer.isNotEmpty()) {
+                        SeccionCaso(
+                            titulo = "Qué no hacer", icono = Icons.Default.Close,
+                            fondo = if (oscuro) Color(0xFF33141C) else Color(0xFFFDEEF0),
+                            colorTitulo = if (oscuro) Color(0xFFFFB3C0) else Color(0xFF8A1C30),
+                            textos = r.noHacer.map { it.removePrefix("NO ").replaceFirstChar { ch -> ch.uppercase() } }, numerada = false,
+                            colorNumero = if (oscuro) Color(0xFFFFB3C0) else Color(0xFF8A1C30)
+                        )
+                    }
+                    r.advertencia?.let { aviso ->
+                        val fondo = if (oscuro) Color(0xFF3A2A06) else Color(0xFFFFF4DB)
+                        val texto = if (oscuro) Color(0xFFFFE1A6) else Color(0xFF5C3600)
+                        Row(
+                            modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(fondo)
+                                .border(1.5.dp, if (oscuro) Color(0xFFB7791F) else Color(0xFFE0A526), RoundedCornerShape(14.dp)).padding(12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Icon(Icons.Default.WarningAmber, contentDescription = null, tint = texto, modifier = Modifier.size(20.dp))
+                            Text("Atención: $aviso", fontSize = 14.sp, lineHeight = 20.sp, color = texto)
+                        }
+                    }
+                    if (r.fuentesDocumentales.isNotEmpty()) {
+                        Text("Base legal", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            r.fuentesDocumentales.forEach { f ->
+                                val doc = ElectoralLibraryData.documents.firstOrNull { it.id == f.pdfDocId }
+                                AssistChip(
+                                    onClick = { doc?.let { fuente = FuenteAbierta(it, ((f.pagina ?: 1) - 1).coerceAtLeast(0)) } },
+                                    enabled = doc != null,
+                                    label = {
+                                        Text(
+                                            "${f.documento.replace(" de El Salvador", "").replace(" de la República", "")}${f.seccion?.let { s -> ", $s" } ?: ""}",
+                                            fontSize = 13.sp, fontWeight = FontWeight.Bold
+                                        )
+                                    },
+                                    leadingIcon = { Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = null, modifier = Modifier.size(16.dp)) },
+                                    colors = AssistChipDefaults.assistChipColors(
+                                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                                        labelColor = colorAcento(),
+                                        leadingIconContentColor = colorAcento()
+                                    ),
+                                    border = null,
+                                    modifier = Modifier.heightIn(min = 40.dp)
                                 )
                             }
                         }
-
-                        Text(
-                            text = question.questionText,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        if (!isCorrect && userOption != null) {
-                            Text(
-                                text = "Su respuesta: ${question.options.getOrElse(userOption) { "" }}",
-                                fontSize = 11.5.sp,
-                                color = Color(0xFFC62828)
-                            )
-                        }
-
-                        Text(
-                            text = "Respuesta correcta: ${question.options.getOrElse(question.correctOptionIndex) { "" }}",
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = Color(0xFF2E7D32)
-                        )
-
-                        Text(
-                            text = "Explicación: ${question.explanation}",
-                            fontSize = 11.5.sp,
-                            lineHeight = 15.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
-                            shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(8.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = "Fundamento: ${question.sourceArticle ?: question.normativeReference}",
-                                        fontSize = 11.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color(0xFF0D47A1)
-                                    )
-                                    Text(
-                                        text = "Documento: ${question.sourceDocument}${if (question.sourcePage != null) " (Pág. ${question.sourcePage})" else ""}",
-                                        fontSize = 10.5.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-
-                                Spacer(modifier = Modifier.width(6.dp))
-
-                                OutlinedButton(
-                                    onClick = { onOpenSource(question) },
-                                    shape = RoundedCornerShape(8.dp),
-                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                                ) {
-                                    Icon(Icons.Default.MenuBook, contentDescription = null, modifier = Modifier.size(14.dp))
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Text("VER FUENTE", fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                        }
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            onCerrar()
+                            viewModel.onQueryInputChange(c.titulo)
+                            viewModel.submitQuery(c.titulo)
+                        },
+                        border = BorderStroke(1.5.dp, colorAcento()),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = colorAcento()),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp)
+                    ) {
+                        Icon(Icons.Default.QuestionAnswer, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text("Consultar en el asistente", fontSize = 14.5.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp).navigationBarsPadding(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { if (abierto > 0) abrir(abierto - 1) },
+                        enabled = abierto > 0,
+                        modifier = Modifier.weight(1f).height(50.dp).testTag("caso_anterior")
+                    ) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Anterior", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Button(
+                        onClick = { if (abierto < casos.lastIndex) abrir(abierto + 1) },
+                        enabled = abierto < casos.lastIndex,
+                        modifier = Modifier.weight(1f).height(50.dp).testTag("caso_siguiente")
+                    ) {
+                        Text("Siguiente", fontSize = 15.sp, fontWeight = FontWeight.Black)
+                        Spacer(Modifier.width(6.dp))
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
                     }
                 }
             }
         }
+    }
+    fuente?.let { f -> VisorFuente(f, viewModel) { fuente = null } }
+}
 
-        Spacer(modifier = Modifier.height(24.dp))
+@Composable
+private fun SeccionCaso(titulo: String, icono: ImageVector, fondo: Color, colorTitulo: Color, textos: List<String>, numerada: Boolean, colorNumero: Color) {
+    Column(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(fondo).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(icono, contentDescription = null, tint = colorTitulo, modifier = Modifier.size(20.dp))
+            Text(titulo, fontSize = 15.sp, fontWeight = FontWeight.Black, color = colorTitulo)
+        }
+        textos.forEachIndexed { i, t ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (numerada) {
+                    Box(Modifier.size(24.dp).clip(CircleShape).background(colorNumero), contentAlignment = Alignment.Center) {
+                        Text("${i + 1}", fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = Color.White)
+                    }
+                } else {
+                    Box(Modifier.padding(top = 6.dp, start = 8.dp, end = 8.dp).size(8.dp).clip(CircleShape).background(colorNumero))
+                }
+                Text(t, fontSize = 14.5.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
+            }
+        }
     }
 }

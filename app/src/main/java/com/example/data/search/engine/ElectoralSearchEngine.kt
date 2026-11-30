@@ -41,24 +41,20 @@ object ElectoralSearchEngine {
         if (OFF_TOPIC_KEYWORDS.any { ElectoralNormalizer.containsWholeWord(cleanRaw, it) } &&
             !isElectoralQuery(cleanRaw, ignorePartido = isSportsQuery)
         ) {
-            val offTopicMsg = """
-                ℹ️ **Ámbito de Consulta:**
-                Asistente Electoral SV está diseñado exclusivamente para consultas electorales, procedimientos de votación, normativa electoral, funciones de organismos electorales (JRV, JED, JEM, TSE, Fiscalía Electoral, PNC) y temas jurídicos electorales de la República de El Salvador.
-                
-                Por favor formule una pregunta relacionada con el proceso electoral.
-            """.trimIndent()
-            return ElectoralSearchResult(
-                matchLevel = MatchConfidenceLevel.LOW,
-                topSituation = null,
-                score = 0.0,
-                formattedResponse = offTopicMsg,
-                isOffTopic = true,
-                offTopicMessage = offTopicMsg
-            )
+            return resultadoFueraDeTema()
         }
 
         // 1. Normalization
         val normalizedQuery = ElectoralNormalizer.normalize(trimmed)
+
+        // 1b. Filtro de tema (lista blanca): la pregunta debe tener al menos UNA señal electoral:
+        //     una palabra electoral, una palabra de los grupos de sinónimos (bolo, pleito, apagón…)
+        //     o una palabra que el corrector convierte en electoral (exclutinio → escrutinio, boleta → papeleta).
+        //     Sin ninguna señal, no se busca una situación: se responde que la app es solo para temas electorales.
+        val textoCorregido = normalizedQuery.tokens.joinToString(" ")
+        if (!tieneSenalElectoral(cleanRaw, textoCorregido, ignorePartido = isSportsQuery)) {
+            return resultadoFueraDeTema()
+        }
 
         // 2. Entity, Context & Intent Extraction
         val entities = ElectoralEntityExtractor.extract(
@@ -153,6 +149,54 @@ object ElectoralSearchEngine {
             }
         }
     }
+
+    private fun resultadoFueraDeTema(): ElectoralSearchResult {
+        val offTopicMsg = """
+            ℹ️ **Ámbito de Consulta:**
+            Asistente Electoral SV está diseñado exclusivamente para consultas electorales, procedimientos de votación, normativa electoral, funciones de organismos electorales (JRV, JED, JEM, TSE, Fiscalía Electoral, PNC) y temas jurídicos electorales de la República de El Salvador.
+
+            Por favor formule una pregunta relacionada con el proceso electoral.
+        """.trimIndent()
+        return ElectoralSearchResult(
+            matchLevel = MatchConfidenceLevel.LOW,
+            topSituation = null,
+            score = 0.0,
+            formattedResponse = offTopicMsg,
+            isOffTopic = true,
+            offTopicMessage = offTopicMsg
+        )
+    }
+
+    /** Palabras electorales adicionales (plurales, conjugaciones y términos frecuentes en la mesa). */
+    private val TERMINOS_ELECTORALES_EXTRA = listOf(
+        "votos", "vote", "voto", "vota", "votan", "votaron", "votamos", "votas", "votaste", "votado", "votando", "sufragar",
+        "papeletas", "boletas", "urnas", "deposito de votos", "padrones", "vigilantes", "fiscales", "actas", "credenciales",
+        "junta", "juntas", "receptora", "tribunal", "magistrado", "magistrados", "concejo", "concejal", "concejales",
+        "alcaldia", "municipal", "departamental", "asamblea", "diputados", "diputada", "presidencial", "vicepresidente",
+        "escrutar", "impugnar", "impugnacion", "anular", "anulado", "nula", "abstencion", "abstenciones", "preferente",
+        "banderas", "candidatos", "independiente", "no partidario", "militante", "observadores", "electores", "votantes",
+        "miembro de la mesa", "miembros de la mesa", "miembros de la jrv", "jornada electoral", "dia de la eleccion",
+        "inscripcion", "residencia", "domicilio", "jefes de centro", "supervisores", "presidenta", "secretaria",
+        "primer vocal", "segundo vocal", "tercer vocal", "suplente", "suplentes", "quorum", "instalar", "instalada",
+        "voten", "volantes", "listado", "no trajo el documento", "trajo el documento", "su documento", "el documento esta",
+        "apellido de casada", "cambio de apellido", "cambio el apellido", "cambio su apellido", "apellido distinto",
+        "viuda", "viudo", "enviudo", "divorcio", "divorciada", "divorciado", "resolucion", "resoluciones", "apelar", "apelo",
+        "apelacion", "impugno", "dia libre", "nos pagan", "pagan a los miembros", "embarazadas", "ancianos", "prioridad",
+        "dedo pintado", "marcar el dedo", "el dedo", "escaner", "kit de transmision", "kit", "transmitir", "transmite",
+        "mandar los resultados", "resultados", "las cinco", "a las 5", "5 de la tarde", "gente formada", "cola sigue",
+        "reforma constitucional", "segunda vuelta", "sellado", "bebe en brazos", "encuestadores", "turnar", "para contar",
+        "se entrega todo", "justifico", "justificar", "pido una revision", "pedir revision", "recurso de revision"
+    )
+
+    /** true si la pregunta tiene al menos una señal de que es una consulta electoral. */
+    private fun tieneSenalElectoral(cleanRaw: String, cleanNormalized: String, ignorePartido: Boolean): Boolean =
+        isElectoralQuery(cleanRaw, ignorePartido) ||
+            isElectoralQuery(cleanNormalized, ignorePartido) ||
+            TERMINOS_ELECTORALES_EXTRA.any {
+                ElectoralNormalizer.containsWholeWord(cleanRaw, it) || ElectoralNormalizer.containsWholeWord(cleanNormalized, it)
+            } ||
+            com.example.data.search.synonyms.ElectoralConceptRegistry.mencionaAlgunConcepto(cleanNormalized) ||
+            com.example.data.search.synonyms.ElectoralConceptRegistry.mencionaAlgunConcepto(cleanRaw)
 
     private fun isElectoralQuery(cleanText: String, ignorePartido: Boolean = false): Boolean {
         val electoralTerms = listOf(

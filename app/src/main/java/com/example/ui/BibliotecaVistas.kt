@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.ViewCarousel
 import androidx.compose.material.icons.filled.ViewList
 import androidx.compose.material3.*
@@ -496,48 +495,6 @@ private fun OpcionVista(
             icono()
             Text(titulo, fontSize = 14.5.sp, fontWeight = if (seleccionada) FontWeight.Bold else FontWeight.SemiBold, color = texto)
             Text(descripcion, fontSize = 12.sp, lineHeight = 16.sp, color = texto.copy(alpha = 0.85f))
-        }
-    }
-}
-
-/** Pestaña Videoteca: por ahora solo «Próximamente». */
-@Composable
-fun VideotecaScreen(modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 16.dp)
-            .padding(top = 18.dp)
-            .testTag("videoteca_screen")
-    ) {
-        Text("Videoteca", fontSize = 24.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurface)
-        Text("Videos de capacitación electoral.", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Column(
-            modifier = Modifier.fillMaxWidth().weight(1f).padding(bottom = 96.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(104.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Default.VideoLibrary, contentDescription = null, tint = colorAcento(), modifier = Modifier.size(52.dp))
-            }
-            Spacer(modifier = Modifier.height(14.dp))
-            Text("Próximamente", fontSize = 26.sp, fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurface)
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Aquí encontrarás videos de capacitación para cada cargo de la JRV.",
-                fontSize = 14.5.sp,
-                lineHeight = 21.sp,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.widthIn(max = 280.dp)
-            )
         }
     }
 }

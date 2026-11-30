@@ -62,20 +62,19 @@ class MainActivity : ComponentActivity() {
     private val mainHandler = Handler(Looper.getMainLooper())
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // «Caja negra»: si la app se cierra por un error, el informe se guarda y se muestra al abrirla otra vez.
+        RegistroDeErrores.instalar(this)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        try {
-            val database = AppDatabase.getDatabase(this)
-            val repository = ElectoralRepository(database.queryHistoryDao())
-            val factory = ElectoralViewModelFactory(repository)
-            viewModel = ViewModelProvider(this, factory)[ElectoralViewModel::class.java]
-            viewModel.initSettings(this)
-            BookInternalSearchEngine.init(this)
-            com.example.data.search.knowledge.ElectoralKnowledgeBase.init(this)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        // El ViewModel SIEMPRE se crea (antes, si algo fallaba aquí, la app se cerraba más adelante).
+        val database = AppDatabase.getDatabase(this)
+        val repository = ElectoralRepository(database.queryHistoryDao())
+        viewModel = ViewModelProvider(this, ElectoralViewModelFactory(repository))[ElectoralViewModel::class.java]
+        // Cada carga de datos se protege por separado: si una falla, las demás siguen y la app no se cierra.
+        try { viewModel.initSettings(this) } catch (e: Exception) { e.printStackTrace() }
+        try { BookInternalSearchEngine.init(this) } catch (e: Exception) { e.printStackTrace() }
+        try { com.example.data.search.knowledge.ElectoralKnowledgeBase.init(this) } catch (e: Exception) { e.printStackTrace() }
 
         // Initialize advanced chunked Text-To-Speech engine
         ttsManager = ElectoralTtsManager(
@@ -146,6 +145,25 @@ class MainActivity : ComponentActivity() {
                         } else if (state is ElectoralUiState.Error && isVoiceTurn) {
                             viewModel.onVoiceError("No fue posible obtener una respuesta. Intenta nuevamente.")
                         }
+                    }
+
+                    // Si la app se cerró por un error la vez anterior, se muestra el informe para copiarlo y enviarlo.
+                    var informeError by remember { mutableStateOf(RegistroDeErrores.leer(context)) }
+                    informeError?.let { informe ->
+                        com.example.ui.DialogoInformeError(
+                            informe = informe,
+                            onCopiar = {
+                                val portapapeles = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                                portapapeles.setPrimaryClip(android.content.ClipData.newPlainText("Informe de error", informe))
+                                Toast.makeText(context, "Informe copiado", Toast.LENGTH_SHORT).show()
+                                RegistroDeErrores.borrar(context)
+                                informeError = null
+                            },
+                            onCerrar = {
+                                RegistroDeErrores.borrar(context)
+                                informeError = null
+                            }
+                        )
                     }
 
                     when {
@@ -260,41 +278,72 @@ class MainActivity : ComponentActivity() {
     // escribe en el campo de la consulta (resultados parciales). Si el motor falla al final pero ya había texto, se usa ese texto.
     private var textoParcial = ""
     private var huboVoz = false
+    private var espanolInstalado = false   // ¿el teléfono tiene algún español para reconocer SIN internet?
+    private var huboErrorDeRed = false     // ¿algún intento falló por falta de internet o de idioma descargado?
     private var pedirRepetir = false
 
     private fun startVoiceListeningFlow(speechIntentLauncher: ActivityResultLauncher<Intent>) {
         voiceIntentLauncher = speechIntentLauncher
         voiceRunId++
         val run = voiceRunId
+        espanolInstalado = false
+        huboErrorDeRed = false
         viewModel.startVoiceListening()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
-            probeInstalledSpanish(run)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // Se pregunta qué español hay instalado SIN conexión: primero al reconocedor del teléfono y luego al de Google.
+            consultarEspanolInstalado(run, null) { enTelefono ->
+                val google = googleRecognitionService()
+                if (google != null) {
+                    consultarEspanolInstalado(run, google) { enGoogle -> beginVoiceAttempts(run, enTelefono, enGoogle) }
+                } else {
+                    beginVoiceAttempts(run, enTelefono, emptyList())
+                }
+            }
         } else {
-            beginVoiceAttempts(run, emptyList())
+            beginVoiceAttempts(run, emptyList(), emptyList())
         }
     }
 
-    /** Pregunta al teléfono qué idiomas tiene instalados para reconocer voz SIN conexión (Android 13+). */
+    /**
+     * Pregunta a un reconocedor (el del teléfono si [servicio] es null, o el de Google) qué idiomas español tiene
+     * instalados para funcionar SIN internet (Android 13+). Si no contesta en 1,5 s, se sigue sin esperar más.
+     */
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun probeInstalledSpanish(run: Int) {
+    private fun consultarEspanolInstalado(run: Int, servicio: ComponentName?, listo: (List<String>) -> Unit) {
+        var respondido = false
+        val responder = { idiomas: List<String> ->
+            if (!respondido) {
+                respondido = true
+                if (run == voiceRunId) listo(idiomas)
+            }
+        }
         try {
-            val probe = SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+            if (servicio == null && !SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) {
+                responder(emptyList())
+                return
+            }
+            val sonda = if (servicio == null) SpeechRecognizer.createOnDeviceSpeechRecognizer(this)
+                        else SpeechRecognizer.createSpeechRecognizer(this, servicio)
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            probe.checkRecognitionSupport(intent, mainExecutor, object : RecognitionSupportCallback {
+            sonda.checkRecognitionSupport(intent, mainExecutor, object : RecognitionSupportCallback {
                 override fun onSupportResult(recognitionSupport: RecognitionSupport) {
-                    val spanish = recognitionSupport.installedOnDeviceLanguages.filter { it.startsWith("es", ignoreCase = true) }
-                    probe.destroy()
-                    if (run == voiceRunId) beginVoiceAttempts(run, spanish)
+                    val espanol = recognitionSupport.installedOnDeviceLanguages.filter { it.startsWith("es", ignoreCase = true) }
+                    runCatching { sonda.destroy() }
+                    responder(espanol)
                 }
 
                 override fun onError(error: Int) {
-                    probe.destroy()
-                    if (run == voiceRunId) beginVoiceAttempts(run, emptyList())
+                    runCatching { sonda.destroy() }
+                    responder(emptyList())
                 }
             })
+            mainHandler.postDelayed({
+                if (!respondido) runCatching { sonda.destroy() }
+                responder(emptyList())
+            }, 1500)
         } catch (e: Exception) {
-            beginVoiceAttempts(run, emptyList())
+            responder(emptyList())
         }
     }
 
@@ -308,16 +357,21 @@ class MainActivity : ComponentActivity() {
         null
     }
 
-    private fun beginVoiceAttempts(run: Int, installedSpanish: List<String>) {
+    private fun beginVoiceAttempts(run: Int, enTelefono: List<String>, enGoogle: List<String>) {
         if (run != voiceRunId) return
+        espanolInstalado = enTelefono.isNotEmpty() || enGoogle.isNotEmpty()
         val preferencia = listOf("es-US", "es-419", "es-MX", "es-SV", "es-ES", "es")
+        val ordenar = { l: List<String> ->
+            l.sortedBy { tag -> preferencia.indexOfFirst { it.equals(tag, ignoreCase = true) }.let { if (it < 0) 99 else it } }
+        }
         val attempts = ArrayList<VoiceAttempt>()
         googleRecognitionService()?.let { servicio ->
-            listOf("es-US", "es-419", "").forEach { attempts.add(VoiceAttempt(MotorVoz.GOOGLE, it, servicio)) }
+            // Primero el español que Google tenga DESCARGADO (funciona sin internet); luego las variantes más comunes.
+            (ordenar(enGoogle) + listOf("es-US", "es-MX", "es-ES", "es-419", ""))
+                .distinctBy { it.lowercase() }
+                .forEach { attempts.add(VoiceAttempt(MotorVoz.GOOGLE, it, servicio)) }
         }
-        installedSpanish
-            .sortedBy { tag -> preferencia.indexOfFirst { it.equals(tag, ignoreCase = true) }.let { if (it < 0) 99 else it } }
-            .forEach { attempts.add(VoiceAttempt(MotorVoz.EN_TELEFONO, it)) }
+        ordenar(enTelefono).forEach { attempts.add(VoiceAttempt(MotorVoz.EN_TELEFONO, it)) }
         listOf("es-SV", "es-419", "es-US", "").forEach { attempts.add(VoiceAttempt(MotorVoz.SISTEMA, it)) }
         voiceAttempts = attempts
         voiceAttemptIndex = -1
@@ -406,6 +460,7 @@ class MainActivity : ComponentActivity() {
                         viewModel.onVoiceError("No escuché nada. Toca el micrófono y habla cerca del teléfono.")
                     // Hubo voz pero este motor no la reconoció, o el motor no está disponible: se prueba el siguiente.
                     else -> {
+                        if (error in ERRORES_SIN_INTERNET) huboErrorDeRed = true
                         if (huboVoz) pedirRepetir = true
                         nextVoiceAttempt(run, error)
                     }
@@ -443,6 +498,14 @@ class MainActivity : ComponentActivity() {
 
     /** Último recurso: el cuadro de dictado del propio teléfono. Si tampoco existe, se avisa con el código del error. */
     private fun finishVoiceWithSystemDialog(lastError: Int) {
+        if (huboErrorDeRed && !espanolInstalado) {
+            // Sin internet y sin español descargado ningún reconocedor puede funcionar: se explica qué hacer.
+            viewModel.onVoiceError(
+                "Sin internet, tu teléfono necesita el español sin conexión para reconocer la voz. " +
+                    "Descárgalo una vez en Ajustes › Voz sin conexión. Mientras tanto, escribe tu pregunta: la búsqueda funciona sin internet."
+            )
+            return
+        }
         val launcher = voiceIntentLauncher
         if (launcher != null) {
             try {
@@ -483,6 +546,9 @@ private enum class MotorVoz { GOOGLE, EN_TELEFONO, SISTEMA }
 
 /** Una forma de reconocer voz: motor, idioma ("" = el del teléfono) y, para Google, el servicio exacto. */
 private data class VoiceAttempt(val motor: MotorVoz, val language: String, val servicio: ComponentName? = null)
+
+// Errores que indican falta de internet o de idioma descargado (red, servidor, idioma no disponible).
+private val ERRORES_SIN_INTERNET = setOf(1, 2, 4, 11, 12, 13)
 
 // Códigos propios (los de SpeechRecognizer van de 1 a 15).
 private const val ERROR_RECOGNIZER_UNAVAILABLE = 100

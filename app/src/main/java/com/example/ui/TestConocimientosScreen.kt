@@ -94,7 +94,6 @@ fun TestConocimientosScreen(
             question.sourceDocument.contains("Partidos", ignoreCase = true) -> "ley_de_partidos_politicos"
             question.sourceDocument.contains("Acceso", ignoreCase = true) -> "ley_acceso_informacion_publica"
             question.sourceDocument.contains("Extranjero", ignoreCase = true) || question.sourceDocument.contains("Exterior", ignoreCase = true) -> "ley_sufragio_extranjero"
-            question.sourceDocument.contains("LEIV", ignoreCase = true) || question.sourceDocument.contains("Género", ignoreCase = true) || question.sourceDocument.contains("Mujer", ignoreCase = true) -> "ley_genero_electoral"
             question.sourceDocument.contains("Observación", ignoreCase = true) -> "reglamento_observacion_electoral"
             question.sourceDocument.contains("No Partidaria", ignoreCase = true) || question.sourceDocument.contains("No-partidaria", ignoreCase = true) -> "disposiciones_candidaturas_no_partidarias"
             else -> "codigo_electoral_decreto_413"

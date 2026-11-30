@@ -891,40 +891,6 @@ object ElectoralKnowledgeBase {
                 fuentes = listOf("Código Electoral de El Salvador, Art. 113", "Código de Trabajo")
             ),
             respuestasRelacionadas = listOf("INST-001", "VIG-001")
-        ),
-
-        // ==========================================
-        // 9. INCLUSIÓN Y PROTECCIÓN DE LA MUJER
-        // ==========================================
-        ElectoralSituation(
-            id = "INC-001",
-            categoria = "inclusion",
-            subcategoria = "leiv_violencia_politica",
-            titulo = "Protección a la mujer y prevención de violencia política electoral (LEIV Art. 55)",
-            keywords = listOf("mujer", "violencia politica", "leiv", "acoso", "agresion a mujer", "candidatas", "discriminacion", "proteccion"),
-            sinonimos = listOf("violencia contra la mujer", "leiv articulo 55"),
-            actores = listOf("votante", "miembro_jrv", "pnc", "fgr"),
-            acciones = listOf("amenaza"),
-            intenciones = listOf("procedimiento_emergencia", "prohibicion_sancion", "derechos"),
-            contexto = "seguridad_electoral",
-            respuesta = StructuredElectoralResponse(
-                situacion = "Medidas de protección y denuncia ante actos de violencia política o acoso contra mujeres participantes en el proceso electoral.",
-                fundamento = listOf(
-                    "Art. 55 de la Ley Especial Integral para una Vida Libre de Violencia para las Mujeres (LEIV): Delito de Violencia Política contra las Mujeres.",
-                    "Protocolo del TSE para la Atención de Violencia Política contra las Mujeres."
-                ),
-                procedimiento = listOf(
-                    "1. Cero tolerancia: Se prohíbe todo acto de intimidación, descalificación sexista, agresión verbal o física contra votantes, integrantes de JRV o candidatas.",
-                    "2. Denuncia y auxilio: La afectada o la Presidencia de JRV solicita el auxilio de la PNC y la intervención inmediata de la Fiscalía Electoral.",
-                    "3. Asiento en actas: Se consignan los hechos y la identidad del agresor en el acta de incidencias para el respectivo proceso judicial."
-                ),
-                noHacer = listOf(
-                    "NO desestimar agresiones o tratos discriminatorios por razones de género.",
-                    "NO impedir la participación de mujeres en cargos de dirección de las mesas electorales."
-                ),
-                fuentes = listOf("LEIV Art. 55", "Código Electoral", "Protocolo TSE de Género")
-            ),
-            respuestasRelacionadas = listOf("AME-001", "VOT-004")
         )
     )
 

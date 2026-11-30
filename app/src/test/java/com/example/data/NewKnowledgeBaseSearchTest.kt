@@ -111,4 +111,33 @@ class NewKnowledgeBaseSearchTest {
         assertTrue(result.isOffTopic)
         assertNull(result.topSituation)
     }
+
+    @Test
+    fun prompt19SynonymsAndTyposMatchExpectedIds() {
+        val cases = listOf(
+            "se fue la luz a la hora del exclutinio y no se muestra" to "ESC-028",
+            "se apagó la computadora del conteo" to "ESC-028",
+            "tareas del primer vocal" to "ROL-003",
+            "un votante grabó su voto con el teléfono" to "VOT-007",
+            "se presentó con el DUI de su papá" to "VOT-029",
+            "el vigilante está gritando y no deja trabajar a la mesa" to "SEG-005",
+            "la papeleta vino vacía" to "ESC-006",
+            "hay más boletas que firmas en el padrón" to "ESC-019",
+            "el votante es sordomudo" to "VOT-012",
+            "el señor no sabe escribir, ¿cómo firma el padrón?" to "VOT-016",
+            "el votante olvidó su DUI" to "DUI-001",
+            "persona bolo" to "VOT-005",
+            "un votante muestra su voto" to "VOT-032"
+        )
+
+        for ((q, expectedId) in cases) {
+            val result = ElectoralSearchEngine.search(q)
+            assertNotNull("Debe encontrar resultado para: $q", result.topSituation)
+            assertEquals(
+                "Consulta '$q' debe coincidir con $expectedId (obtuvo ${result.topSituation?.id})",
+                expectedId,
+                result.topSituation!!.id
+            )
+        }
+    }
 }

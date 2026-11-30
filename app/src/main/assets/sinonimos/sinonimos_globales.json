@@ -1,338 +1,1349 @@
 {
- "version": "1.0",
- "descripcion": "Grupos de palabras con el mismo significado (jerga, sinónimos y variantes). Si la pregunta usa cualquiera de los términos, las situaciones que mencionan cualquier otro término del mismo grupo reciben puntos extra. Edite este archivo para agregar palabras.",
- "conceptos": [
-  {
-   "id": "ebriedad",
-   "descripcion": "Persona en estado de ebriedad",
-   "terminos": [
-    "ebrio",
-    "ebria",
-    "ebriedad",
-    "estado de ebriedad",
-    "borracho",
-    "borracha",
-    "borrachito",
-    "borrachera",
-    "bolo",
-    "bola",
-    "bolito",
-    "bolita",
-    "tomado",
-    "tomada",
-    "alcoholizado",
-    "alcoholizada",
-    "bebido",
-    "pasado de tragos",
-    "pasado de copas",
-    "aliento a licor",
-    "aliento alcoholico",
-    "bajo los efectos del alcohol",
-    "cuete",
-    "jalado",
-    "mareado de trago"
-   ]
-  },
-  {
-   "id": "drogado",
-   "descripcion": "Persona bajo efecto de drogas",
-   "terminos": [
-    "drogado",
-    "drogada",
-    "drogas",
-    "bajo efectos de drogas",
-    "bajo los efectos de drogas",
-    "marihuanero",
-    "estado de drogadiccion",
-    "intoxicado"
-   ]
-  },
-  {
-   "id": "documento",
-   "descripcion": "DUI / documento de identidad",
-   "terminos": [
-    "dui",
-    "documento unico de identidad",
-    "documento de identidad",
-    "cedula",
-    "carnet de identidad",
-    "identificacion",
-    "papel de identidad"
-   ]
-  },
-  {
-   "id": "arma",
-   "descripcion": "Arma",
-   "terminos": [
-    "arma",
-    "armas",
-    "pistola",
-    "revolver",
-    "fierro",
-    "machete",
-    "cuchillo",
-    "escopeta",
-    "arma de fuego",
-    "arma blanca",
-    "fusil"
-   ]
-  },
-  {
-   "id": "policia",
-   "descripcion": "Policía (PNC)",
-   "terminos": [
-    "pnc",
-    "policia",
-    "policia nacional civil",
-    "policia civil",
-    "autoridad policial"
-   ]
-  },
-  {
-   "id": "tinta",
-   "descripcion": "Tinta indeleble",
-   "terminos": [
-    "tinta",
-    "tinta indeleble",
-    "marca en el dedo",
-    "dedo manchado",
-    "manchar el dedo",
-    "entintar"
-   ]
-  },
-  {
-   "id": "celular",
-   "descripcion": "Celular / foto",
-   "terminos": [
-    "celular",
-    "telefono",
-    "movil",
-    "telefono movil",
-    "tomar foto",
-    "fotografiar",
-    "fotografia a la papeleta",
-    "selfie",
-    "foto del voto",
-    "foto de la papeleta"
-   ]
-  },
-  {
-   "id": "propaganda",
-   "descripcion": "Propaganda",
-   "terminos": [
-    "propaganda",
-    "campana electoral",
-    "proselitismo",
-    "publicidad politica",
-    "afiche",
-    "rotulo de partido",
-    "banderas del partido",
-    "regalar camisetas",
-    "camisetas del partido",
-    "parlante con musica del partido"
-   ]
-  },
-  {
-   "id": "compra_voto",
-   "descripcion": "Compra de votos",
-   "terminos": [
-    "compra de votos",
-    "comprar votos",
-    "comprar el voto",
-    "pago por voto",
-    "dar dinero por el voto",
-    "soborno electoral",
-    "regalo a cambio del voto",
-    "vender el voto",
-    "vender mi voto"
-   ]
-  },
-  {
-   "id": "discapacidad",
-   "descripcion": "Persona con discapacidad",
-   "terminos": [
-    "discapacidad",
-    "discapacitado",
-    "discapacitada",
-    "persona con discapacidad",
-    "silla de ruedas",
-    "ciego",
-    "invidente",
-    "no vidente",
-    "sordo",
-    "muletas",
-    "movilidad reducida",
-    "persona minusvalida"
-   ]
-  },
-  {
-   "id": "adulto_mayor",
-   "descripcion": "Adulto mayor",
-   "terminos": [
-    "adulto mayor",
-    "anciano",
-    "anciana",
-    "persona de la tercera edad",
-    "tercera edad",
-    "abuelito",
-    "abuelita",
-    "persona mayor",
-    "viejito",
-    "viejita"
-   ]
-  },
-  {
-   "id": "embarazada",
-   "descripcion": "Mujer embarazada",
-   "terminos": [
-    "embarazada",
-    "embarazo",
-    "mujer en estado",
-    "en estado de gestacion",
-    "en espera de bebe"
-   ]
-  },
-  {
-   "id": "trans",
-   "descripcion": "Persona trans",
-   "terminos": [
-    "trans",
-    "transexual",
-    "transgenero",
-    "persona trans",
-    "mujer trans",
-    "hombre trans",
-    "identidad de genero",
-    "expresion de genero",
-    "no binario"
-   ]
-  },
-  {
-   "id": "no_aparece",
-   "descripcion": "No aparece en padrón",
-   "terminos": [
-    "no aparece",
-    "no sale",
-    "no esta en la lista",
-    "no figura",
-    "no lo encuentran",
-    "no lo encuentro",
-    "no esta en el padron",
-    "no sale en el padron",
-    "no aparece en el padron"
-   ]
-  },
-  {
-   "id": "negar_voto",
-   "descripcion": "Negar el voto",
-   "terminos": [
-    "negar el voto",
-    "no dejar votar",
-    "impedir votar",
-    "no permitir votar",
-    "rechazar el voto",
-    "no lo dejan votar",
-    "prohibir votar",
-    "impedir el voto"
-   ]
-  },
-  {
-   "id": "amenaza",
-   "descripcion": "Amenaza / violencia",
-   "terminos": [
-    "amenaza",
-    "amenazar",
-    "amenazando",
-    "intimidar",
-    "intimidacion",
-    "coaccionar",
-    "coaccion",
-    "presionar",
-    "presion",
-    "agredir",
-    "agresion",
-    "pelea",
-    "pelear",
-    "golpear",
-    "violencia",
-    "escandalo",
-    "desorden",
-    "alboroto",
-    "riña"
-   ]
-  },
-  {
-   "id": "menor",
-   "descripcion": "Menor de edad",
-   "terminos": [
-    "menor de edad",
-    "menor",
-    "adolescente",
-    "cipote",
-    "cipota",
-    "nino",
-    "nina",
-    "joven sin dui",
-    "bicho",
-    "bicha",
-    "chiquito",
-    "chiquita"
-   ]
-  },
-  {
-   "id": "extranjero",
-   "descripcion": "Extranjero",
-   "terminos": [
-    "extranjero",
-    "extranjera",
-    "salvadoreno en el exterior",
-    "voto en el exterior",
-    "voto en el extranjero",
-    "diaspora",
-    "migrante",
-    "residente en el exterior"
-   ]
-  },
-  {
-   "id": "mostrar_voto",
-   "descripcion": "Votante que muestra o revela su voto",
-   "terminos": [
-    "muestra su voto",
-    "mostro su voto",
-    "mostrar su voto",
-    "ensena su voto",
-    "enseno su voto",
-    "enseno el voto",
-    "ensena el voto",
-    "ensena su papeleta",
-    "enseno su papeleta",
-    "ensena la papeleta",
-    "enseno la papeleta",
-    "muestra la papeleta",
-    "mostro la papeleta",
-    "muestra su papeleta",
-    "mostro su papeleta",
-    "mostro por quien voto",
-    "dijo por quien voto",
-    "exhibe su voto",
-    "revela su voto",
-    "revelo su voto",
-    "voto a la vista",
-    "papeleta marcada a todos"
-   ]
-  },
-  {
-   "id": "esquina_desprendible",
-   "descripcion": "Esquina desprendible de la papeleta",
-   "terminos": [
-    "esquina desprendible",
-    "esquina pegada",
-    "esquina perforada",
-    "esquina sin desprender",
-    "no desprendieron la esquina",
-    "no le quitaron la esquina",
-    "talon de la papeleta"
-   ]
-  }
- ]
+  "version": "1.2",
+  "descripcion": "Grupos de palabras con el mismo significado (jerga, sinónimos y variantes). Si la pregunta usa cualquiera de los términos, las situaciones que mencionan cualquier otro término del mismo grupo reciben puntos extra. Edite este archivo para agregar palabras.",
+  "conceptos": [
+    {
+      "id": "ebriedad",
+      "descripcion": "Persona en estado de ebriedad",
+      "terminos": [
+        "ebrio",
+        "ebria",
+        "ebriedad",
+        "estado de ebriedad",
+        "borracho",
+        "borracha",
+        "borrachito",
+        "borrachera",
+        "bolo",
+        "bola",
+        "bolito",
+        "bolita",
+        "tomado",
+        "tomada",
+        "alcoholizado",
+        "alcoholizada",
+        "bebido",
+        "pasado de tragos",
+        "pasado de copas",
+        "aliento a licor",
+        "aliento alcoholico",
+        "bajo los efectos del alcohol",
+        "cuete",
+        "jalado",
+        "mareado de trago"
+      ]
+    },
+    {
+      "id": "drogado",
+      "descripcion": "Persona bajo efecto de drogas",
+      "terminos": [
+        "drogado",
+        "drogada",
+        "drogas",
+        "bajo efectos de drogas",
+        "bajo los efectos de drogas",
+        "marihuanero",
+        "estado de drogadiccion",
+        "intoxicado"
+      ]
+    },
+    {
+      "id": "documento",
+      "descripcion": "DUI / documento de identidad",
+      "terminos": [
+        "dui",
+        "documento unico de identidad",
+        "documento de identidad",
+        "cedula",
+        "carnet de identidad",
+        "identificacion",
+        "papel de identidad"
+      ]
+    },
+    {
+      "id": "arma",
+      "descripcion": "Arma",
+      "terminos": [
+        "arma",
+        "armas",
+        "pistola",
+        "revolver",
+        "fierro",
+        "machete",
+        "cuchillo",
+        "escopeta",
+        "arma de fuego",
+        "arma blanca",
+        "fusil"
+      ]
+    },
+    {
+      "id": "policia",
+      "descripcion": "Policía (PNC)",
+      "terminos": [
+        "pnc",
+        "policia",
+        "policia nacional civil",
+        "policia civil",
+        "autoridad policial"
+      ]
+    },
+    {
+      "id": "tinta",
+      "descripcion": "Tinta indeleble",
+      "terminos": [
+        "tinta",
+        "tinta indeleble",
+        "marca en el dedo",
+        "dedo manchado",
+        "manchar el dedo",
+        "entintar"
+      ]
+    },
+    {
+      "id": "celular",
+      "descripcion": "Celular / foto",
+      "terminos": [
+        "celular",
+        "telefono",
+        "movil",
+        "telefono movil",
+        "tomar foto",
+        "fotografiar",
+        "fotografia a la papeleta",
+        "selfie",
+        "foto del voto",
+        "foto de la papeleta"
+      ]
+    },
+    {
+      "id": "propaganda",
+      "descripcion": "Propaganda",
+      "terminos": [
+        "propaganda",
+        "campana electoral",
+        "proselitismo",
+        "publicidad politica",
+        "afiche",
+        "rotulo de partido",
+        "banderas del partido",
+        "regalar camisetas",
+        "camisetas del partido",
+        "parlante con musica del partido",
+        "manta",
+        "mantas",
+        "perifoneo",
+        "banderas de partido",
+        "pinta",
+        "pintas"
+      ]
+    },
+    {
+      "id": "compra_voto",
+      "descripcion": "Compra de votos",
+      "terminos": [
+        "compra de votos",
+        "comprar votos",
+        "comprar el voto",
+        "pago por voto",
+        "dar dinero por el voto",
+        "soborno electoral",
+        "regalo a cambio del voto",
+        "vender el voto",
+        "vender mi voto",
+        "a cambio de votos",
+        "a cambio del voto",
+        "dan comida",
+        "dadivas",
+        "viveres a cambio"
+      ]
+    },
+    {
+      "id": "discapacidad",
+      "descripcion": "Persona con discapacidad",
+      "terminos": [
+        "discapacidad",
+        "discapacitado",
+        "discapacitada",
+        "persona con discapacidad",
+        "silla de ruedas",
+        "ciego",
+        "invidente",
+        "no vidente",
+        "sordo",
+        "muletas",
+        "movilidad reducida",
+        "persona minusvalida"
+      ]
+    },
+    {
+      "id": "adulto_mayor",
+      "descripcion": "Adulto mayor",
+      "terminos": [
+        "adulto mayor",
+        "anciano",
+        "anciana",
+        "persona de la tercera edad",
+        "tercera edad",
+        "abuelito",
+        "abuelita",
+        "persona mayor",
+        "viejito",
+        "viejita"
+      ]
+    },
+    {
+      "id": "embarazada",
+      "descripcion": "Mujer embarazada",
+      "terminos": [
+        "embarazada",
+        "embarazo",
+        "mujer en estado",
+        "en estado de gestacion",
+        "en espera de bebe"
+      ]
+    },
+    {
+      "id": "trans",
+      "descripcion": "Persona trans",
+      "terminos": [
+        "trans",
+        "transexual",
+        "transgenero",
+        "persona trans",
+        "mujer trans",
+        "hombre trans",
+        "identidad de genero",
+        "expresion de genero",
+        "no binario"
+      ]
+    },
+    {
+      "id": "no_aparece",
+      "descripcion": "No aparece en padrón",
+      "terminos": [
+        "no aparece",
+        "no esta en la lista",
+        "no figura",
+        "no lo encuentran",
+        "no lo encuentro",
+        "no esta en el padron",
+        "no sale en el padron",
+        "no aparece en el padron"
+      ]
+    },
+    {
+      "id": "negar_voto",
+      "descripcion": "Negar el voto",
+      "terminos": [
+        "negar el voto",
+        "no dejar votar",
+        "impedir votar",
+        "no permitir votar",
+        "rechazar el voto",
+        "no lo dejan votar",
+        "prohibir votar",
+        "impedir el voto"
+      ]
+    },
+    {
+      "id": "amenaza",
+      "descripcion": "Amenaza / violencia",
+      "terminos": [
+        "amenaza",
+        "amenazar",
+        "amenazando",
+        "intimidar",
+        "intimidacion",
+        "coaccionar",
+        "coaccion",
+        "presionar",
+        "presion",
+        "agredir",
+        "agresion",
+        "pelea",
+        "pelear",
+        "golpear",
+        "violencia",
+        "escandalo",
+        "desorden",
+        "alboroto",
+        "rina",
+        "intimidan",
+        "intimidando",
+        "amenazan",
+        "amenazando a la gente",
+        "amedrentando",
+        "amedrentar",
+        "amedrentan"
+      ]
+    },
+    {
+      "id": "menor",
+      "descripcion": "Menor de edad",
+      "terminos": [
+        "menor de edad",
+        "menor",
+        "adolescente",
+        "cipote",
+        "cipota",
+        "nino",
+        "nina",
+        "joven sin dui",
+        "bicho",
+        "bicha",
+        "chiquito",
+        "chiquita"
+      ]
+    },
+    {
+      "id": "extranjero",
+      "descripcion": "Extranjero",
+      "terminos": [
+        "extranjero",
+        "extranjera",
+        "salvadoreno en el exterior",
+        "voto en el exterior",
+        "voto en el extranjero",
+        "diaspora",
+        "migrante",
+        "residente en el exterior",
+        "vive en estados unidos",
+        "vive afuera",
+        "vive fuera del pais",
+        "en el exterior",
+        "fuera del pais"
+      ]
+    },
+    {
+      "id": "mostrar_voto",
+      "descripcion": "Votante que muestra o revela su voto",
+      "terminos": [
+        "muestra su voto",
+        "mostro su voto",
+        "mostrar su voto",
+        "ensena su voto",
+        "enseno su voto",
+        "enseno el voto",
+        "ensena el voto",
+        "ensena su papeleta",
+        "enseno su papeleta",
+        "ensena la papeleta",
+        "enseno la papeleta",
+        "muestra la papeleta",
+        "mostro la papeleta",
+        "muestra su papeleta",
+        "mostro su papeleta",
+        "mostro por quien voto",
+        "dijo por quien voto",
+        "exhibe su voto",
+        "revela su voto",
+        "revelo su voto",
+        "voto a la vista",
+        "papeleta marcada a todos",
+        "mostro el voto",
+        "mostro el voto a todos"
+      ]
+    },
+    {
+      "id": "esquina_desprendible",
+      "descripcion": "Esquina desprendible de la papeleta",
+      "terminos": [
+        "esquina desprendible",
+        "esquina pegada",
+        "esquina perforada",
+        "esquina sin desprender",
+        "no desprendieron la esquina",
+        "no le quitaron la esquina",
+        "talon de la papeleta"
+      ]
+    },
+    {
+      "id": "apagon",
+      "descripcion": "Se fue la luz o la energía eléctrica",
+      "terminos": [
+        "se fue la luz",
+        "no hay luz",
+        "apagon",
+        "corte de luz",
+        "corte de energia",
+        "se fue la energia",
+        "sin energia",
+        "falla electrica",
+        "se fue la corriente",
+        "no hay corriente",
+        "se fue la luz en el escrutinio",
+        "se fue la luz en el conteo",
+        "se apago la computadora",
+        "se apago la laptop"
+      ]
+    },
+    {
+      "id": "pelea",
+      "descripcion": "Pleitos, riñas o violencia",
+      "terminos": [
+        "pleito",
+        "pleitos",
+        "pelea",
+        "peleas",
+        "peleando",
+        "rina",
+        "rinas",
+        "bochinche",
+        "zafarrancho",
+        "agarrados a golpes",
+        "disturbio",
+        "disturbios"
+      ]
+    },
+    {
+      "id": "prensa",
+      "descripcion": "Periodistas y medios de comunicación",
+      "terminos": [
+        "periodista",
+        "periodistas",
+        "prensa",
+        "reportero",
+        "reporteros",
+        "camara de television",
+        "medios de comunicacion",
+        "canal de television"
+      ]
+    },
+    {
+      "id": "enfermo",
+      "descripcion": "Persona que se enferma o se siente mal",
+      "terminos": [
+        "se enfermo",
+        "se sintio mal",
+        "se siente mal",
+        "se desmayo",
+        "desmayo",
+        "emergencia medica",
+        "se puso mal",
+        "indispuesto",
+        "se puso mala",
+        "se puso malo",
+        "se tuvo que ir al hospital",
+        "se enfermo en la mesa"
+      ]
+    },
+    {
+      "id": "comida",
+      "descripcion": "Comida o descanso de los miembros",
+      "terminos": [
+        "almorzar",
+        "almuerzo",
+        "refrigerio",
+        "comemos",
+        "hora de comer",
+        "comer los de la mesa",
+        "comemos los de la mesa",
+        "comida de la jrv",
+        "almuerzo de la jrv",
+        "turnarnos para comer",
+        "ir a comer y dejar la mesa"
+      ]
+    },
+    {
+      "id": "sordo",
+      "descripcion": "Persona sorda o con discapacidad auditiva",
+      "terminos": [
+        "sordo",
+        "sorda",
+        "sordomudo",
+        "sordomuda",
+        "no escucha",
+        "no oye",
+        "discapacidad auditiva",
+        "lengua de senas"
+      ]
+    },
+    {
+      "id": "ciego",
+      "descripcion": "Persona ciega o con baja visión",
+      "terminos": [
+        "ciego",
+        "ciega",
+        "invidente",
+        "no puede ver",
+        "baja vision",
+        "discapacidad visual"
+      ]
+    },
+    {
+      "id": "no_sabe_firmar",
+      "descripcion": "Persona que no sabe o no puede firmar",
+      "terminos": [
+        "no sabe firmar",
+        "no puede firmar",
+        "no sabe escribir",
+        "no puede escribir",
+        "analfabeta",
+        "no sabe leer",
+        "pone la huella"
+      ]
+    },
+    {
+      "id": "groserias",
+      "descripcion": "Palabras ofensivas escritas en la papeleta",
+      "terminos": [
+        "malas palabras",
+        "groserias",
+        "insultos",
+        "palabras obscenas",
+        "vulgaridades",
+        "escribio cosas",
+        "dibujos",
+        "groseria",
+        "escribieron una groseria"
+      ]
+    },
+    {
+      "id": "mudanza",
+      "descripcion": "Cambio de casa o de domicilio",
+      "terminos": [
+        "me cambie de casa",
+        "cambie de casa",
+        "me mude",
+        "se mudo",
+        "cambio de residencia",
+        "cambio de domicilio",
+        "nueva direccion",
+        "mudanza"
+      ]
+    },
+    {
+      "id": "quorum_incompleto",
+      "descripcion": "JRV sin el mínimo de miembros",
+      "terminos": [
+        "solo llegamos dos",
+        "solo somos dos",
+        "no hay quorum",
+        "mesa incompleta",
+        "jrv incompleta",
+        "no se puede instalar",
+        "faltan miembros para instalar"
+      ]
+    },
+    {
+      "id": "usurpacion",
+      "descripcion": "Persona sin nombramiento ocupa un cargo en la JRV",
+      "terminos": [
+        "no es miembro",
+        "se hace pasar por miembro",
+        "persona ajena en la mesa",
+        "usurpacion",
+        "sin credencial en la mesa",
+        "se sento en la mesa",
+        "quiere ser vocal",
+        "desconocido",
+        "se quiere sentar",
+        "sin nombramiento",
+        "no esta nombrado",
+        "esta de vocal",
+        "esta de secretario",
+        "no fue nombrado"
+      ]
+    },
+    {
+      "id": "urna_vacia",
+      "descripcion": "Mostrar que los depósitos están vacíos",
+      "terminos": [
+        "caja vacia",
+        "urna vacia",
+        "urnas vacias",
+        "caja esta vacia",
+        "mostrar la urna vacia",
+        "ensenar la caja"
+      ]
+    },
+    {
+      "id": "llego_tarde",
+      "descripcion": "Miembro que llega tarde",
+      "terminos": [
+        "llego tarde",
+        "llego despues",
+        "ya instalada",
+        "llego a las 8",
+        "miembro tarde",
+        "vocal llego tarde",
+        "secretario llego tarde",
+        "vino tarde",
+        "se atraso",
+        "llego atrasado",
+        "impuntual",
+        "llego cuando ya",
+        "ya estaba instalada"
+      ]
+    },
+    {
+      "id": "foto_voto",
+      "descripcion": "Tomar fotos al voto",
+      "terminos": [
+        "tomando fotos",
+        "fotos al voto",
+        "foto al voto",
+        "le tomo foto",
+        "foto a la papeleta",
+        "fotografiando el voto",
+        "tomo foto",
+        "grabo su voto",
+        "grabar el voto",
+        "video del voto",
+        "grabo",
+        "filmo",
+        "grabando el voto"
+      ]
+    },
+    {
+      "id": "sin_manos",
+      "descripcion": "Persona sin manos o brazos",
+      "terminos": [
+        "sin brazos",
+        "sin manos",
+        "no tiene manos",
+        "no tiene brazos",
+        "amputado",
+        "carece de ambas manos"
+      ]
+    },
+    {
+      "id": "problema_mental",
+      "descripcion": "Discapacidad intelectual o psicosocial",
+      "terminos": [
+        "problema mental",
+        "enfermedad mental",
+        "discapacidad mental",
+        "discapacidad intelectual",
+        "psicosocial",
+        "sindrome de down",
+        "autismo",
+        "autista"
+      ]
+    },
+    {
+      "id": "urna_rota",
+      "descripcion": "Depósito de votos roto o dañado",
+      "terminos": [
+        "se rompio la urna",
+        "se dano la urna",
+        "urna danada",
+        "caja de votos se dano",
+        "se rompio la caja",
+        "urna rota",
+        "deposito roto"
+      ]
+    },
+    {
+      "id": "urna_equivocada",
+      "descripcion": "Papeleta en el depósito equivocado",
+      "terminos": [
+        "urna equivocada",
+        "caja equivocada",
+        "caja que no era",
+        "urna que no era",
+        "se equivoco de urna",
+        "deposito en otra urna",
+        "echo la papeleta",
+        "en la urna de presidente",
+        "en la urna de diputados",
+        "en la urna de alcalde",
+        "otra urna"
+      ]
+    },
+    {
+      "id": "diputados_varios",
+      "descripcion": "Votar por diputados de varios partidos",
+      "terminos": [
+        "varios diputados",
+        "diputados de distinto partido",
+        "diputados de varios partidos",
+        "voto cruzado",
+        "candidatos de tres partidos",
+        "candidatos de varios partidos",
+        "de varios partidos"
+      ]
+    },
+    {
+      "id": "armas_permitidas",
+      "descripcion": "Quién puede portar armas en el centro",
+      "terminos": [
+        "quien puede andar armado",
+        "pueden andar armados",
+        "quien puede portar armas",
+        "pueden entrar con arma",
+        "policias armados",
+        "entrar armado",
+        "soldados armados",
+        "pueden estar armados",
+        "militares armados"
+      ]
+    },
+    {
+      "id": "vigilante_interrumpe",
+      "descripcion": "Vigilante que interrumpe a la JRV",
+      "terminos": [
+        "interrumpiendo",
+        "interrumpe",
+        "no deja trabajar",
+        "esta gritando",
+        "grita",
+        "molestando",
+        "vigilante problematico"
+      ]
+    },
+    {
+      "id": "voz_sin_voto",
+      "descripcion": "Vigilantes en las decisiones de la JRV",
+      "terminos": [
+        "voz pero no voto",
+        "decisiones de la mesa",
+        "votar en las decisiones",
+        "voto en la jrv",
+        "deliberaciones",
+        "puede votar en la mesa",
+        "lo que decide",
+        "decide la jrv",
+        "decisiones"
+      ]
+    },
+    {
+      "id": "papeleta_blanco",
+      "descripcion": "Papeleta sin ninguna marca",
+      "terminos": [
+        "en blanco",
+        "no marco nada",
+        "sin marcar",
+        "papeleta sin marca",
+        "no marcaron nada",
+        "abstencion",
+        "abstenciones",
+        "vacia",
+        "papeleta vacia",
+        "vino vacia"
+      ]
+    },
+    {
+      "id": "no_se_entiende",
+      "descripcion": "Voto cuya intención no es clara",
+      "terminos": [
+        "no se entiende",
+        "no se sabe por quien voto",
+        "no se entiende por quien",
+        "intencion no clara",
+        "voto dudoso",
+        "dudoso",
+        "no se sabe que quiso",
+        "que quiso marcar",
+        "intencion del votante"
+      ]
+    },
+    {
+      "id": "preferente",
+      "descripcion": "Voto preferente o marca de preferencia",
+      "terminos": [
+        "voto preferente",
+        "preferente",
+        "marca preferente",
+        "preferencias"
+      ]
+    },
+    {
+      "id": "papeleta_mutilada",
+      "descripcion": "Papeleta rota o mutilada en el escrutinio",
+      "terminos": [
+        "papeleta rota en el conteo",
+        "papeleta rota en el escrutinio",
+        "papeleta mutilada",
+        "mutilada",
+        "rota en el conteo"
+      ]
+    },
+    {
+      "id": "alcalde_conteo",
+      "descripcion": "Escrutinio de la papeleta de alcalde",
+      "terminos": [
+        "papeleta de alcalde",
+        "conteo de alcalde",
+        "contar la papeleta de alcalde",
+        "escrutinio municipal",
+        "escrutinio de concejo",
+        "voto de alcalde en el escrutinio",
+        "votos de alcalde",
+        "se cuentan los votos de alcalde"
+      ]
+    },
+    {
+      "id": "presidente_funciones",
+      "descripcion": "Funciones del presidente de la JRV",
+      "terminos": [
+        "que hace el presidente",
+        "funciones del presidente",
+        "presidente de la mesa"
+      ]
+    },
+    {
+      "id": "nombramiento",
+      "descripcion": "Cómo se nombra a los miembros de la JRV",
+      "terminos": [
+        "quien escoge",
+        "como escogen",
+        "quien nombra",
+        "quien elige a los miembros",
+        "como nombran",
+        "quien escoge a los de la mesa",
+        "como me eligieron",
+        "me eligieron",
+        "por que me eligieron",
+        "sorteo"
+      ]
+    },
+    {
+      "id": "alteracion_votos",
+      "descripcion": "Miembro de la JRV altera votos",
+      "terminos": [
+        "altero los votos",
+        "alterar votos",
+        "delitos de los miembros",
+        "delito de la jrv",
+        "miembro altero",
+        "mesa hizo fraude",
+        "miembro hizo fraude",
+        "hizo fraude en la mesa"
+      ]
+    },
+    {
+      "id": "error_padron",
+      "descripcion": "Error en los datos del padrón",
+      "terminos": [
+        "sale mal",
+        "nombre mal escrito",
+        "error en mi nombre",
+        "mi nombre sale mal",
+        "datos mal en el padron",
+        "aparezco con errores",
+        "mal escrito",
+        "esta mal escrito"
+      ]
+    },
+    {
+      "id": "horario",
+      "descripcion": "Horarios del día de la elección",
+      "terminos": [
+        "a que hora se termina",
+        "a que hora termina",
+        "hora de cierre",
+        "hora de apertura",
+        "hasta que hora se puede votar",
+        "a que hora abre la votacion",
+        "a que hora cierra la votacion",
+        "a que hora se termina la votacion",
+        "horario de votacion",
+        "a que hora abren las mesas",
+        "a que hora cierran las mesas"
+      ]
+    },
+    {
+      "id": "colores_acta",
+      "descripcion": "Colores de las copias del acta",
+      "terminos": [
+        "de que color",
+        "color de la copia",
+        "colores de las copias",
+        "copia amarilla",
+        "copia verde",
+        "copia rosada",
+        "franja",
+        "que copia le toca",
+        "copia le toca"
+      ]
+    },
+    {
+      "id": "devolucion_paquete",
+      "descripcion": "Devolver el paquete electoral al final",
+      "terminos": [
+        "donde llevamos la caja",
+        "devolver el paquete",
+        "devolucion del paquete",
+        "donde se entrega el paquete",
+        "llevar el paquete",
+        "entregar el paquete",
+        "donde devolvemos"
+      ]
+    },
+    {
+      "id": "funciones",
+      "descripcion": "Funciones, tareas u obligaciones de un cargo",
+      "terminos": [
+        "funciones",
+        "tareas",
+        "obligaciones",
+        "responsabilidades",
+        "atribuciones",
+        "deberes",
+        "trabajo del",
+        "el trabajo de",
+        "cual es el trabajo"
+      ]
+    },
+    {
+      "id": "fila_cierre",
+      "descripcion": "Personas en la fila a la hora del cierre",
+      "terminos": [
+        "gente esperando",
+        "hay fila",
+        "todavia hay gente",
+        "5 en punto",
+        "fila al cierre",
+        "gente haciendo fila"
+      ]
+    },
+    {
+      "id": "suplantacion",
+      "descripcion": "Votar con el DUI de otra persona",
+      "terminos": [
+        "dui de su papa",
+        "dui de su mama",
+        "dui de su hermano",
+        "dui de otra persona",
+        "documento de otro",
+        "dui ajeno",
+        "documento de su hermano",
+        "dui de otro",
+        "dui de su primo",
+        "dui de su prima",
+        "dui de su tio",
+        "dui de su esposa",
+        "dui de su esposo"
+      ]
+    },
+    {
+      "id": "entrar_acompanado",
+      "descripcion": "Entrar acompañado al anaquel sin necesitarlo",
+      "terminos": [
+        "entrar con su esposa",
+        "entrar con su esposo",
+        "entrar acompanado",
+        "quiere que entre con",
+        "entrar con alguien",
+        "entrar con ella",
+        "entrar con el"
+      ]
+    },
+    {
+      "id": "retener_dui",
+      "descripcion": "Retener o quitar el DUI",
+      "terminos": [
+        "quedarse con el dui",
+        "retener el dui",
+        "retienen el dui",
+        "quitar el dui",
+        "quitarle el dui",
+        "decomisar el dui"
+      ]
+    },
+    {
+      "id": "distintivo",
+      "descripcion": "Camiseta, gorra o distintivo de partido",
+      "terminos": [
+        "camisa",
+        "camiseta",
+        "gorra",
+        "boton del partido",
+        "distintivo",
+        "colores del partido",
+        "logo de un partido"
+      ]
+    },
+    {
+      "id": "ley_seca",
+      "descripcion": "Venta o consumo de bebidas alcohólicas",
+      "terminos": [
+        "licor",
+        "cerveza",
+        "guaro",
+        "bebidas alcoholicas",
+        "venta de alcohol",
+        "vendiendo licor",
+        "cantina",
+        "ley seca"
+      ]
+    },
+    {
+      "id": "campana_indebida",
+      "descripcion": "Personas que no deben hacer campaña",
+      "terminos": [
+        "dice por quien votar",
+        "diciendo por quien votar",
+        "pastor",
+        "cura",
+        "sacerdote",
+        "militar dice",
+        "le dice a la gente por quien",
+        "dice a la gente por quien votar"
+      ]
+    },
+    {
+      "id": "jefe_centro_vota",
+      "descripcion": "Dónde votan jefes de centro y supervisores",
+      "terminos": [
+        "jefe de centro vota",
+        "en que jrv vota",
+        "supervisor vota",
+        "donde vota el jefe"
+      ]
+    },
+    {
+      "id": "no_cuadra",
+      "descripcion": "El conteo no cuadra",
+      "terminos": [
+        "no cuadra",
+        "no cuadran",
+        "no da el conteo",
+        "descuadre",
+        "sobran papeletas",
+        "no coincide el conteo"
+      ]
+    },
+    {
+      "id": "sin_sello",
+      "descripcion": "Papeleta sin sello o sin firma",
+      "terminos": [
+        "no tiene sello",
+        "sin sello",
+        "sin firma del secretario",
+        "no tiene firma",
+        "no la firmo"
+      ]
+    },
+    {
+      "id": "mas_votos",
+      "descripcion": "Más votos que votantes",
+      "terminos": [
+        "mas boletas que firmas",
+        "mas papeletas que firmas",
+        "mas votos que votantes",
+        "mas votos que firmas",
+        "sobran votos",
+        "mas votos que personas",
+        "mas votos que gente"
+      ]
+    },
+    {
+      "id": "parentesco",
+      "descripcion": "Parientes en la misma JRV",
+      "terminos": [
+        "mi esposa y yo",
+        "misma jrv",
+        "misma mesa",
+        "pariente",
+        "parientes",
+        "familiar en la mesa",
+        "hermano en la mesa",
+        "con mi primo",
+        "con mi prima",
+        "con mi esposo",
+        "con mi esposa",
+        "con mi hermano",
+        "con mi papa",
+        "con mi mama"
+      ]
+    },
+    {
+      "id": "excusa",
+      "descripcion": "Excusarse de ser miembro",
+      "terminos": [
+        "excusar",
+        "excusarme",
+        "excusa",
+        "no quiero ser de la jrv",
+        "me puedo negar",
+        "renunciar a la jrv"
+      ]
+    },
+    {
+      "id": "inasistencia",
+      "descripcion": "No presentarse o abandonar la JRV",
+      "terminos": [
+        "falto a la jrv",
+        "si falto",
+        "no me presente",
+        "no llegue a la jrv",
+        "abandone la jrv",
+        "inasistencia"
+      ]
+    },
+    {
+      "id": "revocatoria",
+      "descripcion": "Recurso de revocatoria",
+      "terminos": [
+        "revoquen",
+        "revocar",
+        "revocatoria",
+        "revoque"
+      ]
+    },
+    {
+      "id": "inicio_campana",
+      "descripcion": "Inicio del periodo de propaganda",
+      "terminos": [
+        "cuando empieza la campana",
+        "inicio de campana",
+        "periodo de campana",
+        "cuando inicia la propaganda",
+        "desde cuando se puede hacer campana",
+        "desde cuando hay propaganda"
+      ]
+    },
+    {
+      "id": "propaganda_gobierno",
+      "descripcion": "Propaganda del gobierno o con recursos públicos",
+      "terminos": [
+        "publicidad gubernamental",
+        "recursos publicos",
+        "gobierno haciendo propaganda",
+        "publicidad del gobierno",
+        "gobierno en campana"
+      ]
+    },
+    {
+      "id": "propaganda_sin_permiso",
+      "descripcion": "Propaganda en casas o árboles sin permiso",
+      "terminos": [
+        "en mi pared",
+        "en los arboles",
+        "en postes",
+        "afiche en mi pared",
+        "propaganda en mi casa",
+        "pintaron mi casa"
+      ]
+    },
+    {
+      "id": "registro_cierre",
+      "descripcion": "Hasta cuándo actualizar el DUI para votar",
+      "terminos": [
+        "actualizar el dui",
+        "sacar el dui",
+        "cierre del registro",
+        "hasta que fecha puedo",
+        "hasta cuando puedo sacar el dui",
+        "hasta cuando puedo cambiar"
+      ]
+    },
+    {
+      "id": "tipos_padron",
+      "descripcion": "Tipos de padrón en la JRV",
+      "terminos": [
+        "cuantos padrones",
+        "tipos de padron",
+        "padron de exhibicion",
+        "que padrones hay",
+        "los tres padrones"
+      ]
+    },
+    {
+      "id": "independiente",
+      "descripcion": "Candidaturas no partidarias",
+      "terminos": [
+        "candidato sin partido",
+        "sin partido",
+        "independiente",
+        "no partidario",
+        "candidatura no partidaria"
+      ]
+    },
+    {
+      "id": "firmaron_por_mi",
+      "descripcion": "Alguien votó con el nombre de otra persona",
+      "terminos": [
+        "firmo en mi lugar",
+        "firmaron por mi",
+        "ya firmo",
+        "votaron por mi",
+        "voto por mi",
+        "con mi nombre",
+        "ya vote pero",
+        "dicen que ya vote",
+        "no he votado"
+      ]
+    },
+    {
+      "id": "error_acta",
+      "descripcion": "Error al llenar el acta",
+      "terminos": [
+        "escribimos mal",
+        "mal un numero",
+        "numero equivocado",
+        "me equivoque en el acta",
+        "corregir el acta",
+        "error en el acta",
+        "corregimos el acta"
+      ]
+    },
+    {
+      "id": "credencial_perdida",
+      "descripcion": "Credencial perdida u olvidada",
+      "terminos": [
+        "gafete",
+        "perdi mi credencial",
+        "olvide mi credencial",
+        "sin mi credencial",
+        "olvide la credencial",
+        "perdio su credencial",
+        "no traje mi credencial",
+        "no trajo su credencial",
+        "credencial de la junta"
+      ]
+    },
+    {
+      "id": "despues_cierre",
+      "descripcion": "Qué sigue después del cierre",
+      "terminos": [
+        "ya cerramos",
+        "despues del cierre",
+        "que sigue despues",
+        "cerramos la votacion"
+      ]
+    },
+    {
+      "id": "datos_diferentes",
+      "descripcion": "Datos del DUI distintos al padrón",
+      "terminos": [
+        "diferente al del padron",
+        "no coincide con el padron",
+        "datos diferentes",
+        "no coinciden",
+        "distinto al padron"
+      ]
+    },
+    {
+      "id": "acompanar_paquete",
+      "descripcion": "Acompañar el traslado del paquete",
+      "terminos": [
+        "acompanar la caja",
+        "acompanar el paquete",
+        "acompanar el traslado",
+        "ir con la caja"
+      ]
+    },
+    {
+      "id": "vigilante_se_va",
+      "descripcion": "Vigilante que se va durante el escrutinio",
+      "terminos": [
+        "se fue antes de terminar",
+        "se quiere ir",
+        "dejar sus funciones",
+        "se fue antes",
+        "abandona el conteo"
+      ]
+    },
+    {
+      "id": "atender_votante",
+      "descripcion": "Procedimiento para atender a cada votante",
+      "terminos": [
+        "como se atiende",
+        "atender al votante",
+        "recibir al votante",
+        "procedimiento para votar",
+        "pasos para votar",
+        "cada votante"
+      ]
+    },
+    {
+      "id": "dar_ordenes",
+      "descripcion": "Personas ajenas que dan órdenes a la JRV",
+      "terminos": [
+        "quiere mandar",
+        "da ordenes",
+        "dar ordenes",
+        "persona ajena",
+        "le dice a la mesa"
+      ]
+    },
+    {
+      "id": "tiempo_anaquel",
+      "descripcion": "Votante que tarda mucho en el anaquel",
+      "terminos": [
+        "media hora",
+        "lleva rato",
+        "se tarda",
+        "se esta tardando"
+      ]
+    },
+    {
+      "id": "condena",
+      "descripcion": "Personas con derechos suspendidos",
+      "terminos": [
+        "condenado",
+        "condenada",
+        "preso",
+        "presa",
+        "privado de libertad",
+        "en la carcel",
+        "derechos suspendidos"
+      ]
+    },
+    {
+      "id": "capacitacion",
+      "descripcion": "Capacitación de los miembros",
+      "terminos": [
+        "capacitar",
+        "capacitacion",
+        "capacitarme"
+      ]
+    },
+    {
+      "id": "municipios",
+      "descripcion": "Número de municipios y distritos",
+      "terminos": [
+        "cuantos municipios",
+        "44 municipios",
+        "262 distritos",
+        "cuantos distritos"
+      ]
+    },
+    {
+      "id": "multa_inasistencia",
+      "descripcion": "Multa por no presentarse a la JRV",
+      "terminos": [
+        "multar si no voy",
+        "multa si no voy",
+        "multa por no ir",
+        "me pueden multar"
+      ]
+    },
+    {
+      "id": "papeleta_otra_jrv",
+      "descripcion": "Papeleta de otra JRV",
+      "terminos": [
+        "de otra junta",
+        "otra junta receptora",
+        "de otra mesa",
+        "de otra jrv"
+      ]
+    },
+    {
+      "id": "dui_danado",
+      "descripcion": "DUI dañado o alterado",
+      "terminos": [
+        "foto despegada",
+        "dui roto",
+        "dui danado",
+        "dui quebrado",
+        "dui alterado",
+        "dui falso"
+      ]
+    },
+    {
+      "id": "votar_alcalde",
+      "descripcion": "Cómo se vota por alcalde",
+      "terminos": [
+        "voto por el alcalde",
+        "votar por alcalde",
+        "votar por el alcalde",
+        "marcar para alcalde"
+      ]
+    }
+  ]
 }
