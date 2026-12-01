@@ -28,7 +28,7 @@ class BookInternalSearchEngineTest {
     }
 
     @Test
-    fun search195OpensPage65() {
+    fun search195OpensPage73() {
         val results = BookInternalSearchEngine.searchDocument(
             documentId = docId,
             documentTitle = docTitle,
@@ -39,12 +39,12 @@ class BookInternalSearchEngineTest {
         assertTrue("Debe retornar resultados para '195'", results.isNotEmpty())
         val top = results.first()
         println("QUERY '195' -> top: page=${top.pageNumber}, articleRef=${top.articleRef}, title=${top.sectionTitle}, score=${top.score}")
-        assertEquals(65, top.pageNumber)
+        assertEquals(73, top.pageNumber)
         assertEquals("Art. 195", top.articleRef)
     }
 
     @Test
-    fun searchArt198OpensPage67() {
+    fun searchArt198OpensPage76() {
         val results = BookInternalSearchEngine.searchDocument(
             documentId = docId,
             documentTitle = docTitle,
@@ -55,12 +55,12 @@ class BookInternalSearchEngineTest {
         assertTrue("Debe retornar resultados para 'art 198'", results.isNotEmpty())
         val top = results.first()
         println("QUERY 'art 198' -> top: page=${top.pageNumber}, articleRef=${top.articleRef}, title=${top.sectionTitle}, score=${top.score}")
-        assertEquals(67, top.pageNumber)
+        assertEquals(76, top.pageNumber)
         assertEquals("Art. 198", top.articleRef)
     }
 
     @Test
-    fun search191OpensPage64() {
+    fun search191OpensPage72() {
         val results = BookInternalSearchEngine.searchDocument(
             documentId = docId,
             documentTitle = docTitle,
@@ -71,12 +71,12 @@ class BookInternalSearchEngineTest {
         assertTrue("Debe retornar resultados para '191'", results.isNotEmpty())
         val top = results.first()
         println("QUERY '191' -> top: page=${top.pageNumber}, articleRef=${top.articleRef}, title=${top.sectionTitle}, score=${top.score}")
-        assertEquals(64, top.pageNumber)
+        assertEquals(72, top.pageNumber)
         assertEquals("Art. 191", top.articleRef)
     }
 
     @Test
-    fun search290OpensPage97() {
+    fun search290OpensPage108() {
         val results = BookInternalSearchEngine.searchDocument(
             documentId = docId,
             documentTitle = docTitle,
@@ -87,7 +87,7 @@ class BookInternalSearchEngineTest {
         assertTrue("Debe retornar resultados para '290'", results.isNotEmpty())
         val top = results.first()
         println("QUERY '290' -> top: page=${top.pageNumber}, articleRef=${top.articleRef}, title=${top.sectionTitle}, score=${top.score}")
-        assertEquals(97, top.pageNumber)
+        assertEquals(108, top.pageNumber)
         assertEquals("Art. 290", top.articleRef)
     }
 

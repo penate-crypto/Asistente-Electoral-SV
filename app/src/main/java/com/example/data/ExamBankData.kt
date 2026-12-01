@@ -18,7 +18,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 190",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 190",
-            sourcePage = 64,
+            sourcePage = 72,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 2
@@ -33,7 +33,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 100",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 100",
-            sourcePage = 35,
+            sourcePage = 41,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 3
@@ -48,7 +48,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 31",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 31",
-            sourcePage = 10,
+            sourcePage = 13,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 4: Ballot Validity
@@ -66,7 +66,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 205",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 205",
-            sourcePage = 70,
+            sourcePage = 79,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 5: Ballot Validity
@@ -84,7 +84,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 207 lit. a",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 207 lit. a",
-            sourcePage = 71,
+            sourcePage = 80,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 6: Ballot Validity
@@ -102,7 +102,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 207 lit. h",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 207 lit. h",
-            sourcePage = 71,
+            sourcePage = 80,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 7
@@ -117,7 +117,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 113",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 113",
-            sourcePage = 38,
+            sourcePage = 44,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 8
@@ -132,7 +132,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 290",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 290",
-            sourcePage = 97,
+            sourcePage = 108,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 9
@@ -147,7 +147,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 198",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 198",
-            sourcePage = 67,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 10: Ballot Validity
@@ -165,7 +165,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 207 inc. final",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 207 inc. final",
-            sourcePage = 71,
+            sourcePage = 80,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 11
@@ -180,7 +180,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 200 lit. a",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 200 lit. a",
-            sourcePage = 68,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 12
@@ -195,7 +195,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 284",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 284",
-            sourcePage = 96,
+            sourcePage = 107,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 13
@@ -210,7 +210,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 127 y 128",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 127",
-            sourcePage = 43,
+            sourcePage = 49,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 14
@@ -225,7 +225,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 197 inc. final",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 197 inc. final",
-            sourcePage = 67,
+            sourcePage = 75,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 15
@@ -240,7 +240,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 38",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 38",
-            sourcePage = 12,
+            sourcePage = 15,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 16: Ballot Validity
@@ -258,7 +258,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 203",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 203",
-            sourcePage = 70,
+            sourcePage = 79,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 17
@@ -273,7 +273,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 197 inc. final",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 197 inc. final",
-            sourcePage = 67,
+            sourcePage = 75,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 18
@@ -288,7 +288,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 242",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 242",
-            sourcePage = 84,
+            sourcePage = 94,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 19
@@ -303,7 +303,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 200 lit. b",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 200 lit. b",
-            sourcePage = 68,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 20: Ballot Validity
@@ -321,7 +321,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 205",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 205",
-            sourcePage = 70,
+            sourcePage = 79,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 21
@@ -351,7 +351,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 23
@@ -366,7 +366,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 177",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 177",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 24: Ballot Validity
@@ -384,7 +384,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 185 y 205",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 205",
-            sourcePage = 70,
+            sourcePage = 79,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta 25
@@ -399,7 +399,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 210",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 210",
-            sourcePage = 73,
+            sourcePage = 82,
             sourceDocumentId = "codigo_electoral_decreto_413"
         )
     )
@@ -419,7 +419,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 100",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 100",
-            sourcePage = 35,
+            sourcePage = 41,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 2
@@ -433,7 +433,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 3
@@ -447,7 +447,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 4
@@ -461,7 +461,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 190",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 190",
-            sourcePage = 64,
+            sourcePage = 72,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 5
@@ -503,7 +503,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 101 y 191",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 191",
-            sourcePage = 64,
+            sourcePage = 72,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 8
@@ -517,7 +517,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 100 y 190",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 190",
-            sourcePage = 64,
+            sourcePage = 72,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 9
@@ -531,7 +531,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 242",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 242",
-            sourcePage = 84,
+            sourcePage = 94,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 10
@@ -545,7 +545,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 129",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 129",
-            sourcePage = 44,
+            sourcePage = 50,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 11
@@ -559,7 +559,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 177",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 177",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 12
@@ -587,7 +587,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 114, 192 y 200",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 200 lit. d",
-            sourcePage = 68,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 14
@@ -601,7 +601,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 114",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 114",
-            sourcePage = 38,
+            sourcePage = 44,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 15
@@ -615,7 +615,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 211",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 211",
-            sourcePage = 73,
+            sourcePage = 82,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 16
@@ -629,7 +629,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 101",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 101",
-            sourcePage = 35,
+            sourcePage = 41,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 17
@@ -685,7 +685,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 242",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 242",
-            sourcePage = 84,
+            sourcePage = 94,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 21
@@ -713,7 +713,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 3",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 3",
-            sourcePage = 2,
+            sourcePage = 4,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 23
@@ -769,7 +769,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 91",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 91",
-            sourcePage = 30,
+            sourcePage = 35,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 27
@@ -811,7 +811,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 184",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 184",
-            sourcePage = 60,
+            sourcePage = 67,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 30
@@ -825,7 +825,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 38 lit. c",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 38 lit. c",
-            sourcePage = 12,
+            sourcePage = 15,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 31
@@ -839,7 +839,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 185 y 186",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 186",
-            sourcePage = 61,
+            sourcePage = 69,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 32
@@ -881,7 +881,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 197 y 202 lit. k",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 197 inc. final",
-            sourcePage = 67,
+            sourcePage = 75,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 35
@@ -895,7 +895,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 91",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 91",
-            sourcePage = 30,
+            sourcePage = 35,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 36
@@ -909,7 +909,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 214 y 215",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 214",
-            sourcePage = 74,
+            sourcePage = 83,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 37
@@ -923,7 +923,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 215",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 215",
-            sourcePage = 76,
+            sourcePage = 85,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 38
@@ -937,7 +937,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 31",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 31",
-            sourcePage = 10,
+            sourcePage = 13,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 39
@@ -951,7 +951,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 21",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 21",
-            sourcePage = 8,
+            sourcePage = 10,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 40
@@ -979,7 +979,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 190",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 190",
-            sourcePage = 64,
+            sourcePage = 72,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 42
@@ -993,7 +993,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 198",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 198",
-            sourcePage = 67,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 43
@@ -1007,7 +1007,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 198 / Instructivo JRV 2027",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 198",
-            sourcePage = 67,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 44
@@ -1021,7 +1021,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 190 y 192",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 192",
-            sourcePage = 64,
+            sourcePage = 73,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 45
@@ -1049,7 +1049,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 47
@@ -1063,7 +1063,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 197 inc. final",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 197 inc. final",
-            sourcePage = 67,
+            sourcePage = 75,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 48
@@ -1077,7 +1077,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 198 y 200",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 200",
-            sourcePage = 68,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 49
@@ -1091,7 +1091,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 200 lit. b",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 200 lit. b",
-            sourcePage = 68,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 50
@@ -1105,7 +1105,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 207",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 207",
-            sourcePage = 71,
+            sourcePage = 80,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 51
@@ -1119,7 +1119,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 203",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 203",
-            sourcePage = 70,
+            sourcePage = 79,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 52
@@ -1133,7 +1133,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 206 y 215",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 206",
-            sourcePage = 71,
+            sourcePage = 80,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 53
@@ -1147,7 +1147,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 200 lit. a",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 200 lit. a",
-            sourcePage = 68,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 54
@@ -1161,7 +1161,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 209",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 209",
-            sourcePage = 72,
+            sourcePage = 81,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 55
@@ -1175,7 +1175,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 202",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 202 lit. l",
-            sourcePage = 69,
+            sourcePage = 78,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 56
@@ -1189,7 +1189,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 210",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 210",
-            sourcePage = 73,
+            sourcePage = 82,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 57
@@ -1203,7 +1203,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 209",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 209",
-            sourcePage = 72,
+            sourcePage = 81,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 58
@@ -1245,7 +1245,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 202",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 202",
-            sourcePage = 69,
+            sourcePage = 78,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 61
@@ -1259,7 +1259,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 31",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 31",
-            sourcePage = 10,
+            sourcePage = 13,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 62
@@ -1273,7 +1273,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 175, 177 y 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 63
@@ -1287,7 +1287,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196 lit. e",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196 lit. e",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 64
@@ -1301,7 +1301,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 65
@@ -1315,7 +1315,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 196 y 204",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 66
@@ -1329,7 +1329,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 197",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 197",
-            sourcePage = 67,
+            sourcePage = 75,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 67
@@ -1357,7 +1357,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 290",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 290",
-            sourcePage = 97,
+            sourcePage = 108,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 69
@@ -1371,7 +1371,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 98 y 197",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 98 lit. f",
-            sourcePage = 33,
+            sourcePage = 39,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 70
@@ -1385,7 +1385,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 197 y 243",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 197",
-            sourcePage = 67,
+            sourcePage = 75,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 71
@@ -1413,7 +1413,7 @@ object ExamBankData {
             normativeReference = "Constitución Art. 78 / Código Electoral Art. 196",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 73
@@ -1441,7 +1441,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 202",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 202",
-            sourcePage = 69,
+            sourcePage = 78,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 75
@@ -1497,7 +1497,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 196 lit. d",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 196 lit. d",
-            sourcePage = 66,
+            sourcePage = 74,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 79
@@ -1511,7 +1511,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 100 y 198",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 100",
-            sourcePage = 35,
+            sourcePage = 41,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 80
@@ -1539,7 +1539,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 284",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 284",
-            sourcePage = 96,
+            sourcePage = 107,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 82
@@ -1553,7 +1553,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 284",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 284",
-            sourcePage = 96,
+            sourcePage = 107,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 83
@@ -1567,7 +1567,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 284 y 253",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 284",
-            sourcePage = 96,
+            sourcePage = 107,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 84
@@ -1581,7 +1581,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 175",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 175",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 85
@@ -1595,7 +1595,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 175",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 175",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 86
@@ -1609,7 +1609,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 190",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 190",
-            sourcePage = 64,
+            sourcePage = 72,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 87
@@ -1623,7 +1623,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Arts. 190 y 198",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 198",
-            sourcePage = 67,
+            sourcePage = 76,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 88
@@ -1637,7 +1637,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 176",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 176",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 89
@@ -1651,7 +1651,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 284",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 284",
-            sourcePage = 96,
+            sourcePage = 107,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 90
@@ -1679,7 +1679,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 179",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 179",
-            sourcePage = 58,
+            sourcePage = 66,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 92
@@ -1693,7 +1693,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 178",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 178",
-            sourcePage = 58,
+            sourcePage = 66,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 93
@@ -1707,7 +1707,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 284",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 284",
-            sourcePage = 96,
+            sourcePage = 107,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 94
@@ -1721,7 +1721,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 177",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 177",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 95
@@ -1735,7 +1735,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 290",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 290",
-            sourcePage = 97,
+            sourcePage = 108,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 96
@@ -1749,7 +1749,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 31",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 31",
-            sourcePage = 10,
+            sourcePage = 13,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 97
@@ -1777,7 +1777,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 175",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 175",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 99
@@ -1791,7 +1791,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 175",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 175",
-            sourcePage = 58,
+            sourcePage = 65,
             sourceDocumentId = "codigo_electoral_decreto_413"
         ),
         // Pregunta JSON 100
@@ -1805,7 +1805,7 @@ object ExamBankData {
             normativeReference = "Código Electoral Art. 195",
             sourceDocument = "Código Electoral de El Salvador",
             sourceArticle = "Art. 195",
-            sourcePage = 65,
+            sourcePage = 73,
             sourceDocumentId = "codigo_electoral_decreto_413"
         )
     )

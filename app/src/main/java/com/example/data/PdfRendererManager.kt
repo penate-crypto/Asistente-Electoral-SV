@@ -114,12 +114,28 @@ object PdfRendererManager {
 
             val safeName = normalizeAssetKey(resolvedPath)
                 .replace(Regex("[^a-z0-9._-]"), "_")
-            val cacheFile = File(context.cacheDir, "pdf_cache_$safeName")
-
-            // Copy from assets to cache file
-            context.assets.open(resolvedPath).use { input ->
-                FileOutputStream(cacheFile).use { output ->
-                    input.copyTo(output)
+            // La copia en caché se hace UNA sola vez por versión instalada de la app (el Código Electoral 2027 pesa 27 MB):
+            // copiarlo cada vez que se abre hacía lenta la apertura y podía pisar un archivo que otro visor estaba leyendo.
+            val versionApp = try {
+                context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+            } catch (_: Exception) {
+                0L
+            }
+            val cacheFile = File(context.cacheDir, "pdf_cache_${versionApp}_$safeName")
+            if (!cacheFile.exists() || cacheFile.length() == 0L) {
+                // Borra copias de versiones anteriores de este mismo libro
+                context.cacheDir.listFiles()
+                    ?.filter { it.name.startsWith("pdf_cache_") && it.name.endsWith("_$safeName") && it.name != cacheFile.name }
+                    ?.forEach { it.delete() }
+                val temporal = File(context.cacheDir, cacheFile.name + ".tmp")
+                context.assets.open(resolvedPath).use { input ->
+                    FileOutputStream(temporal).use { output ->
+                        input.copyTo(output)
+                    }
+                }
+                if (!temporal.renameTo(cacheFile)) {
+                    temporal.copyTo(cacheFile, overwrite = true)
+                    temporal.delete()
                 }
             }
 
