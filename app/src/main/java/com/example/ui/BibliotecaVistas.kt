@@ -69,7 +69,7 @@ private val nombresCortos = mapOf(
     "ciclo_electoral_salvadoreno" to "Ciclo Electoral"
 )
 private val paginasPdf = mapOf(
-    "codigo_electoral_decreto_413" to 105,
+    "codigo_electoral_decreto_413" to 122,
     "constitucion_republica_1983" to 62,
     "instructivo_jrv_tse" to 61,
     "ley_de_partidos_politicos" to 41,

@@ -12,6 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.text.Normalizer
 
 /**
  * Manages native rendering of PDF pages from assets using Android's PdfRenderer.
@@ -78,16 +79,45 @@ class PdfRenderSession(
 object PdfRendererManager {
     private const val TAG = "PdfRendererManager"
 
+    private fun normalizeAssetKey(text: String): String =
+        Normalizer.normalize(text, Normalizer.Form.NFD)
+            .replace("\\p{Mn}+".toRegex(), "")
+            .lowercase()
+
+    private fun resolveActualAssetPath(context: Context, requestedPath: String): String {
+        val dir = requestedPath.substringBeforeLast("/", "")
+        val targetName = normalizeAssetKey(requestedPath.substringAfterLast("/"))
+        val entries = try {
+            context.assets.list(dir) ?: emptyArray()
+        } catch (_: Exception) {
+            emptyArray()
+        }
+        val matched = entries.firstOrNull { normalizeAssetKey(it) == targetName }
+        return if (matched != null) {
+            if (dir.isEmpty()) matched else "$dir/$matched"
+        } else {
+            requestedPath
+        }
+    }
+
     /**
      * Attempts to open an asset PDF file and prepare a render session.
      */
     suspend fun openAssetPdf(context: Context, assetPath: String): PdfRenderSession? = withContext(Dispatchers.IO) {
         try {
-            val safeName = assetPath.replace("/", "_").replace("\\", "_").replace(" ", "_")
+            val resolvedPath = try {
+                context.assets.open(assetPath).close()
+                assetPath
+            } catch (_: Exception) {
+                resolveActualAssetPath(context, assetPath)
+            }
+
+            val safeName = normalizeAssetKey(resolvedPath)
+                .replace(Regex("[^a-z0-9._-]"), "_")
             val cacheFile = File(context.cacheDir, "pdf_cache_$safeName")
 
-            // Copy from assets to cache file if needed
-            context.assets.open(assetPath).use { input ->
+            // Copy from assets to cache file
+            context.assets.open(resolvedPath).use { input ->
                 FileOutputStream(cacheFile).use { output ->
                     input.copyTo(output)
                 }
@@ -97,12 +127,12 @@ object PdfRendererManager {
             val renderer = PdfRenderer(pfd)
             val pageCount = renderer.pageCount
 
-            Log.i(TAG, "Successfully loaded asset PDF: $assetPath with $pageCount pages")
+            Log.i(TAG, "Successfully loaded asset PDF: $resolvedPath with $pageCount pages")
             PdfRenderSession(
                 parcelFileDescriptor = pfd,
                 pdfRenderer = renderer,
                 totalPages = pageCount,
-                fileName = File(assetPath).name
+                fileName = File(resolvedPath).name
             )
         } catch (e: Exception) {
             Log.e(TAG, "Failed to open asset PDF: $assetPath", e)

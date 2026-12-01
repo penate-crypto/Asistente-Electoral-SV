@@ -45,8 +45,8 @@ object ElectoralLibraryData {
             category = "Disposiciones Fundamentales",
             summary = "Decreto No. 413 de la Asamblea Legislativa de la República de El Salvador (D.O. No. 138, Tomo No. 400). Texto oficial consolidado con todas sus reformas, interpretaciones auténticas y sentencias de la Sala de lo Constitucional.",
             authority = "Asamblea Legislativa de El Salvador • Tribunal Supremo Electoral",
-            releaseDate = "D.O. No. 138, Tomo No. 400 (Actualizado)",
-            assetPath = "libros/Codigo-Electoral.pdf",
+            releaseDate = "Actualizado 2027 • D.O. No. 138, Tomo No. 400",
+            assetPath = "libros/Código Electoral Actualizado 2027.pdf",
             pages = listOf(
                 PdfPage(
                     pageNumber = 1,

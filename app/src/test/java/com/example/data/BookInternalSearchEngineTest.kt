@@ -19,7 +19,7 @@ class BookInternalSearchEngineTest {
 
     private val docId = "codigo_electoral_decreto_413"
     private val docTitle = "Código Electoral"
-    private val assetPath = "libros/Codigo-Electoral.pdf"
+    private val assetPath = "libros/Código Electoral Actualizado 2027.pdf"
 
     @Before
     fun setUp() {

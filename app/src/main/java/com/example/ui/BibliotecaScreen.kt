@@ -21,6 +21,12 @@ import com.example.data.PdfDocument
 import com.example.data.PdfRendererManager
 import com.example.viewmodel.ElectoralScreen
 import com.example.viewmodel.ElectoralViewModel
+import java.text.Normalizer
+
+private fun normalizePdfMatch(text: String): String =
+    Normalizer.normalize(text, Normalizer.Form.NFD)
+        .replace("\\p{Mn}+".toRegex(), "")
+        .lowercase()
 
 @Composable
 fun BibliotecaScreen(
@@ -58,7 +64,7 @@ fun BibliotecaScreen(
     val allDocuments = remember(discoveredPdfs) {
         val baseDocs = ElectoralLibraryData.documents.map { defaultDoc ->
             val matchPath = discoveredPdfs.firstOrNull { discovered ->
-                val lowerDisc = discovered.lowercase()
+                val lowerDisc = normalizePdfMatch(discovered)
                 when (defaultDoc.id) {
                     "codigo_electoral_decreto_413" -> lowerDisc.contains("codigo") && lowerDisc.contains("electoral")
                     "constitucion_republica_1983" -> lowerDisc.contains("constitucion")
@@ -83,7 +89,7 @@ fun BibliotecaScreen(
             val isAlreadyHandled = baseDocs.any { it.assetPath.equals(pdfPath, ignoreCase = true) }
             if (!isAlreadyHandled) {
                 val fileName = pdfPath.substringAfterLast("/")
-                val lowerPath = pdfPath.lowercase()
+                val lowerPath = normalizePdfMatch(pdfPath)
                 val isElectoralCode = lowerPath.contains("codigo") && lowerPath.contains("electoral")
                 if (!isElectoralCode) {
                     baseDocs.add(

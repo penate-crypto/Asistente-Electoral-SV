@@ -112,8 +112,8 @@ object BookInternalSearchEngine {
     }
 
     private fun resolveBook(documentId: String, assetPath: String?): IndexedBook? {
-        val idNorm = documentId.lowercase()
-        val pathNorm = (assetPath ?: "").substringAfterLast("/").lowercase()
+        val idNorm = normalize(documentId)
+        val pathNorm = normalize((assetPath ?: "").substringAfterLast("/"))
 
         // 1. Direct path/filename lookup
         if (pathNorm.isNotEmpty()) {
@@ -130,7 +130,7 @@ object BookInternalSearchEngine {
             idNorm.contains("extranjero") || idNorm.contains("sufragio") || pathNorm.contains("extranjero") -> "ley especial para el ejercicio del sufragio en el extranjero.pdf"
             idNorm.contains("ciclo") || pathNorm.contains("ciclo") -> "ciclo electoral salvadoreño.pdf"
             idNorm.contains("acuerdo") || idNorm.contains("segunda") || pathNorm.contains("segunda") || pathNorm.contains("acuerdo") -> "acuerdo legislativo - reforma - supreción segunda elección.pdf"
-            idNorm.contains("codigo") || idNorm.contains("electoral") || pathNorm.contains("codigo-electoral") -> "codigo-electoral.pdf"
+            idNorm.contains("codigo") || idNorm.contains("electoral") || (pathNorm.contains("codigo") && pathNorm.contains("electoral")) -> "codigo-electoral.pdf"
             idNorm.contains("constitucion") || pathNorm.contains("constitucion") -> "constitucion.pdf"
             idNorm.contains("partidos") || pathNorm.contains("ley-de-partidos-politicos") -> "ley-de-partidos-politicos.pdf"
             idNorm.contains("acceso") || idNorm.contains("informacion") || pathNorm.contains("informacion-publica") -> "ley-de-acceso-a-la-informacion-publica.pdf"
