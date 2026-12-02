@@ -37,11 +37,15 @@ enum class ElectoralScreen {
 
 enum class VoiceConversationState {
     IDLE,          // Pulsa el micrófono para hablar
-    LISTENING,     // Escuchando…
+    PREPARING,     // Abriendo el micrófono (todavía no graba)
+    LISTENING,     // Grabando… hasta que la persona toque Detener
+    READY,         // Grabación detenida: el texto queda en el campo para revisarlo y tocar Enviar
     PROCESSING,    // Procesando…
     SPEAKING,      // Respondiendo…
     ERROR          // Mensaje de error / cancelado
 }
+
+const val MENSAJE_GRABANDO = "Grabando… toque Detener cuando termine."
 
 class ElectoralViewModel(private val repository: ElectoralRepository) : ViewModel() {
 
@@ -228,26 +232,57 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     }
 
     // Voice Conversation Lifecycle Management
+    // Dictado con «Grabar / Detener / Enviar»: PREPARING (abre el micrófono) → LISTENING (graba hasta Detener)
+    // → READY (el texto queda en el campo para revisarlo) → Enviar → PROCESSING → SPEAKING (lee la respuesta).
+
+    /** Se está abriendo el micrófono: todavía no graba (la persona aún no debe hablar). */
+    fun onVoicePreparing() {
+        _isVoiceTurn.value = true
+        _voiceState.value = VoiceConversationState.PREPARING
+        _voiceStatusMessage.value = "Preparando el micrófono…"
+    }
+
+    /** El micrófono ya graba: graba hasta que la persona toque Detener (las pausas no cortan). */
     fun startVoiceListening() {
         _isVoiceTurn.value = true
         _voiceState.value = VoiceConversationState.LISTENING
-        _voiceStatusMessage.value = "Escuchando…"
+        _voiceStatusMessage.value = MENSAJE_GRABANDO
     }
 
     /** Texto que el reconocedor va entendiendo mientras la persona habla: se muestra en el campo de la consulta. */
     fun onVoicePartialText(text: String) {
         _queryInput.value = text
-        _voiceStatusMessage.value = "Escuchando…"
+        _voiceStatusMessage.value = MENSAJE_GRABANDO
+    }
+
+    /** Grabación detenida: el texto queda en el campo para revisarlo y corregirlo. Se envía con [sendVoiceQuery]. */
+    fun onVoiceRecorded(text: String) {
+        _queryInput.value = text.trim()
+        _isVoiceTurn.value = true
+        _voiceState.value = VoiceConversationState.READY
+        _voiceStatusMessage.value = "Revise su pregunta y toque Enviar."
+    }
+
+    /** ENVIAR: la pregunta grabada (y revisada) se consulta al asistente, que responde también con voz. */
+    fun sendVoiceQuery() {
+        val texto = _queryInput.value.trim()
+        if (texto.isBlank()) {
+            cancelVoiceListening("No hay texto para enviar.")
+            return
+        }
+        _queryInput.value = ""
+        onVoiceQueryReceived(texto)
     }
 
     fun setVoiceStatusMessage(message: String) {
         _voiceStatusMessage.value = message
     }
 
-    fun cancelVoiceListening(message: String = "Escucha cancelada.") {
+    fun cancelVoiceListening(message: String = "Escucha cancelada.", borrarTexto: Boolean = false) {
         _isVoiceTurn.value = false
         _voiceState.value = VoiceConversationState.IDLE
         _voiceStatusMessage.value = message
+        if (borrarTexto) _queryInput.value = ""
     }
 
     fun onVoiceQueryReceived(recognizedText: String) {

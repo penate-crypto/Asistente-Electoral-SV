@@ -51,6 +51,8 @@ import kotlinx.coroutines.launch
 fun ElectoralMainScreen(
     viewModel: ElectoralViewModel,
     onVoiceButtonTapped: () -> Unit,
+    onDetenerGrabacion: () -> Unit = {},
+    onCancelarGrabacion: () -> Unit = {},
     onSpeakText: (String) -> Unit,
     onPauseSpeaking: () -> Unit = {},
     onResumeSpeaking: () -> Unit = {},
@@ -1085,7 +1087,7 @@ fun ElectoralMainScreen(
                             VoiceConversationState.PROCESSING -> MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.5f)
                             VoiceConversationState.SPEAKING -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
                             VoiceConversationState.ERROR -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.4f)
-                            VoiceConversationState.IDLE -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+                            else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
                         }
 
                         val statusTextColor = when (voiceState) {
@@ -1093,10 +1095,26 @@ fun ElectoralMainScreen(
                             VoiceConversationState.SPEAKING -> MaterialTheme.colorScheme.primary
                             VoiceConversationState.PROCESSING -> MaterialTheme.colorScheme.secondary
                             VoiceConversationState.ERROR -> MaterialTheme.colorScheme.error
-                            VoiceConversationState.IDLE -> MaterialTheme.colorScheme.onSurfaceVariant
+                            else -> MaterialTheme.colorScheme.onSurfaceVariant
                         }
 
-                        if (voiceState != VoiceConversationState.IDLE) {
+                        // Dictado por voz: Grabar → Detener → revisar → Enviar
+                        val enDictado = voiceState == VoiceConversationState.PREPARING ||
+                            voiceState == VoiceConversationState.LISTENING ||
+                            voiceState == VoiceConversationState.READY
+                        if (enDictado) {
+                            PanelDictado(
+                                estado = voiceState,
+                                mensaje = voiceStatusMessage,
+                                onDetener = onDetenerGrabacion,
+                                onCancelar = onCancelarGrabacion,
+                                onSeguirGrabando = onVoiceButtonTapped,
+                                onEnviar = { viewModel.sendVoiceQuery() },
+                                onBorrar = { viewModel.cancelVoiceListening("Grabación borrada.", borrarTexto = true) }
+                            )
+                        }
+
+                        if (voiceState != VoiceConversationState.IDLE && !enDictado) {
                             Surface(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1126,7 +1144,7 @@ fun ElectoralMainScreen(
                                                 VoiceConversationState.PROCESSING -> Icons.Default.HourglassTop
                                                 VoiceConversationState.SPEAKING -> Icons.Default.VolumeUp
                                                 VoiceConversationState.ERROR -> Icons.Default.Info
-                                                VoiceConversationState.IDLE -> Icons.Default.MicNone
+                                                else -> Icons.Default.MicNone
                                             },
                                             contentDescription = null,
                                             tint = statusTextColor,
@@ -1222,9 +1240,8 @@ fun ElectoralMainScreen(
                                             color = when (voiceState) {
                                                 VoiceConversationState.LISTENING -> MaterialTheme.colorScheme.errorContainer
                                                 VoiceConversationState.SPEAKING -> MaterialTheme.colorScheme.primaryContainer
-                                                VoiceConversationState.PROCESSING -> MaterialTheme.colorScheme.secondaryContainer
-                                                VoiceConversationState.IDLE,
-                                                VoiceConversationState.ERROR -> MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
+                                                VoiceConversationState.PROCESSING, VoiceConversationState.PREPARING -> MaterialTheme.colorScheme.secondaryContainer
+                                                else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
                                             },
                                             shape = CircleShape
                                         )
@@ -1232,19 +1249,21 @@ fun ElectoralMainScreen(
                                 ) {
                                     Icon(
                                         imageVector = when (voiceState) {
-                                            VoiceConversationState.LISTENING -> Icons.Default.Mic
+                                            VoiceConversationState.LISTENING -> Icons.Default.Stop
                                             VoiceConversationState.SPEAKING -> Icons.Default.VolumeUp
-                                            VoiceConversationState.PROCESSING -> Icons.Default.HourglassEmpty
-                                            VoiceConversationState.IDLE,
-                                            VoiceConversationState.ERROR -> Icons.Default.Mic
+                                            VoiceConversationState.PROCESSING, VoiceConversationState.PREPARING -> Icons.Default.HourglassEmpty
+                                            else -> Icons.Default.Mic
                                         },
-                                        contentDescription = "Conversar por voz",
+                                        contentDescription = when (voiceState) {
+                                            VoiceConversationState.LISTENING -> "Detener grabación"
+                                            VoiceConversationState.READY -> "Seguir grabando"
+                                            else -> "Grabar pregunta por voz"
+                                        },
                                         tint = when (voiceState) {
                                             VoiceConversationState.LISTENING -> MaterialTheme.colorScheme.error
                                             VoiceConversationState.SPEAKING -> MaterialTheme.colorScheme.primary
-                                            VoiceConversationState.PROCESSING -> MaterialTheme.colorScheme.secondary
-                                            VoiceConversationState.IDLE,
-                                            VoiceConversationState.ERROR -> MaterialTheme.colorScheme.primary
+                                            VoiceConversationState.PROCESSING, VoiceConversationState.PREPARING -> MaterialTheme.colorScheme.secondary
+                                            else -> MaterialTheme.colorScheme.primary
                                         },
                                         modifier = Modifier.size(22.dp)
                                     )
@@ -1254,7 +1273,9 @@ fun ElectoralMainScreen(
 
                                 // Send Button for written queries
                                 IconButton(
-                                    onClick = { viewModel.submitQuery() },
+                                    onClick = {
+                                        if (voiceState == VoiceConversationState.READY) viewModel.sendVoiceQuery() else viewModel.submitQuery()
+                                    },
                                     enabled = queryInput.isNotEmpty() && uiState !is ElectoralUiState.Loading,
                                     modifier = Modifier
                                         .size(44.dp)

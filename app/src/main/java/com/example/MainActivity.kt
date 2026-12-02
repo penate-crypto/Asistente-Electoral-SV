@@ -52,10 +52,6 @@ import com.example.viewmodel.VoiceConversationState
 class MainActivity : ComponentActivity() {
 
     private lateinit var ttsManager: ElectoralTtsManager
-    private var speechRecognizer: SpeechRecognizer? = null
-    private var voiceAttempts: List<VoiceAttempt> = emptyList()
-    private var voiceAttemptIndex = -1
-    private var voiceRunId = 0
     private var voiceIntentLauncher: ActivityResultLauncher<Intent>? = null
 
     private lateinit var viewModel: ElectoralViewModel
@@ -114,7 +110,7 @@ class MainActivity : ComponentActivity() {
                             val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
                             val text = matches?.firstOrNull()
                             if (!text.isNullOrBlank()) {
-                                viewModel.onVoiceQueryReceived(text)
+                                viewModel.onVoiceRecorded(text)
                             } else {
                                 viewModel.onVoiceError("No pude entender la consulta. Intenta nuevamente.")
                             }
@@ -201,6 +197,8 @@ class MainActivity : ComponentActivity() {
                                 onVoiceButtonTapped = {
                                     handleVoiceButtonInteraction(micPermissionLauncher, speechIntentLauncher)
                                 },
+                                onDetenerGrabacion = { detenerDictado() },
+                                onCancelarGrabacion = { cancelarDictado() },
                                 onSpeakText = { text ->
                                     ttsManager.speakFullAnswer(text)
                                 },
@@ -232,8 +230,20 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun initSpeechRecognizerSafely() {
-        // El reconocedor ya no se crea al abrir la app: se crea en cada dictado (ver beginVoiceAttempts),
-        // con el idioma que el teléfono tenga realmente disponible (sin conexión o en línea).
+        // El reconocedor no se crea al abrir la app: se crea al tocar «Grabar» (ver iniciarDictado).
+    }
+
+    // ------------------------------------------------------------------ Dictado por voz (versión 3)
+    // «Grabar / Detener / Enviar». La lógica está en DictadoPorVoz.kt (SesionDictado); aquí solo se conecta
+    // con los reconocedores de Android y con la pantalla.
+    private var sesionDictado: SesionDictado? = null
+    private var espanolTelefono: List<String>? = null   // español instalado SIN conexión (se consulta una vez)
+    private var espanolGoogle: List<String>? = null
+    private val prefsVoz by lazy { getSharedPreferences("dictado_voz", Context.MODE_PRIVATE) }
+    private val programadorVoz = object : Programador {
+        override fun despues(ms: Long, accion: () -> Unit) {
+            mainHandler.postDelayed({ accion() }, ms)
+        }
     }
 
     private fun handleVoiceButtonInteraction(
@@ -244,16 +254,17 @@ class MainActivity : ComponentActivity() {
         val ttsState = viewModel.ttsPlaybackState.value
 
         when {
-            currentVoiceState == VoiceConversationState.LISTENING -> {
-                stopSpeechRecognition()
-                viewModel.cancelVoiceListening("Escucha cancelada.")
-            }
+            // Grabando: el botón del micrófono es DETENER
+            currentVoiceState == VoiceConversationState.LISTENING -> detenerDictado()
+            // Abriendo el micrófono: se cancela
+            currentVoiceState == VoiceConversationState.PREPARING -> cancelarDictado()
             ttsState == TtsPlaybackState.PLAYING -> {
                 ttsManager.stop()
             }
             currentVoiceState == VoiceConversationState.PROCESSING -> {
                 Toast.makeText(this, "Buscando la respuesta...", Toast.LENGTH_SHORT).show()
             }
+            // Sin grabar (o con el texto listo para revisar): GRABAR / SEGUIR GRABANDO
             else -> {
                 ttsManager.stop()
                 val hasPermission = ContextCompat.checkSelfPermission(
@@ -270,53 +281,103 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // ------------------------------------------------------------------ Dictado por voz (versión 2)
-    // Orden de intentos: si uno falla, se pasa al siguiente sin molestar a la persona.
-    //  1) Servicio de voz de GOOGLE (el mismo motor del dictado por voz de Gboard), si está instalado.
-    //  2) Reconocedor EN EL TELÉFONO (Android 13+) con el español que tenga instalado.
-    //  3) Reconocedor por defecto del teléfono (puede ser de Samsung, Xiaomi, etc.).
-    //  4) Último recurso: el cuadro de dictado del sistema.
-    // Siempre se prefiere reconocer SIN conexión (EXTRA_PREFER_OFFLINE). Mientras la persona habla, lo reconocido se
-    // escribe en el campo de la consulta (resultados parciales). Si el motor falla al final pero ya había texto, se usa ese texto.
-    private var textoParcial = ""
-    private var huboVoz = false
-    private var espanolInstalado = false   // ¿el teléfono tiene algún español para reconocer SIN internet?
-    private var huboErrorDeRed = false     // ¿algún intento falló por falta de internet o de idioma descargado?
-    private var pedirRepetir = false
+    /** DETENER: termina la frase en curso; el texto queda en el campo para revisarlo y tocar Enviar. */
+    private fun detenerDictado() {
+        val sesion = sesionDictado
+        if (sesion == null || sesion.terminada) {
+            val texto = viewModel.queryInput.value
+            if (texto.isNotBlank()) viewModel.onVoiceRecorded(texto) else viewModel.cancelVoiceListening("Grabación detenida.")
+        } else {
+            sesion.detener()
+        }
+    }
+
+    /** CANCELAR: se descarta lo grabado. */
+    private fun cancelarDictado() {
+        sesionDictado?.cancelar()
+        sesionDictado = null
+        viewModel.cancelVoiceListening("Grabación cancelada.", borrarTexto = true)
+    }
 
     private fun startVoiceListeningFlow(speechIntentLauncher: ActivityResultLauncher<Intent>) {
         voiceIntentLauncher = speechIntentLauncher
-        voiceRunId++
-        val run = voiceRunId
-        espanolInstalado = false
-        huboErrorDeRed = false
-        viewModel.startVoiceListening()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Se pregunta qué español hay instalado SIN conexión: primero al reconocedor del teléfono y luego al de Google.
-            consultarEspanolInstalado(run, null) { enTelefono ->
+        sesionDictado?.cancelar()
+        sesionDictado = null
+        // «Seguir grabando»: lo nuevo se agrega después del texto que ya está en el campo.
+        val textoPrevio = if (viewModel.voiceState.value == VoiceConversationState.READY) viewModel.queryInput.value else ""
+        if (textoPrevio.isEmpty()) viewModel.onQueryInputChange("")
+        viewModel.onVoicePreparing()
+        val recordado = prefsVoz.getString("motor", null)
+        val listo = { iniciarDictado(textoPrevio) }
+        if (recordado != null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || (espanolTelefono != null && espanolGoogle != null)) {
+            // Arranque rápido: no se vuelve a preguntar al teléfono qué español tiene en cada toque.
+            listo()
+        } else {
+            consultarEspanolInstalado(null) { enTelefono ->
+                espanolTelefono = enTelefono
                 val google = googleRecognitionService()
                 if (google != null) {
-                    consultarEspanolInstalado(run, google) { enGoogle -> beginVoiceAttempts(run, enTelefono, enGoogle) }
+                    consultarEspanolInstalado(google) { enGoogle -> espanolGoogle = enGoogle; listo() }
                 } else {
-                    beginVoiceAttempts(run, enTelefono, emptyList())
+                    espanolGoogle = emptyList(); listo()
                 }
             }
-        } else {
-            beginVoiceAttempts(run, emptyList(), emptyList())
+        }
+    }
+
+    private fun iniciarDictado(textoPrevio: String) {
+        if (viewModel.voiceState.value != VoiceConversationState.PREPARING) return // se canceló mientras tanto
+        val hayEnTelefono = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            runCatching { SpeechRecognizer.isOnDeviceRecognitionAvailable(this) }.getOrDefault(false)
+        val intentos = ordenarIntentos(
+            recordado = prefsVoz.getString("motor", null),
+            servicioGoogle = googleRecognitionService(),
+            espanolGoogle = espanolGoogle.orEmpty(),
+            espanolTelefono = espanolTelefono.orEmpty(),
+            hayEnTelefono = hayEnTelefono,
+            haySistema = runCatching { SpeechRecognizer.isRecognitionAvailable(this) }.getOrDefault(false)
+        )
+        val fabrica = FabricaReconocedor { intento ->
+            val sr: SpeechRecognizer? = when (intento.motor) {
+                MotorVoz.GOOGLE -> intento.servicio?.let { SpeechRecognizer.createSpeechRecognizer(this, it) }
+                MotorVoz.EN_TELEFONO ->
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) SpeechRecognizer.createOnDeviceSpeechRecognizer(this) else null
+                MotorVoz.SISTEMA -> SpeechRecognizer.createSpeechRecognizer(this)
+            }
+            sr?.let { ReconocedorAndroid(it, packageName) }
+        }
+        val sesion = SesionDictado(intentos, fabrica, programadorVoz, avisosDictado(), textoPrevio)
+        sesionDictado = sesion
+        sesion.iniciar()
+    }
+
+    private fun avisosDictado() = object : AvisosDictado {
+        override fun preparando() = viewModel.onVoicePreparing()
+        override fun grabando() = viewModel.startVoiceListening()
+        override fun texto(textoCompleto: String) = viewModel.onVoicePartialText(textoCompleto)
+        override fun reintentando() = viewModel.setVoiceStatusMessage("No entendí la última frase. Repítala, por favor… (sigo grabando)")
+        override fun listo(textoCompleto: String) = viewModel.onVoiceRecorded(textoCompleto)
+        override fun sinVoz() = viewModel.onVoiceError("No escuché nada. Toca Grabar y habla cerca del teléfono.")
+        override fun sinPermiso() = viewModel.onVoiceError("Falta el permiso del micrófono. Actívalo en los ajustes del teléfono.")
+        override fun sinMotores(ultimoError: Int, huboErrorDeRed: Boolean) = finishVoiceWithSystemDialog(ultimoError, huboErrorDeRed)
+        override fun motorQueFunciono(intento: IntentoVoz) {
+            prefsVoz.edit().putString("motor", intento.clave()).apply()
         }
     }
 
     /**
      * Pregunta a un reconocedor (el del teléfono si [servicio] es null, o el de Google) qué idiomas español tiene
-     * instalados para funcionar SIN internet (Android 13+). Si no contesta en 1,5 s, se sigue sin esperar más.
+     * instalados para funcionar SIN internet (Android 13+). Se hace una sola vez; si no contesta en 0,8 s, se sigue.
      */
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun consultarEspanolInstalado(run: Int, servicio: ComponentName?, listo: (List<String>) -> Unit) {
+    private fun consultarEspanolInstalado(servicio: ComponentName?, listo: (List<String>) -> Unit) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            listo(emptyList()); return
+        }
         var respondido = false
         val responder = { idiomas: List<String> ->
             if (!respondido) {
                 respondido = true
-                if (run == voiceRunId) listo(idiomas)
+                listo(idiomas)
             }
         }
         try {
@@ -343,7 +404,7 @@ class MainActivity : ComponentActivity() {
             mainHandler.postDelayed({
                 if (!respondido) runCatching { sonda.destroy() }
                 responder(emptyList())
-            }, 1500)
+            }, 800)
         } catch (e: Exception) {
             responder(emptyList())
         }
@@ -359,147 +420,10 @@ class MainActivity : ComponentActivity() {
         null
     }
 
-    private fun beginVoiceAttempts(run: Int, enTelefono: List<String>, enGoogle: List<String>) {
-        if (run != voiceRunId) return
-        espanolInstalado = enTelefono.isNotEmpty() || enGoogle.isNotEmpty()
-        val preferencia = listOf("es-US", "es-419", "es-MX", "es-SV", "es-ES", "es")
-        val ordenar = { l: List<String> ->
-            l.sortedBy { tag -> preferencia.indexOfFirst { it.equals(tag, ignoreCase = true) }.let { if (it < 0) 99 else it } }
-        }
-        val attempts = ArrayList<VoiceAttempt>()
-        googleRecognitionService()?.let { servicio ->
-            // Primero el español que Google tenga DESCARGADO (funciona sin internet); luego las variantes más comunes.
-            (ordenar(enGoogle) + listOf("es-US", "es-MX", "es-ES", "es-419", ""))
-                .distinctBy { it.lowercase() }
-                .forEach { attempts.add(VoiceAttempt(MotorVoz.GOOGLE, it, servicio)) }
-        }
-        ordenar(enTelefono).forEach { attempts.add(VoiceAttempt(MotorVoz.EN_TELEFONO, it)) }
-        listOf("es-SV", "es-419", "es-US", "").forEach { attempts.add(VoiceAttempt(MotorVoz.SISTEMA, it)) }
-        voiceAttempts = attempts
-        voiceAttemptIndex = -1
-        nextVoiceAttempt(run, lastError = -1)
-    }
-
-    private fun nextVoiceAttempt(run: Int, lastError: Int) {
-        if (run != voiceRunId) return
-        voiceAttemptIndex++
-        if (voiceAttemptIndex >= voiceAttempts.size) {
-            finishVoiceWithSystemDialog(lastError)
-            return
-        }
-        val attempt = voiceAttempts[voiceAttemptIndex]
-        textoParcial = ""
-        huboVoz = false
-        try {
-            speechRecognizer?.destroy()
-            speechRecognizer = null
-            val recognizer: SpeechRecognizer? = when (attempt.motor) {
-                MotorVoz.GOOGLE -> attempt.servicio?.let { SpeechRecognizer.createSpeechRecognizer(this, it) }
-                MotorVoz.EN_TELEFONO ->
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) SpeechRecognizer.createOnDeviceSpeechRecognizer(this) else null
-                MotorVoz.SISTEMA ->
-                    if (SpeechRecognizer.isRecognitionAvailable(this)) SpeechRecognizer.createSpeechRecognizer(this) else null
-            }
-            if (recognizer == null) {
-                nextVoiceAttempt(run, ERROR_RECOGNIZER_UNAVAILABLE)
-                return
-            }
-            recognizer.setRecognitionListener(buildVoiceListener(run))
-            speechRecognizer = recognizer
-            recognizer.startListening(buildSpeechIntent(attempt.language))
-        } catch (e: Exception) {
-            nextVoiceAttempt(run, ERROR_RECOGNIZER_UNAVAILABLE)
-        }
-    }
-
-    /** Entrega el texto reconocido TAL CUAL lo dijo la persona y lo envía como consulta. */
-    private fun entregarTexto(texto: String) {
-        viewModel.onQueryInputChange("")
-        viewModel.onVoiceQueryReceived(texto.trim())
-    }
-
-    private fun buildVoiceListener(run: Int) = object : RecognitionListener {
-        override fun onReadyForSpeech(params: Bundle?) {
-            mainHandler.post {
-                if (run != voiceRunId) return@post
-                viewModel.startVoiceListening()
-                if (pedirRepetir) {
-                    viewModel.setVoiceStatusMessage("No te entendí bien. Repite tu consulta, por favor…")
-                    pedirRepetir = false
-                }
-            }
-        }
-
-        override fun onBeginningOfSpeech() {
-            mainHandler.post { if (run == voiceRunId) huboVoz = true }
-        }
-
-        override fun onRmsChanged(rmsdB: Float) {}
-        override fun onBufferReceived(buffer: ByteArray?) {}
-        override fun onEndOfSpeech() {}
-        override fun onEvent(eventType: Int, params: Bundle?) {}
-
-        override fun onPartialResults(partialResults: Bundle?) {
-            val parcial = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-            mainHandler.post {
-                if (run != voiceRunId || parcial.isNullOrBlank()) return@post
-                textoParcial = parcial
-                huboVoz = true
-                viewModel.onVoicePartialText(parcial) // se ve en el campo mientras la persona habla
-            }
-        }
-
-        override fun onError(error: Int) {
-            mainHandler.post {
-                if (run != voiceRunId) return@post
-                when {
-                    // El motor falló al final, pero ya había reconocido lo que la persona dijo: se usa ese texto.
-                    textoParcial.isNotBlank() -> entregarTexto(textoParcial)
-                    error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
-                        viewModel.onVoiceError("Falta el permiso del micrófono. Actívalo en los ajustes del teléfono.")
-                    // No se escuchó ninguna voz: no tiene sentido probar otro motor.
-                    !huboVoz && (error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT || error == SpeechRecognizer.ERROR_NO_MATCH) ->
-                        viewModel.onVoiceError("No escuché nada. Toca el micrófono y habla cerca del teléfono.")
-                    // Hubo voz pero este motor no la reconoció, o el motor no está disponible: se prueba el siguiente.
-                    else -> {
-                        if (error in ERRORES_SIN_INTERNET) huboErrorDeRed = true
-                        if (huboVoz) pedirRepetir = true
-                        nextVoiceAttempt(run, error)
-                    }
-                }
-            }
-        }
-
-        override fun onResults(results: Bundle?) {
-            val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-            mainHandler.post {
-                if (run != voiceRunId) return@post
-                val final = if (!text.isNullOrBlank()) text else textoParcial
-                if (final.isNotBlank()) entregarTexto(final) else nextVoiceAttempt(run, SpeechRecognizer.ERROR_NO_MATCH)
-            }
-        }
-    }
-
-    /** Intent de dictado. Con [languageTag] vacío se usa el idioma del teléfono. Siempre prefiere reconocer SIN conexión. */
-    private fun buildSpeechIntent(languageTag: String): Intent =
-        Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            if (languageTag.isNotEmpty()) {
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
-            }
-            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
-            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-            // Da tiempo a terminar la frase antes de cortar (algunos teléfonos ignoran estos valores).
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2000L)
-            putExtra(RecognizerIntent.EXTRA_PROMPT, "¿Cuál es su consulta electoral?")
-        }
-
     /** Último recurso: el cuadro de dictado del propio teléfono. Si tampoco existe, se avisa con el código del error. */
-    private fun finishVoiceWithSystemDialog(lastError: Int) {
+    private fun finishVoiceWithSystemDialog(lastError: Int, huboErrorDeRed: Boolean) {
+        sesionDictado = null
+        val espanolInstalado = !espanolTelefono.isNullOrEmpty() || !espanolGoogle.isNullOrEmpty()
         if (huboErrorDeRed && !espanolInstalado) {
             // Sin internet y sin español descargado ningún reconocedor puede funcionar: se explica qué hacer.
             viewModel.onVoiceError(
@@ -508,10 +432,11 @@ class MainActivity : ComponentActivity() {
             )
             return
         }
+        prefsVoz.edit().remove("motor").apply() // el motor recordado ya no sirve
         val launcher = voiceIntentLauncher
         if (launcher != null) {
             try {
-                launcher.launch(buildSpeechIntent(""))
+                launcher.launch(intentDictado("", packageName))
                 return
             } catch (e: ActivityNotFoundException) {
                 // sigue abajo
@@ -523,10 +448,9 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun stopSpeechRecognition() {
-        voiceRunId++ // ignora lo que llegue de intentos anteriores
         try {
-            speechRecognizer?.stopListening()
-            speechRecognizer?.cancel()
+            sesionDictado?.cancelar()
+            sesionDictado = null
         } catch (_: Exception) {}
     }
 
@@ -539,8 +463,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() {
         try {
             stopSpeechRecognition()
-            speechRecognizer?.destroy()
-            speechRecognizer = null
         } catch (_: Exception) {}
         try {
             ttsManager.shutdown()
@@ -548,18 +470,6 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 }
-
-/** Motor de reconocimiento de voz que se intenta. */
-private enum class MotorVoz { GOOGLE, EN_TELEFONO, SISTEMA }
-
-/** Una forma de reconocer voz: motor, idioma ("" = el del teléfono) y, para Google, el servicio exacto. */
-private data class VoiceAttempt(val motor: MotorVoz, val language: String, val servicio: ComponentName? = null)
-
-// Errores que indican falta de internet o de idioma descargado (red, servidor, idioma no disponible).
-private val ERRORES_SIN_INTERNET = setOf(1, 2, 4, 11, 12, 13)
-
-// Códigos propios (los de SpeechRecognizer van de 1 a 15).
-private const val ERROR_RECOGNIZER_UNAVAILABLE = 100
 
 private fun voiceHelpMessage(code: Int): String =
     "No se pudo reconocer la voz (código $code). Revisa Ajustes › Voz sin conexión (descarga el español) o escribe tu pregunta."

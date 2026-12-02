@@ -85,12 +85,12 @@ class VoiceAndRecentChangesTest {
         viewModel.startVoiceListening()
         assertEquals(VoiceConversationState.LISTENING, viewModel.voiceState.value)
         assertTrue(viewModel.isVoiceTurn.value)
-        assertEquals("Escuchando…", viewModel.voiceStatusMessage.value)
+        assertEquals(com.example.viewmodel.MENSAJE_GRABANDO, viewModel.voiceStatusMessage.value)
 
         // Resultados parciales mientras habla: se reflejan en el campo de consulta
         viewModel.onVoicePartialText("el votante olvidó su DUI")
         assertEquals("el votante olvidó su DUI", viewModel.queryInput.value)
-        assertEquals("Escuchando…", viewModel.voiceStatusMessage.value)
+        assertEquals(com.example.viewmodel.MENSAJE_GRABANDO, viewModel.voiceStatusMessage.value)
 
         // Mensaje de reintento cuando el primer motor no entiende
         val retryMsg = "No te entendí bien. Repite tu consulta, por favor…"
