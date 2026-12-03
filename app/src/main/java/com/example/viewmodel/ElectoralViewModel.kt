@@ -38,14 +38,13 @@ enum class ElectoralScreen {
 enum class VoiceConversationState {
     IDLE,          // Pulsa el micrófono para hablar
     PREPARING,     // Abriendo el micrófono (todavía no graba)
-    LISTENING,     // Grabando… hasta que la persona toque Detener
-    READY,         // Grabación detenida: el texto queda en el campo para revisarlo y tocar Enviar
+    LISTENING,     // Escuchando… hasta que la persona toque «Detener y enviar» (las pausas no cortan)
     PROCESSING,    // Procesando…
     SPEAKING,      // Respondiendo…
     ERROR          // Mensaje de error / cancelado
 }
 
-const val MENSAJE_GRABANDO = "Grabando… toque Detener cuando termine."
+const val MENSAJE_GRABANDO = "Escuchando… toque el botón para detener y enviar."
 
 class ElectoralViewModel(private val repository: ElectoralRepository) : ViewModel() {
 
@@ -232,42 +231,67 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     }
 
     // Voice Conversation Lifecycle Management
-    // Dictado con «Grabar / Detener / Enviar»: PREPARING (abre el micrófono) → LISTENING (graba hasta Detener)
-    // → READY (el texto queda en el campo para revisarlo) → Enviar → PROCESSING → SPEAKING (lee la respuesta).
+    // Dictado como el de un dictador: toca el micrófono → PREPARING (abre el micrófono) → LISTENING (escucha;
+    // lo dicho aparece en el campo) → «Detener y enviar» → PROCESSING → SPEAKING (lee la respuesta).
+    // El micrófono SIEMPRE se apaga antes de enviar, así la lectura de la respuesta nunca se transcribe.
+
+    /** true desde que se toca «Detener y enviar» hasta que llega el texto final del micrófono. */
+    private var esperandoTextoFinal = false
 
     /** Se está abriendo el micrófono: todavía no graba (la persona aún no debe hablar). */
     fun onVoicePreparing() {
+        esperandoTextoFinal = false
         _isVoiceTurn.value = true
         _voiceState.value = VoiceConversationState.PREPARING
         _voiceStatusMessage.value = "Preparando el micrófono…"
     }
 
-    /** El micrófono ya graba: graba hasta que la persona toque Detener (las pausas no cortan). */
+    /** El micrófono ya escucha: sigue escuchando hasta «Detener y enviar» (las pausas no cortan). */
     fun startVoiceListening() {
         _isVoiceTurn.value = true
         _voiceState.value = VoiceConversationState.LISTENING
         _voiceStatusMessage.value = MENSAJE_GRABANDO
     }
 
-    /** Texto que el reconocedor va entendiendo mientras la persona habla: se muestra en el campo de la consulta. */
+    /**
+     * Texto que el micrófono va entendiendo: se muestra en el campo de la consulta.
+     * Solo mientras se dicta: cualquier texto que llegue después (por ejemplo, si el micrófono oyera la lectura
+     * de la respuesta) se ignora.
+     */
     fun onVoicePartialText(text: String) {
+        val dictando = _voiceState.value == VoiceConversationState.LISTENING ||
+            _voiceState.value == VoiceConversationState.PREPARING
+        if (!dictando) return
         _queryInput.value = text
         _voiceStatusMessage.value = MENSAJE_GRABANDO
     }
 
-    /** Grabación detenida: el texto queda en el campo para revisarlo y corregirlo. Se envía con [sendVoiceQuery]. */
-    fun onVoiceRecorded(text: String) {
-        _queryInput.value = text.trim()
+    /** DETENER Y ENVIAR: se apaga el micrófono; al llegar el texto final ([onVoiceRecorded]) se envía solo. */
+    fun detenerYEnviar() {
+        val dictando = _voiceState.value == VoiceConversationState.LISTENING ||
+            _voiceState.value == VoiceConversationState.PREPARING
+        if (!dictando) return
+        esperandoTextoFinal = true
         _isVoiceTurn.value = true
-        _voiceState.value = VoiceConversationState.READY
-        _voiceStatusMessage.value = "Revise su pregunta y toque Enviar."
+        _voiceState.value = VoiceConversationState.PROCESSING
+        _voiceStatusMessage.value = "Procesando…"
     }
 
-    /** ENVIAR: la pregunta grabada (y revisada) se consulta al asistente, que responde también con voz. */
-    fun sendVoiceQuery() {
-        val texto = _queryInput.value.trim()
+    /**
+     * Texto final del dictado (el micrófono ya está apagado): se envía al asistente.
+     * Llega al tocar «Detener y enviar» o cuando el dictado se detiene solo (2 minutos o silencio largo).
+     * Si el dictado ya terminó, se ignora (nunca se envía dos veces ni se mezcla con la lectura de la respuesta).
+     */
+    fun onVoiceRecorded(text: String) {
+        val vigente = _voiceState.value == VoiceConversationState.LISTENING ||
+            _voiceState.value == VoiceConversationState.PREPARING ||
+            (_voiceState.value == VoiceConversationState.PROCESSING && esperandoTextoFinal)
+        if (!vigente) return
+        esperandoTextoFinal = false
+        val texto = text.trim()
         if (texto.isBlank()) {
-            cancelVoiceListening("No hay texto para enviar.")
+            _queryInput.value = ""
+            onVoiceError("No escuché nada. Toca el micrófono y habla cerca del teléfono.")
             return
         }
         _queryInput.value = ""
@@ -279,6 +303,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     }
 
     fun cancelVoiceListening(message: String = "Escucha cancelada.", borrarTexto: Boolean = false) {
+        esperandoTextoFinal = false
         _isVoiceTurn.value = false
         _voiceState.value = VoiceConversationState.IDLE
         _voiceStatusMessage.value = message

@@ -51,8 +51,7 @@ import kotlinx.coroutines.launch
 fun ElectoralMainScreen(
     viewModel: ElectoralViewModel,
     onVoiceButtonTapped: () -> Unit,
-    onDetenerGrabacion: () -> Unit = {},
-    onCancelarGrabacion: () -> Unit = {},
+    onDetenerYEnviar: () -> Unit = {},
     onSpeakText: (String) -> Unit,
     onPauseSpeaking: () -> Unit = {},
     onResumeSpeaking: () -> Unit = {},
@@ -1098,21 +1097,9 @@ fun ElectoralMainScreen(
                             else -> MaterialTheme.colorScheme.onSurfaceVariant
                         }
 
-                        // Dictado por voz: Grabar → Detener → revisar → Enviar
+                        // Mientras se dicta no hay ventana ni aviso: solo el punto rojo y «Escuchando…» dentro del campo.
                         val enDictado = voiceState == VoiceConversationState.PREPARING ||
-                            voiceState == VoiceConversationState.LISTENING ||
-                            voiceState == VoiceConversationState.READY
-                        if (enDictado) {
-                            PanelDictado(
-                                estado = voiceState,
-                                mensaje = voiceStatusMessage,
-                                onDetener = onDetenerGrabacion,
-                                onCancelar = onCancelarGrabacion,
-                                onSeguirGrabando = onVoiceButtonTapped,
-                                onEnviar = { viewModel.sendVoiceQuery() },
-                                onBorrar = { viewModel.cancelVoiceListening("Grabación borrada.", borrarTexto = true) }
-                            )
-                        }
+                            voiceState == VoiceConversationState.LISTENING
 
                         if (voiceState != VoiceConversationState.IDLE && !enDictado) {
                             Surface(
@@ -1178,130 +1165,17 @@ fun ElectoralMainScreen(
                             }
                         }
 
-                        // Query Input Card (Text Field + Microphone Button + Send Button)
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(24.dp),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f))
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 6.dp, vertical = 4.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                // Text field (Written mode - untouched)
-                                TextField(
-                                    value = queryInput,
-                                    onValueChange = { viewModel.onQueryInputChange(it) },
-                                    placeholder = { Text("Escribe tu consulta…", fontSize = 13.sp) },
-                                    // Teclado normal de texto: permite el dictado por voz de Gboard (micrófono del teclado)
-                                    // y la tecla «Enviar» del teclado envía la consulta.
-                                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                                        capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences,
-                                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
-                                        imeAction = androidx.compose.ui.text.input.ImeAction.Send
-                                    ),
-                                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(
-                                        onSend = {
-                                            if (queryInput.isNotBlank() && uiState !is ElectoralUiState.Loading) viewModel.submitQuery()
-                                        }
-                                    ),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .heightIn(min = 38.dp, max = 100.dp)
-                                        .testTag("query_input_field"),
-                                    maxLines = 3,
-                                    colors = TextFieldDefaults.colors(
-                                        focusedContainerColor = Color.Transparent,
-                                        unfocusedContainerColor = Color.Transparent,
-                                        disabledContainerColor = Color.Transparent,
-                                        focusedIndicatorColor = Color.Transparent,
-                                        unfocusedIndicatorColor = Color.Transparent,
-                                        disabledIndicatorColor = Color.Transparent,
-                                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                        focusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                        unfocusedPlaceholderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                                    ),
-                                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp)
-                                )
-
-                                Spacer(modifier = Modifier.width(6.dp))
-
-                                // THE SINGLE VOICE CONVERSATION BUTTON
-                                IconButton(
-                                    onClick = onVoiceButtonTapped,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .background(
-                                            color = when (voiceState) {
-                                                VoiceConversationState.LISTENING -> MaterialTheme.colorScheme.errorContainer
-                                                VoiceConversationState.SPEAKING -> MaterialTheme.colorScheme.primaryContainer
-                                                VoiceConversationState.PROCESSING, VoiceConversationState.PREPARING -> MaterialTheme.colorScheme.secondaryContainer
-                                                else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.1f)
-                                            },
-                                            shape = CircleShape
-                                        )
-                                        .testTag("microphone_button")
-                                ) {
-                                    Icon(
-                                        imageVector = when (voiceState) {
-                                            VoiceConversationState.LISTENING -> Icons.Default.Stop
-                                            VoiceConversationState.SPEAKING -> Icons.Default.VolumeUp
-                                            VoiceConversationState.PROCESSING, VoiceConversationState.PREPARING -> Icons.Default.HourglassEmpty
-                                            else -> Icons.Default.Mic
-                                        },
-                                        contentDescription = when (voiceState) {
-                                            VoiceConversationState.LISTENING -> "Detener grabación"
-                                            VoiceConversationState.READY -> "Seguir grabando"
-                                            else -> "Grabar pregunta por voz"
-                                        },
-                                        tint = when (voiceState) {
-                                            VoiceConversationState.LISTENING -> MaterialTheme.colorScheme.error
-                                            VoiceConversationState.SPEAKING -> MaterialTheme.colorScheme.primary
-                                            VoiceConversationState.PROCESSING, VoiceConversationState.PREPARING -> MaterialTheme.colorScheme.secondary
-                                            else -> MaterialTheme.colorScheme.primary
-                                        },
-                                        modifier = Modifier.size(22.dp)
-                                    )
-                                }
-
-                                Spacer(modifier = Modifier.width(6.dp))
-
-                                // Send Button for written queries
-                                IconButton(
-                                    onClick = {
-                                        if (voiceState == VoiceConversationState.READY) viewModel.sendVoiceQuery() else viewModel.submitQuery()
-                                    },
-                                    enabled = queryInput.isNotEmpty() && uiState !is ElectoralUiState.Loading,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .background(
-                                            color = if (queryInput.isNotEmpty() && uiState !is ElectoralUiState.Loading) {
-                                                MaterialTheme.colorScheme.primary
-                                            } else {
-                                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f)
-                                            },
-                                            shape = CircleShape
-                                        )
-                                        .testTag("send_button")
-                                ) {
-                                    Icon(
-                                        Icons.Default.Send,
-                                        contentDescription = "Enviar consulta",
-                                        tint = if (queryInput.isNotEmpty() && uiState !is ElectoralUiState.Loading) {
-                                            MaterialTheme.colorScheme.onPrimary
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
-                                        },
-                                        modifier = Modifier.size(20.dp)
-                                    )
-                                }
-                            }
-                        }
+                        // Barra de la consulta: campo + micrófono + Enviar.
+                        // Al dictar quedan solo el campo (con lo que se va diciendo) y el botón «Detener y enviar».
+                        BarraDeConsulta(
+                            texto = queryInput,
+                            onTextoChange = { viewModel.onQueryInputChange(it) },
+                            estadoVoz = voiceState,
+                            buscando = uiState is ElectoralUiState.Loading,
+                            onMicrofono = onVoiceButtonTapped,
+                            onDetenerYEnviar = onDetenerYEnviar,
+                            onEnviarTexto = { viewModel.submitQuery() }
+                        )
 
                         Spacer(modifier = Modifier.height(4.dp))
                     }
@@ -1869,4 +1743,3 @@ fun FormattedElectoralText(text: String) {
         }
     }
 }
-

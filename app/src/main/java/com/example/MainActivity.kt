@@ -138,7 +138,11 @@ class MainActivity : ComponentActivity() {
                     // Reactive Voice Speaker: When AI responds to a voice question, automatically speak the full answer!
                     LaunchedEffect(uiState) {
                         val state = uiState
+                        // Si se envía una consulta mientras el micrófono sigue abierto, se apaga en ese momento.
+                        if (state is ElectoralUiState.Loading) apagarMicrofono()
                         if (state is ElectoralUiState.Success && isVoiceTurn) {
+                            // El micrófono nunca queda abierto mientras se lee la respuesta (no se transcribe la lectura).
+                            apagarMicrofono()
                             ttsManager.speakFullAnswer(state.answer)
                         } else if (state is ElectoralUiState.Error && isVoiceTurn) {
                             viewModel.onVoiceError("No fue posible obtener una respuesta. Intenta nuevamente.")
@@ -197,9 +201,9 @@ class MainActivity : ComponentActivity() {
                                 onVoiceButtonTapped = {
                                     handleVoiceButtonInteraction(micPermissionLauncher, speechIntentLauncher)
                                 },
-                                onDetenerGrabacion = { detenerDictado() },
-                                onCancelarGrabacion = { cancelarDictado() },
+                                onDetenerYEnviar = { detenerYEnviarDictado() },
                                 onSpeakText = { text ->
+                                    apagarMicrofono()
                                     ttsManager.speakFullAnswer(text)
                                 },
                                 onPauseSpeaking = {
@@ -230,12 +234,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun initSpeechRecognizerSafely() {
-        // El reconocedor no se crea al abrir la app: se crea al tocar «Grabar» (ver iniciarDictado).
+        // El reconocedor no se crea al abrir la app: se crea al tocar el micrófono (ver iniciarDictado).
     }
 
-    // ------------------------------------------------------------------ Dictado por voz (versión 3)
-    // «Grabar / Detener / Enviar». La lógica está en DictadoPorVoz.kt (SesionDictado); aquí solo se conecta
-    // con los reconocedores de Android y con la pantalla.
+    // ------------------------------------------------------------------ Dictado por voz (versión 4)
+    // Como un dictador: micrófono → escucha (lo dicho aparece en el campo) → «Detener y enviar».
+    // La lógica está en DictadoPorVoz.kt (SesionDictado); aquí solo se conecta con Android y con la pantalla.
     private var sesionDictado: SesionDictado? = null
     private var espanolTelefono: List<String>? = null   // español instalado SIN conexión (se consulta una vez)
     private var espanolGoogle: List<String>? = null
@@ -254,8 +258,8 @@ class MainActivity : ComponentActivity() {
         val ttsState = viewModel.ttsPlaybackState.value
 
         when {
-            // Grabando: el botón del micrófono es DETENER
-            currentVoiceState == VoiceConversationState.LISTENING -> detenerDictado()
+            // Escuchando: el botón es DETENER Y ENVIAR
+            currentVoiceState == VoiceConversationState.LISTENING -> detenerYEnviarDictado()
             // Abriendo el micrófono: se cancela
             currentVoiceState == VoiceConversationState.PREPARING -> cancelarDictado()
             ttsState == TtsPlaybackState.PLAYING -> {
@@ -264,7 +268,7 @@ class MainActivity : ComponentActivity() {
             currentVoiceState == VoiceConversationState.PROCESSING -> {
                 Toast.makeText(this, "Buscando la respuesta...", Toast.LENGTH_SHORT).show()
             }
-            // Sin grabar (o con el texto listo para revisar): GRABAR / SEGUIR GRABANDO
+            // Sin dictar: empieza a ESCUCHAR
             else -> {
                 ttsManager.stop()
                 val hasPermission = ContextCompat.checkSelfPermission(
@@ -281,31 +285,53 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** DETENER: termina la frase en curso; el texto queda en el campo para revisarlo y tocar Enviar. */
-    private fun detenerDictado() {
+    /**
+     * DETENER Y ENVIAR: se apaga el micrófono y, cuando entrega el texto final, la pregunta se envía sola
+     * (avisos.listo → viewModel.onVoiceRecorded). Si el micrófono todavía se estaba preparando, solo se cancela.
+     */
+    private fun detenerYEnviarDictado() {
+        if (viewModel.voiceState.value == VoiceConversationState.PREPARING) {
+            cancelarDictado()
+            return
+        }
+        viewModel.detenerYEnviar()
         val sesion = sesionDictado
         if (sesion == null || sesion.terminada) {
-            val texto = viewModel.queryInput.value
-            if (texto.isNotBlank()) viewModel.onVoiceRecorded(texto) else viewModel.cancelVoiceListening("Grabación detenida.")
+            sesionDictado = null
+            viewModel.onVoiceRecorded(viewModel.queryInput.value)
         } else {
             sesion.detener()
         }
     }
 
-    /** CANCELAR: se descarta lo grabado. */
+    /** CANCELAR (micrófono aún preparándose): se apaga sin enviar; lo que ya estaba escrito se conserva. */
     private fun cancelarDictado() {
         sesionDictado?.cancelar()
         sesionDictado = null
-        viewModel.cancelVoiceListening("Grabación cancelada.", borrarTexto = true)
+        viewModel.cancelVoiceListening("")
+    }
+
+    /**
+     * Apaga el micrófono si sigue abierto (por ejemplo, antes de leer una respuesta en voz alta, para que la
+     * lectura nunca se transcriba). Si el dictado ya terminó, no hace nada.
+     */
+    private fun apagarMicrofono() {
+        val sesion = sesionDictado ?: return
+        if (sesion.terminada) return
+        sesion.cancelar()
+        sesionDictado = null
+        val estado = viewModel.voiceState.value
+        if (estado == VoiceConversationState.PREPARING || estado == VoiceConversationState.LISTENING) {
+            viewModel.cancelVoiceListening("")
+        }
     }
 
     private fun startVoiceListeningFlow(speechIntentLauncher: ActivityResultLauncher<Intent>) {
         voiceIntentLauncher = speechIntentLauncher
         sesionDictado?.cancelar()
         sesionDictado = null
-        // «Seguir grabando»: lo nuevo se agrega después del texto que ya está en el campo.
-        val textoPrevio = if (viewModel.voiceState.value == VoiceConversationState.READY) viewModel.queryInput.value else ""
-        if (textoPrevio.isEmpty()) viewModel.onQueryInputChange("")
+        // Si ya había algo escrito en el campo, lo dictado se agrega después.
+        val textoPrevio = viewModel.queryInput.value.trim()
         viewModel.onVoicePreparing()
         val recordado = prefsVoz.getString("motor", null)
         val listo = { iniciarDictado(textoPrevio) }
@@ -357,7 +383,7 @@ class MainActivity : ComponentActivity() {
         override fun texto(textoCompleto: String) = viewModel.onVoicePartialText(textoCompleto)
         override fun reintentando() = viewModel.setVoiceStatusMessage("No entendí la última frase. Repítala, por favor… (sigo grabando)")
         override fun listo(textoCompleto: String) = viewModel.onVoiceRecorded(textoCompleto)
-        override fun sinVoz() = viewModel.onVoiceError("No escuché nada. Toca Grabar y habla cerca del teléfono.")
+        override fun sinVoz() = viewModel.onVoiceError("No escuché nada. Toca el micrófono y habla cerca del teléfono.")
         override fun sinPermiso() = viewModel.onVoiceError("Falta el permiso del micrófono. Actívalo en los ajustes del teléfono.")
         override fun sinMotores(ultimoError: Int, huboErrorDeRed: Boolean) = finishVoiceWithSystemDialog(ultimoError, huboErrorDeRed)
         override fun motorQueFunciono(intento: IntentoVoz) {

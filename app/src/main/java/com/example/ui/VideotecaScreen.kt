@@ -72,6 +72,26 @@ private val categoriasVideoteca = listOf(
         )
     ),
     CategoriaVideoteca(
+        id = "cat_capacitacion_urnita",
+        titulo = "Capacitación con Urnita",
+        videos = listOf(
+            VideoCapacitacion(
+                id = "urnita_tutorial",
+                titulo = "Tutorial",
+                subtitulo = "Capacitación con Urnita",
+                miniaturaRes = R.drawable.miniatura_tutorial_asistente_electoral,
+                enlaceUrl = "https://drive.google.com/uc?export=download&id=11DSvUft0C9BIPPu0BNNdj8sdhHtka5Po"
+            ),
+            VideoCapacitacion(
+                id = "urnita_instalacion_jrv",
+                titulo = "Instalación de la JRV",
+                subtitulo = "Capacitación con Urnita",
+                miniaturaRes = R.drawable.miniatura_instalacion_jrv,
+                enlaceUrl = "https://drive.google.com/uc?export=download&id=1KJ58IUuKPZtZdYZA_hqxLL99M_kIwPh7"
+            )
+        )
+    ),
+    CategoriaVideoteca(
         id = "cat_funciones_jrv",
         titulo = "La JRV y sus funciones",
         videos = listOf(

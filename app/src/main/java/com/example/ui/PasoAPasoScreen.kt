@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,9 +49,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -425,17 +427,29 @@ private fun FilaEtapa(
     }
     val giro by animateFloatAsState(targetValue = if (abierta) 180f else 0f, label = "flecha")
 
-    Row(modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        // Riel de la línea del día: punto de la etapa y línea hacia la siguiente
-        Column(modifier = Modifier.width(34.dp).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+    // Riel de la línea del día: el punto de la etapa y, debajo, la línea hacia la siguiente.
+    // La línea se dibuja con el alto REAL de la fila (sin IntrinsicSize, que calculaba la tarjeta abierta
+    // casi al doble de su alto y dejaba un espacio vacío debajo de ella).
+    val colorLinea = if (completa) primary else colores.gris
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .drawBehind {
+                if (!esUltima) {
+                    val x = 17.dp.toPx()
+                    drawLine(
+                        color = colorLinea,
+                        start = Offset(x, 34.dp.toPx()),
+                        end = Offset(x, size.height),
+                        strokeWidth = 3.dp.toPx(),
+                        cap = StrokeCap.Round
+                    )
+                }
+            },
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(modifier = Modifier.width(34.dp), contentAlignment = Alignment.TopCenter) {
             NodoEtapa(numero = numero, completa = completa, esActual = esActual, colorGris = colores.gris)
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .width(3.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(if (esUltima) Color.Transparent else if (completa) primary else colores.gris)
-            )
         }
         Surface(
             shape = RoundedCornerShape(16.dp),

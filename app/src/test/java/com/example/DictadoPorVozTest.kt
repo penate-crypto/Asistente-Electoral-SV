@@ -11,7 +11,8 @@ import com.example.data.AppFontSize
 import com.example.data.database.QueryHistory
 import com.example.data.database.QueryHistoryDao
 import com.example.data.repository.ElectoralRepository
-import com.example.ui.PanelDictado
+import com.example.ui.BarraDeConsulta
+import com.example.viewmodel.ElectoralUiState
 import com.example.ui.theme.MyApplicationTheme
 import com.example.viewmodel.ElectoralViewModel
 import com.example.viewmodel.VoiceConversationState
@@ -188,43 +189,74 @@ class DictadoPorVozTest {
     }
 
     @Test
-    fun viewModelGrabarDetenerRevisarYEnviar() {
+    fun viewModelDetenerYEnviarApagaElMicrofonoYEnviaUnaSolaVez() {
         val vm = ElectoralViewModel(ElectoralRepository(HistorialVoz()))
         vm.onVoicePreparing()
         assertEquals(VoiceConversationState.PREPARING, vm.voiceState.value)
         vm.startVoiceListening()
         assertEquals(VoiceConversationState.LISTENING, vm.voiceState.value)
         vm.onVoicePartialText("el votante olvidó su")
-        vm.onVoiceRecorded("el votante olvidó su DUI ")
-        assertEquals(VoiceConversationState.READY, vm.voiceState.value)
-        assertEquals("el votante olvidó su DUI", vm.queryInput.value)
-        vm.onQueryInputChange("el votante olvidó su DUI, ¿puede votar?") // la persona corrige el texto
-        vm.sendVoiceQuery()
+        assertEquals("Lo dicho aparece en el campo", "el votante olvidó su", vm.queryInput.value)
+        // DETENER Y ENVIAR
+        vm.detenerYEnviar()
         assertEquals(VoiceConversationState.PROCESSING, vm.voiceState.value)
+        vm.onVoicePartialText("texto que llega tarde")
+        assertEquals("Después de detener ya no se escribe nada en el campo", "el votante olvidó su", vm.queryInput.value)
+        vm.onVoiceRecorded("el votante olvidó su DUI ")   // texto final: el micrófono ya está apagado
         assertEquals("", vm.queryInput.value)
-        vm.onVoiceRecorded("algo")
-        vm.cancelVoiceListening("Grabación borrada.", borrarTexto = true)
-        assertEquals(VoiceConversationState.IDLE, vm.voiceState.value)
+        val enviado = vm.uiState.value
+        assertTrue(enviado is ElectoralUiState.Loading || enviado is ElectoralUiState.Success)
+        val pregunta = (enviado as? ElectoralUiState.Loading)?.question ?: (enviado as ElectoralUiState.Success).question
+        assertEquals("el votante olvidó su DUI", pregunta)
+        // Si el micrófono oyera la lectura de la respuesta, no se escribe ni se envía nada más
+        vm.onVoicePartialText("la respuesta leída en voz alta")
+        vm.onVoiceRecorded("la respuesta leída en voz alta")
         assertEquals("", vm.queryInput.value)
+        val despues = vm.uiState.value
+        val preguntaDespues = (despues as? ElectoralUiState.Loading)?.question ?: (despues as? ElectoralUiState.Success)?.question
+        assertEquals("el votante olvidó su DUI", preguntaDespues)
     }
 
     @Test
-    fun panelMuestraDetenerMientrasGrabaYEnviarCuandoTermina() {
-        var estado by androidx.compose.runtime.mutableStateOf(VoiceConversationState.LISTENING)
-        var detuvo = false; var envio = false
+    fun viewModelSinVozAvisaYNoEnvia() {
+        val vm = ElectoralViewModel(ElectoralRepository(HistorialVoz()))
+        vm.onVoicePreparing(); vm.startVoiceListening(); vm.detenerYEnviar()
+        vm.onVoiceRecorded("   ")
+        assertEquals(VoiceConversationState.ERROR, vm.voiceState.value)
+        assertTrue(vm.uiState.value !is ElectoralUiState.Loading)
+    }
+
+    @Test
+    fun barraOcultaMicrofonoYEnviarMientrasEscuchaYDejaUnSoloBoton() {
+        var estado by androidx.compose.runtime.mutableStateOf(VoiceConversationState.IDLE)
+        var texto by androidx.compose.runtime.mutableStateOf("")
+        var detuvoYEnvio = false; var envioTexto = false
         composeTestRule.setContent {
             MyApplicationTheme(darkTheme = false, appFontSize = AppFontSize.MEDIANO) {
-                PanelDictado(
-                    estado = estado, mensaje = "Grabando… toque Detener cuando termine.",
-                    onDetener = { detuvo = true; estado = VoiceConversationState.READY },
-                    onCancelar = {}, onSeguirGrabando = {}, onEnviar = { envio = true }, onBorrar = {}
+                BarraDeConsulta(
+                    texto = texto, onTextoChange = { texto = it }, estadoVoz = estado, buscando = false,
+                    onMicrofono = { estado = VoiceConversationState.LISTENING },
+                    onDetenerYEnviar = { detuvoYEnvio = true; estado = VoiceConversationState.PROCESSING },
+                    onEnviarTexto = { envioTexto = true }
                 )
             }
         }
-        composeTestRule.onNodeWithTag("boton_detener").assertIsDisplayed().performClick()
-        assertTrue(detuvo)
-        composeTestRule.onNodeWithTag("boton_enviar_voz").assertIsDisplayed().performClick()
-        assertTrue(envio)
-        composeTestRule.onNodeWithTag("boton_seguir_grabando").assertIsDisplayed()
+        // Normal: micrófono y Enviar
+        composeTestRule.onNodeWithTag("microphone_button").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("send_button").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("boton_detener_y_enviar").assertDoesNotExist()
+        // Toca el micrófono: se ocultan micrófono y Enviar; queda solo «Detener y enviar»
+        composeTestRule.onNodeWithTag("microphone_button").performClick()
+        texto = "hay pleito en la fila"
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag("send_button").assertDoesNotExist()
+        composeTestRule.onNodeWithTag("microphone_button").assertDoesNotExist()
+        composeTestRule.onNodeWithTag("punto_escuchando").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("boton_detener_y_enviar").assertIsDisplayed().performClick()
+        assertTrue(detuvoYEnvio)
+        assertFalse("El Enviar de texto no se usa al dictar", envioTexto)
+        // Al terminar vuelven el micrófono y Enviar
+        composeTestRule.onNodeWithTag("microphone_button").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("boton_detener_y_enviar").assertDoesNotExist()
     }
 }
