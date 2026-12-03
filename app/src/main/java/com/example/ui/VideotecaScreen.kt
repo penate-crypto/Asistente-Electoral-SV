@@ -88,6 +88,20 @@ private val categoriasVideoteca = listOf(
                 subtitulo = "Capacitación con Urnita",
                 miniaturaRes = R.drawable.miniatura_instalacion_jrv,
                 enlaceUrl = "https://drive.google.com/uc?export=download&id=1KJ58IUuKPZtZdYZA_hqxLL99M_kIwPh7"
+            ),
+            VideoCapacitacion(
+                id = "urnita_quien_es_quien",
+                titulo = "Quién es quién",
+                subtitulo = "Capacitación con Urnita",
+                miniaturaRes = R.drawable.miniatura_quien_es_quien,
+                enlaceUrl = "https://drive.google.com/uc?export=download&id=1v3bzv-zX5ive8DT_q-AFUUGQavxUaBy-"
+            ),
+            VideoCapacitacion(
+                id = "urnita_incidencias",
+                titulo = "Incidencias",
+                subtitulo = "Capacitación con Urnita",
+                miniaturaRes = R.drawable.miniatura_incidencias,
+                enlaceUrl = "https://drive.google.com/uc?export=download&id=1xJHGtIVB911uRlR-3PvGg03QAequCq72"
             )
         )
     ),
