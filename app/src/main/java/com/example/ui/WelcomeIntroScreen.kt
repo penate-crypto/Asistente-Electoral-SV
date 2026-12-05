@@ -78,8 +78,8 @@ fun WelcomeIntroScreen(
                     .height(7.dp)
                     .clip(RoundedCornerShape(3.5.dp))
                     .testTag("intro_progress_bar"),
-                color = Color(0xFF003366),
-                trackColor = Color(0xFFE2E8F0)
+                color = Color(0xFF0C7A85),
+                trackColor = Color(0xFFD5DEE8)
             )
 
             Spacer(modifier = Modifier.height(14.dp))
@@ -89,7 +89,7 @@ fun WelcomeIntroScreen(
                 text = "${(progress * 100).toInt()}%",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF003366),
+                color = Color(0xFF14223D),
                 modifier = Modifier.testTag("intro_percentage_text")
             )
         }

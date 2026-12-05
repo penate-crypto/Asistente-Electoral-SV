@@ -431,7 +431,7 @@ private fun TarjetaCarrusel(doc: PdfDocument, onAbrir: (PdfDocument) -> Unit, on
     }
 }
 
-/** Tarjeta de Ajustes: elegir cómo se muestra la Biblioteca (Lista o Carrusel). */
+/** Tarjeta de Ajustes: elegir cómo se muestra la Biblioteca (Carrusel, predeterminado, o Lista). */
 @Composable
 fun TarjetaVistaBiblioteca(viewModel: ElectoralViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -451,6 +451,15 @@ fun TarjetaVistaBiblioteca(viewModel: ElectoralViewModel, modifier: Modifier = M
                 Text("Cómo se muestran los libros", fontSize = 12.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // El Carrusel va primero: es la vista predeterminada
+                OpcionVista(
+                    titulo = "Carrusel",
+                    descripcion = "Predeterminado. Un libro grande a la vez; desliza de lado sin fin",
+                    icono = { Icon(Icons.Default.ViewCarousel, contentDescription = null, modifier = Modifier.size(36.dp)) },
+                    seleccionada = vista == VistaBiblioteca.CARRUSEL,
+                    onClick = { viewModel.updateVistaBiblioteca(context, VistaBiblioteca.CARRUSEL) },
+                    modifier = Modifier.weight(1f).testTag("btn_vista_carrusel")
+                )
                 OpcionVista(
                     titulo = "Lista",
                     descripcion = "Todos los libros uno debajo del otro, con buscador y filtros",
@@ -458,14 +467,6 @@ fun TarjetaVistaBiblioteca(viewModel: ElectoralViewModel, modifier: Modifier = M
                     seleccionada = vista == VistaBiblioteca.LISTA,
                     onClick = { viewModel.updateVistaBiblioteca(context, VistaBiblioteca.LISTA) },
                     modifier = Modifier.weight(1f).testTag("btn_vista_lista")
-                )
-                OpcionVista(
-                    titulo = "Carrusel",
-                    descripcion = "Un libro grande a la vez; desliza de lado sin fin",
-                    icono = { Icon(Icons.Default.ViewCarousel, contentDescription = null, modifier = Modifier.size(36.dp)) },
-                    seleccionada = vista == VistaBiblioteca.CARRUSEL,
-                    onClick = { viewModel.updateVistaBiblioteca(context, VistaBiblioteca.CARRUSEL) },
-                    modifier = Modifier.weight(1f).testTag("btn_vista_carrusel")
                 )
             }
         }

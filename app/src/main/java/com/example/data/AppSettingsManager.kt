@@ -69,14 +69,17 @@ object AppSettingsManager {
         return newTheme
     }
 
-    private const val KEY_VISTA_BIBLIOTECA = "vista_biblioteca"
+    // Clave nueva («_v2»): desde esta versión el CARRUSEL es la vista predeterminada de la Biblioteca para todos.
+    // La clave anterior («vista_biblioteca», que tenía Lista por defecto) ya no se lee.
+    // Si la persona elige «Lista» en Ajustes, su elección se guarda aquí y se respeta.
+    private const val KEY_VISTA_BIBLIOTECA = "vista_biblioteca_v2"
 
     fun getVistaBiblioteca(context: Context): VistaBiblioteca {
-        val guardada = getPrefs(context).getString(KEY_VISTA_BIBLIOTECA, VistaBiblioteca.LISTA.name)
+        val guardada = getPrefs(context).getString(KEY_VISTA_BIBLIOTECA, VistaBiblioteca.CARRUSEL.name)
         return try {
-            VistaBiblioteca.valueOf(guardada ?: VistaBiblioteca.LISTA.name)
+            VistaBiblioteca.valueOf(guardada ?: VistaBiblioteca.CARRUSEL.name)
         } catch (e: Exception) {
-            VistaBiblioteca.LISTA
+            VistaBiblioteca.CARRUSEL
         }
     }
 

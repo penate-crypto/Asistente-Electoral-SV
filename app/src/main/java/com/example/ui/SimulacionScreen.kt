@@ -213,7 +213,7 @@ fun SimulacionScreen(
 @Composable
 private fun TarjetaExamen(onComenzar: () -> Unit) {
     val oscuro = esTemaOscuro()
-    val fondo = if (oscuro) Color(0xFF16324A) else Color(0xFF0B2D39)
+    val fondo = if (oscuro) Color(0xFF05393C) else Color(0xFF14223D)
     Surface(
         onClick = onComenzar,
         shape = RoundedCornerShape(22.dp),
@@ -225,13 +225,13 @@ private fun TarjetaExamen(onComenzar: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Box(
                     modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp))
-                        .background(if (oscuro) Color(0xFF0B1320) else Color.White.copy(alpha = 0.14f)),
+                        .background(if (oscuro) Color(0xFF071D24) else Color.White.copy(alpha = 0.14f)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Default.Assignment, contentDescription = null, tint = if (oscuro) Color(0xFF00D4E6) else Color.White, modifier = Modifier.size(30.dp))
+                    Icon(Icons.Default.Assignment, contentDescription = null, tint = if (oscuro) Color(0xFF15CFE0) else Color.White, modifier = Modifier.size(30.dp))
                 }
                 Column {
-                    Text("EXAMEN ELECTORAL", fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = Color(0xFF8FEAF3))
+                    Text("EXAMEN ELECTORAL", fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp, color = Color(0xFF15CFE0))
                     Text("25 preguntas", fontSize = 21.sp, lineHeight = 25.sp, fontWeight = FontWeight.Black)
                 }
             }

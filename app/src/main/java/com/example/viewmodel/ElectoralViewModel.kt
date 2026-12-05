@@ -18,6 +18,9 @@ import com.example.data.search.codigo.ElectoralConstitutionSearch
 import com.example.data.search.engine.ElectoralSearchEngine
 import com.example.data.search.knowledge.ElectoralKnowledgeBase
 import com.example.data.search.model.MatchConfidenceLevel
+import com.example.data.keys.LocalCodeRedeemResult
+import com.example.data.keys.LocalKeyRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -53,6 +56,12 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
 
     private val _isLoggedIn = MutableStateFlow(false)
     val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow()
+
+    private val _isActivationReady = MutableStateFlow(false)
+    val isActivationReady: StateFlow<Boolean> = _isActivationReady.asStateFlow()
+
+    private val _activationUiState = MutableStateFlow<ActivationUiState>(ActivationUiState.Idle)
+    val activationUiState: StateFlow<ActivationUiState> = _activationUiState.asStateFlow()
 
     private val _isDarkTheme = MutableStateFlow(false)
     val isDarkTheme: StateFlow<Boolean> = _isDarkTheme.asStateFlow()
@@ -114,7 +123,7 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
         checkApiKeyStatus()
     }
 
-    private val _vistaBiblioteca = MutableStateFlow(com.example.data.VistaBiblioteca.LISTA)
+    private val _vistaBiblioteca = MutableStateFlow(com.example.data.VistaBiblioteca.CARRUSEL)
     val vistaBiblioteca: StateFlow<com.example.data.VistaBiblioteca> = _vistaBiblioteca.asStateFlow()
 
     fun updateVistaBiblioteca(context: Context, vista: com.example.data.VistaBiblioteca) {
@@ -133,8 +142,63 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     fun initSettings(context: Context) {
         _appFontSize.value = AppSettingsManager.getAppFontSize(context)
         _isDarkTheme.value = AppSettingsManager.isDarkTheme(context)
-        _isLoggedIn.value = AuthSessionManager.isUserLoggedIn(context)
+        val legacyLoggedIn = AuthSessionManager.isUserLoggedIn(context)
+        _isLoggedIn.value = legacyLoggedIn
         _vistaBiblioteca.value = AppSettingsManager.getVistaBiblioteca(context)
+
+        val appContext = context.applicationContext
+        viewModelScope.launch(Dispatchers.IO) {
+            val activated = runCatching {
+                LocalKeyRepository(appContext).isActivated()
+            }.getOrDefault(false)
+            if (activated) {
+                _isLoggedIn.value = true
+            }
+            _isActivationReady.value = true
+        }
+    }
+
+    fun redeemActivationCode(context: Context, rawCode: String) {
+        if (_activationUiState.value is ActivationUiState.Validating) return
+        val trimmed = rawCode.trim()
+        if (trimmed.isEmpty()) {
+            _activationUiState.value = ActivationUiState.Error("Ingresa tu código de activación.")
+            return
+        }
+        _activationUiState.value = ActivationUiState.Validating
+        val appContext = context.applicationContext
+        viewModelScope.launch(Dispatchers.IO) {
+            val result = runCatching {
+                LocalKeyRepository(appContext).redeemAndActivate(trimmed)
+            }.getOrElse {
+                _activationUiState.value = ActivationUiState.Error(
+                    "No se pudo verificar el código en este momento. Intenta de nuevo."
+                )
+                return@launch
+            }
+            when (result) {
+                LocalCodeRedeemResult.Success -> {
+                    _activationUiState.value = ActivationUiState.Success
+                    _isLoggedIn.value = true
+                }
+                LocalCodeRedeemResult.AlreadyUsed -> {
+                    _activationUiState.value = ActivationUiState.Error(
+                        "Este código de activación ya fue utilizado en este dispositivo."
+                    )
+                }
+                LocalCodeRedeemResult.InvalidCode -> {
+                    _activationUiState.value = ActivationUiState.Error(
+                        "Código de activación no válido. Verifica que esté escrito correctamente."
+                    )
+                }
+            }
+        }
+    }
+
+    fun clearActivationError() {
+        if (_activationUiState.value is ActivationUiState.Error) {
+            _activationUiState.value = ActivationUiState.Idle
+        }
     }
 
     fun toggleDarkTheme(context: Context) {
@@ -153,6 +217,11 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
 
     fun logout(context: Context) {
         AuthSessionManager.logout(context)
+        val appContext = context.applicationContext
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching { LocalKeyRepository(appContext).clearActivation() }
+        }
+        _activationUiState.value = ActivationUiState.Idle
         _isLoggedIn.value = false
     }
 
@@ -477,6 +546,13 @@ class ElectoralViewModel(private val repository: ElectoralRepository) : ViewMode
     fun resetState() {
         _uiState.value = ElectoralUiState.Idle
     }
+}
+
+sealed interface ActivationUiState {
+    data object Idle : ActivationUiState
+    data object Validating : ActivationUiState
+    data object Success : ActivationUiState
+    data class Error(val message: String) : ActivationUiState
 }
 
 sealed class ElectoralUiState {

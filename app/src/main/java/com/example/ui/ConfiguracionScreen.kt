@@ -432,7 +432,7 @@ fun ConfiguracionScreen(
                         )
                         val savedDui = AuthSessionManager.getSavedDui(context)
                         Text(
-                            text = if (savedDui.isNotBlank()) "DUI: $savedDui" else "Sesión activa",
+                            text = if (savedDui.isNotBlank()) "DUI: $savedDui" else "Acceso activado en este equipo",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

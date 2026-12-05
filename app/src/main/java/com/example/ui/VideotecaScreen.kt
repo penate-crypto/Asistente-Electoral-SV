@@ -325,7 +325,7 @@ private fun TarjetaVideoLimpia(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
-                    .background(Color(0xFFF4F7FB))
+                    .background(Color(0xFFF4F7FA))
             ) {
                 Image(
                     painter = painterResource(id = video.miniaturaRes),
@@ -380,7 +380,7 @@ private fun TarjetaVideoLimpia(
                         .padding(12.dp)
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFF0B2D39).copy(alpha = 0.88f))
+                        .background(Color(0xFF14223D).copy(alpha = 0.88f))
                         .border(1.5.dp, Color.White.copy(alpha = 0.92f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {

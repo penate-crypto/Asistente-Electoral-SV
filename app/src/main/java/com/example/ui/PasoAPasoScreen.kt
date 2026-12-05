@@ -164,10 +164,10 @@ private fun coloresPaso(): ColoresPaso {
     val oscuro = esTemaOscuro()
     return if (oscuro) ColoresPaso(
         avisoFondo = Color(0xFF3A2A06), avisoTexto = Color(0xFFFFE1A6), avisoBorde = Color(0xFFB7791F),
-        completada = Color(0xFF6EE7A8), gris = Color(0xFF3A5372), jornada = Color(0xFF1B4F66)
+        completada = Color(0xFF6EE7A8), gris = Color(0xFF3A4E6E), jornada = Color(0xFF05393C)
     ) else ColoresPaso(
         avisoFondo = Color(0xFFFFF4DB), avisoTexto = Color(0xFF5C3600), avisoBorde = Color(0xFFE0A526),
-        completada = Color(0xFF1B6B3A), gris = Color(0xFFB9D9DF), jornada = Color(0xFF0B2D39)
+        completada = Color(0xFF1B6B3A), gris = Color(0xFFC3CEDB), jornada = Color(0xFF14223D)
     )
 }
 

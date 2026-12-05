@@ -5,7 +5,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -20,110 +19,56 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.data.AuthResult
-import com.example.data.AuthSessionManager
 import com.example.ui.components.TransparentAssetImage
+import com.example.viewmodel.ActivationUiState
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LoginScreen(
-    onLoginSuccess: () -> Unit,
+    activationUiState: ActivationUiState,
+    onActivateCode: (String) -> Unit,
+    onClearError: () -> Unit,
     isDarkTheme: Boolean,
     onToggleDarkTheme: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val focusManager = LocalFocusManager.current
+    var activationCode by remember { mutableStateOf("") }
 
-    var rawDuiDigits by remember {
-        val saved = AuthSessionManager.getSavedDui(context)
-        mutableStateOf(AuthSessionManager.extractDuiDigits(saved))
-    }
-    var password by remember { mutableStateOf("") }
-    var rememberUser by remember {
-        mutableStateOf(AuthSessionManager.getRememberUser(context))
-    }
-    var passwordVisible by remember { mutableStateOf(false) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
-    var isLoading by remember { mutableStateOf(false) }
-    var showDeviceTransferDialog by remember { mutableStateOf(false) }
-    var deviceConflictMessage by remember { mutableStateOf("") }
+    val isValidating = activationUiState is ActivationUiState.Validating
+    val errorMessage = (activationUiState as? ActivationUiState.Error)?.message
+    val canSubmit = activationCode.trim().isNotEmpty() && !isValidating
 
-    // Visual formatting of DUI: first 8 digits plain, at 9 digits -> ########-#
-    val displayDui = remember(rawDuiDigits) {
-        if (rawDuiDigits.length == 9) {
-            "${rawDuiDigits.substring(0, 8)}-${rawDuiDigits.substring(8)}"
-        } else {
-            rawDuiDigits
-        }
-    }
-
-    val isFormValid = rawDuiDigits.length == 9 && password.length >= 6
-
-    fun performLogin(forceTransfer: Boolean = false) {
+    fun submitCode() {
         focusManager.clearFocus()
-        errorMessage = null
-
-        if (rawDuiDigits.length != 9) {
-            errorMessage = "El usuario debe contener exactamente 9 dígitos numéricos."
-            return
-        }
-
-        if (password.length < 6) {
-            errorMessage = "La contraseña debe tener un mínimo de 6 caracteres."
-            return
-        }
-
-        isLoading = true
-        val result = AuthSessionManager.authenticate(
-            context = context,
-            duiInput = rawDuiDigits,
-            passwordInput = password,
-            rememberUser = rememberUser,
-            forceDeviceTransfer = forceTransfer
-        )
-
-        isLoading = false
-        when (result) {
-            is AuthResult.Success -> {
-                showDeviceTransferDialog = false
-                onLoginSuccess()
-            }
-            is AuthResult.DeviceConflict -> {
-                deviceConflictMessage = result.message
-                showDeviceTransferDialog = true
-            }
-            is AuthResult.Error -> {
-                errorMessage = result.message
-            }
-        }
+        onActivateCode(activationCode)
     }
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .imePadding()
+            .testTag("activation_screen")
     ) {
-        // Theme switch at top right
         IconButton(
             onClick = onToggleDarkTheme,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(16.dp)
-                .size(44.dp)
+                .size(48.dp)
                 .background(
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
                     shape = CircleShape
                 )
                 .testTag("login_theme_toggle_btn")
@@ -136,7 +81,6 @@ fun LoginScreen(
             )
         }
 
-        // Main Login Container
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -147,7 +91,6 @@ fun LoginScreen(
         ) {
             Spacer(modifier = Modifier.height(16.dp))
 
-            // 1. Icono principal de la aplicación en la parte superior (Badge)
             Surface(
                 shape = CircleShape,
                 shadowElevation = 6.dp,
@@ -181,13 +124,13 @@ fun LoginScreen(
                 modifier = Modifier.padding(bottom = 4.dp)
             )
             Text(
-                text = "Asistencia Legal y Procedimientos Electorales",
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+                text = "Activación de acceso",
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.72f),
                 modifier = Modifier.padding(bottom = 24.dp)
             )
 
-            // Clean, Modern Card for Fields
             Card(
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -203,88 +146,57 @@ fun LoginScreen(
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Campo Usuario (DUI El Salvador)
+                    Text(
+                        text = "Ingresa tu código de activación único para habilitar la aplicación en este equipo.",
+                        fontSize = 13.5.sp,
+                        lineHeight = 19.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(bottom = 18.dp)
+                    )
+
                     OutlinedTextField(
-                        value = displayDui,
+                        value = activationCode,
                         onValueChange = { input ->
-                            // Strictly filter to numerical digits only, maximum 9 digits
-                            val onlyDigits = input.filter { it.isDigit() }.take(9)
-                            rawDuiDigits = onlyDigits
-                            errorMessage = null
+                            activationCode = input.uppercase().take(64)
+                            if (errorMessage != null) onClearError()
                         },
-                        label = { Text("Usuario (DUI)") },
+                        enabled = !isValidating,
+                        label = { Text("Código de activación") },
+                        placeholder = { Text("Ingresa tu código aquí") },
                         leadingIcon = {
                             Icon(
-                                Icons.Default.Badge,
+                                Icons.Default.VpnKey,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         },
                         trailingIcon = {
-                            if (rawDuiDigits.isNotEmpty()) {
-                                IconButton(onClick = { rawDuiDigits = "" }) {
+                            if (activationCode.isNotEmpty() && !isValidating) {
+                                IconButton(
+                                    onClick = {
+                                        activationCode = ""
+                                        if (errorMessage != null) onClearError()
+                                    }
+                                ) {
                                     Icon(
                                         Icons.Default.Clear,
-                                        contentDescription = "Borrar",
+                                        contentDescription = "Borrar código",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
                                     )
                                 }
                             }
                         },
                         singleLine = true,
+                        isError = errorMessage != null,
                         keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Number,
-                            imeAction = ImeAction.Next
-                        ),
-                        shape = RoundedCornerShape(14.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = MaterialTheme.colorScheme.primary,
-                            unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant,
-                            focusedLabelColor = MaterialTheme.colorScheme.primary,
-                            cursorColor = MaterialTheme.colorScheme.primary
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("login_dui_input")
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Campo Contraseña
-                    OutlinedTextField(
-                        value = password,
-                        onValueChange = {
-                            password = it
-                            errorMessage = null
-                        },
-                        label = { Text("Contraseña") },
-                        leadingIcon = {
-                            Icon(
-                                Icons.Default.Lock,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                        },
-                        trailingIcon = {
-                            IconButton(
-                                onClick = { passwordVisible = !passwordVisible },
-                                modifier = Modifier.testTag("toggle_password_visibility")
-                            ) {
-                                Icon(
-                                    imageVector = if (passwordVisible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
-                                    contentDescription = if (passwordVisible) "Ocultar contraseña" else "Mostrar contraseña",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        },
-                        singleLine = true,
-                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Password,
+                            capitalization = KeyboardCapitalization.Characters,
+                            autoCorrectEnabled = false,
+                            keyboardType = KeyboardType.Ascii,
                             imeAction = ImeAction.Done
                         ),
                         keyboardActions = KeyboardActions(
-                            onDone = { performLogin() }
+                            onDone = { if (canSubmit) submitCode() }
                         ),
                         shape = RoundedCornerShape(14.dp),
                         colors = OutlinedTextFieldDefaults.colors(
@@ -295,66 +207,38 @@ fun LoginScreen(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .testTag("login_password_input")
+                            .testTag("activation_code_input")
                     )
 
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Opción: ☐ Recordar usuario
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .clickable { rememberUser = !rememberUser }
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Checkbox(
-                            checked = rememberUser,
-                            onCheckedChange = { rememberUser = it },
-                            colors = CheckboxDefaults.colors(
-                                checkedColor = MaterialTheme.colorScheme.primary,
-                                checkmarkColor = MaterialTheme.colorScheme.onPrimary
-                            ),
-                            modifier = Modifier.testTag("login_remember_checkbox")
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = "Recordar usuario",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-
-                    // Error Message Display
                     AnimatedVisibility(
                         visible = errorMessage != null,
                         enter = fadeIn(),
                         exit = fadeOut()
                     ) {
                         Surface(
-                            color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f),
-                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f),
+                            shape = RoundedCornerShape(12.dp),
                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.4f)),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 8.dp)
+                                .padding(top = 12.dp)
+                                .testTag("activation_error_banner")
                         ) {
                             Row(
-                                modifier = Modifier.padding(10.dp),
+                                modifier = Modifier.padding(12.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
                                     Icons.Default.ErrorOutline,
-                                    contentDescription = null,
+                                    contentDescription = "Error de activación",
                                     tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = errorMessage ?: "",
-                                    fontSize = 12.sp,
+                                    fontSize = 12.5.sp,
+                                    lineHeight = 17.sp,
                                     color = MaterialTheme.colorScheme.error,
                                     fontWeight = FontWeight.Medium
                                 )
@@ -362,12 +246,11 @@ fun LoginScreen(
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
 
-                    // Botón para iniciar sesión
                     Button(
-                        onClick = { performLogin() },
-                        enabled = isFormValid && !isLoading,
+                        onClick = { submitCode() },
+                        enabled = canSubmit,
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary,
@@ -379,73 +262,56 @@ fun LoginScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(50.dp)
-                            .testTag("login_submit_btn")
+                            .testTag("activation_submit_btn")
                     ) {
-                        if (isLoading) {
+                        if (isValidating) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(20.dp),
                                 color = MaterialTheme.colorScheme.onPrimary,
                                 strokeWidth = 2.dp
                             )
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Text(
+                                text = "Verificando código...",
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold
+                            )
                         } else {
                             Icon(
-                                Icons.Default.Login,
+                                Icons.Default.VerifiedUser,
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Iniciar sesión",
+                                text = "Activar acceso",
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.Bold
                             )
                         }
                     }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            Icons.Default.Lock,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "Validación local cifrada sin conexión a internet",
+                            fontSize = 11.5.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
+                        )
+                    }
                 }
             }
-        }
-
-        if (showDeviceTransferDialog) {
-            AlertDialog(
-                onDismissRequest = { showDeviceTransferDialog = false },
-                icon = {
-                    Icon(
-                        imageVector = Icons.Default.Warning,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(32.dp)
-                    )
-                },
-                title = {
-                    Text(
-                        text = "Control de Acceso (1 Dispositivo)",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 17.sp
-                    )
-                },
-                text = {
-                    Text(
-                        text = "$deviceConflictMessage\n\nAl transferir el acceso, la sesión anterior en el otro dispositivo quedará automáticamente invalidada.",
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp
-                    )
-                },
-                confirmButton = {
-                    Button(
-                        onClick = {
-                            showDeviceTransferDialog = false
-                            performLogin(forceTransfer = true)
-                        }
-                    ) {
-                        Text("Transferir a este equipo")
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = { showDeviceTransferDialog = false }) {
-                        Text("Cancelar")
-                    }
-                }
-            )
         }
     }
 }

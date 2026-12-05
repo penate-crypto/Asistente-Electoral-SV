@@ -66,11 +66,11 @@ fun esTemaOscuro(): Boolean = MaterialTheme.colorScheme.background.luminance() <
 
 /** Color de acento para TEXTO e íconos sobre fondo claro u oscuro (el celeste primary no se lee como texto sobre blanco). */
 @Composable
-fun colorAcento(): Color = if (esTemaOscuro()) Color(0xFF00D4E6) else Color(0xFF00707A)
+fun colorAcento(): Color = if (esTemaOscuro()) com.example.ui.theme.SvDarkPrimary else com.example.ui.theme.SvLightPrimary
 
 /** Color de texto/ícono de las pestañas NO seleccionadas. */
 @Composable
-fun colorPestanaInactiva(): Color = if (esTemaOscuro()) Color(0xFF9FB3C8) else Color(0xFF4F6B75)
+fun colorPestanaInactiva(): Color = if (esTemaOscuro()) com.example.ui.theme.SvDarkTextSecondary else com.example.ui.theme.SvLightTextSecondary
 
 private val UrnitaCeleste = Color(0xFF4FD8E6)
 private val UrnitaNegro = Color(0xFF000000)

@@ -88,6 +88,8 @@ class MainActivity : ComponentActivity() {
             val currentFontSize by viewModel.appFontSize.collectAsState()
             val isDarkTheme by viewModel.isDarkTheme.collectAsState()
             val isLoggedIn by viewModel.isLoggedIn.collectAsState()
+            val isActivationReady by viewModel.isActivationReady.collectAsState()
+            val activationUiState by viewModel.activationUiState.collectAsState()
 
             MyApplicationTheme(
                 darkTheme = isDarkTheme,
@@ -174,10 +176,20 @@ class MainActivity : ComponentActivity() {
                                 onDismiss = { viewModel.dismissIntroSplash() }
                             )
                         }
+                        !isLoggedIn && !isActivationReady -> {
+                            Surface(
+                                modifier = Modifier.fillMaxSize(),
+                                color = MaterialTheme.colorScheme.background
+                            ) {}
+                        }
                         !isLoggedIn -> {
                             LoginScreen(
-                                onLoginSuccess = {
-                                    viewModel.onLoginSuccess()
+                                activationUiState = activationUiState,
+                                onActivateCode = { code ->
+                                    viewModel.redeemActivationCode(this, code)
+                                },
+                                onClearError = {
+                                    viewModel.clearActivationError()
                                 },
                                 isDarkTheme = isDarkTheme,
                                 onToggleDarkTheme = {

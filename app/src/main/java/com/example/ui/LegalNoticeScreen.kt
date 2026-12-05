@@ -201,8 +201,8 @@ fun LegalNoticeScreen(
                         .background(
                             brush = Brush.linearGradient(
                                 colors = listOf(
-                                    Color(0xFF0D47A1),
-                                    Color(0xFF1976D2)
+                                    Color(0xFF095E66),
+                                    Color(0xFF0D8490)
                                 )
                             ),
                             shape = CircleShape
